@@ -282,3 +282,16 @@ python3 tests/verify-constraints.py simulation-runs/constraints-001
 ```
 
 V5.1 corrects the singular/plural audience regression identified in local PR #16 testing. Original V5 remains frozen. Use the new `*-v5-1*.json` configurations and the [V5.1 Mac testing commands](docs/CONSTRAINT-POLICY-V5-1.md) to evaluate the corrected policy. Historical sanity regressions are now visible per case and guarded in CI.
+
+### Browser challenge validation (frozen V4 / V5.1)
+
+Run the existing 44 challenge fixtures through the real A/B/C frontend with isolated public data, and pair every browser trial with the frozen model under identical seeds and profiles:
+
+```sh
+npm run validate:challenges-browser -- --config configs/validation-challenges-browser.json --output simulation-runs/browser-challenges-001
+python3 tests/verify-challenge-browser.py simulation-runs/browser-challenges-001
+```
+
+The default batch covers seed 201, two contrasting profiles, A/B/C, both record orders and both policies: 1,056 browser trials plus 1,056 matched model trials. CI executes the same matrix in two profile shards. An optional six-profile configuration covers 3,168 browser trials. Chromium and the repository's pinned Playwright dependency are required.
+
+The HTML report separates outcomes, V4→V5.1 transitions, model/browser differences, modeled costs and recorded automation time. All traces and raw recordings are retained; sampled screenshots show the first difference. Existing authored cases are regressions, not fresh held-out or human evidence. The shipped frontend, policies, engine and budgets stay frozen. See [the protocol and artifact guide](docs/BROWSER-CHALLENGE-VALIDATION.md) before interpreting recorder correctness flags or runner differences.

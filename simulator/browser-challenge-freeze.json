@@ -1,0 +1,72 @@
+{
+  "format": "searchassist-browser-challenge-source-freeze",
+  "schemaVersion": 1,
+  "baselineCommit": "8f0d9c2d5f8f9744b55dac426c716cbbf7460d44",
+  "purpose": "Preserve shipped A/B/C frontend assets while supplying public fixtures only through isolated browser-context module routes. Policy/dependency freeze is independently checked by constraint-v5-1-freeze.json.",
+  "sourceFiles": [
+    {
+      "path": "dist/app.mjs",
+      "sha256": "e69538195100417387d5d4b2997bed232821b963026cbc5e4c09e37109a32b45"
+    },
+    {
+      "path": "dist/coverage.mjs",
+      "sha256": "7fee4a390842ac7069dd3f31a51cdbaed1445cf1bdb1ffa57c1cd4a2490a8a75"
+    },
+    {
+      "path": "dist/data.mjs",
+      "sha256": "1de0bdbd676f7348c18365b204abb0a59a5bce26a9f6120de1c7ba39ab67977e"
+    },
+    {
+      "path": "dist/engine.mjs",
+      "sha256": "4864b4831f5953752966be807696dca5c54e47342f51c7f11b7ada5c0cc9f4cc"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "9585b7b2c9cd3b76fa047e0d1d53080776af0cbf5be97b7de620d404498d2a72"
+    },
+    {
+      "path": "dist/paired.mjs",
+      "sha256": "5a4c2f16834635818bf538a9eb7d19148d806b8f19f7a7de96ae89d6c82ff4dd"
+    },
+    {
+      "path": "dist/ratings.mjs",
+      "sha256": "ab8409acea5b06ab9a10b482446c269fbbb4ffdab1701608019c72335712a3d7"
+    },
+    {
+      "path": "dist/review-bundle.mjs",
+      "sha256": "4cee8fd04566315e63a3696719fcded7abc56a643f5ab2f1023d2803180639bb"
+    },
+    {
+      "path": "dist/review-project.mjs",
+      "sha256": "02dc940f057c12569d374a8a9762bec76fe947a73a933e6eaa4a5bc1d66ebbe4"
+    },
+    {
+      "path": "dist/simulation-session.mjs",
+      "sha256": "37180ced6bd17e3fa460c485e481888be3685a066f671c906770eb0d2585d895"
+    },
+    {
+      "path": "dist/study-summary.mjs",
+      "sha256": "7967098c8a4d8d1773a5b1610aebdfe8179dfafce2a8c1854273d88fcc5f5192"
+    },
+    {
+      "path": "dist/study.mjs",
+      "sha256": "61ca6d55fbfc1c1a4ea6387e88ebc38c17b6e89ad12189d34a72cc191f0553cd"
+    },
+    {
+      "path": "dist/styles.css",
+      "sha256": "06ad457d00c40d76e1188629fd5f6ec2c5a7095ba6ed91015202b04eff9f64c6"
+    },
+    {
+      "path": "dist/workspace-view.mjs",
+      "sha256": "e56084be32c3a039df442dbe0772d79d4f202fdef8f8a56e08646b9f2116c132"
+    },
+    {
+      "path": "dist/workspace.mjs",
+      "sha256": "b7f586f023ab9dc1a3502bc68fe41f0b817e802df71738baa4b73ccf15e48e6b"
+    },
+    {
+      "path": "dist/zip.mjs",
+      "sha256": "ae085cc6b430bf703ccb24e3526f8f48f2e7b0ffbde99478180097211a7a2f35"
+    }
+  ]
+}

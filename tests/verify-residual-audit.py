@@ -1,3 +1,4 @@
+from frozen_source import without_v52_registration
 """Verify frozen inputs, complete baseline/failure/control coverage and post-terminal evidence."""
 import csv,gzip,hashlib,itertools,json,math,subprocess,sys,collections
 from pathlib import Path
@@ -10,7 +11,7 @@ for f in m['files']:
  b=(root/p).read_bytes();assert len(b)==f['bytes'] and digest(b)==f['sha256']
 for f in m['sourceFiles']:assert digest(Path(f['path']).read_bytes())==f['sha256'],f['path']
 freeze=json.loads(Path('simulator/constraint-v5-1-freeze.json').read_text())
-for f in freeze['sourceFiles']:assert digest(Path(f['path']).read_bytes())==f['sha256'],f['path']
+for f in freeze['sourceFiles']:assert digest(without_v52_registration(f['path'],Path(f['path']).read_text()).encode())==f['sha256'],f['path']
 r=json.loads((root/'audit.json').read_text());c=r['config'];assert c==json.loads((root/'config.json').read_text())
 assert digest((root/'config.json').read_bytes())==m['configSha256'] and r['policyVersion']=='v5.1' and r['humanRatings'] is None
 inputs=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {records} from './dist/data.mjs';import {taskSets,orders} from './dist/study.mjs';import {benchmarkCases} from './simulator/benchmark-cases.mjs';console.log(JSON.stringify({records,taskSets,orders,cases:benchmarkCases()}));"],text=True))

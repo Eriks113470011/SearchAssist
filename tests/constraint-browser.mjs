@@ -8,7 +8,7 @@ const input=JSON.parse(await readFile(configPath,'utf8'));
 const destination=await prepareOutput(process.argv[3]??'simulation-runs/ci-constraints-browser');let submissions=0;
 const result=await investigate(input,{onProgress:console.log,browserRunner:async config=>{
  const run=await simulateBrowser(config);
- if(['v5','v5.1'].includes(config.policyVersion))for(const s of run.sessions)for(const t of s.trials){
+ if(['v5','v5.1','v5.2'].includes(config.policyVersion))for(const s of run.sessions)for(const t of s.trials){
   assert.equal(t.recordingVerified,true);
   const submit=t.trace.find(a=>a.type==='submit');if(!submit)continue;
   submissions++;assert.equal(submit.decisionEvidence.constraints.qualified,true);assert.equal(submit.decisionEvidence.detailsVerified,true);

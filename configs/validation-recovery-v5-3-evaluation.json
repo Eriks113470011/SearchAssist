@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405
+  ],
+  "profiles": [
+    "careful-scanner",
+    "first-result-chooser",
+    "frequent-reformulator",
+    "limited-vocabulary",
+    "explanation-reader",
+    "cautious-suggestion-user"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "recordOrders": [
+    "original",
+    "reversed"
+  ],
+  "format": "searchassist-v5.3-validation-config",
+  "policyVersions": [
+    "v5.2",
+    "v5.3"
+  ],
+  "splits": [
+    "evaluation"
+  ]
+}

@@ -319,3 +319,45 @@ jobs:
           name: recovery-v52-audit-qa-${{ github.run_id }}
           path: simulation-runs/
           if-no-files-found: ignore
+  recovery-v53-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run validate:recovery-v53 -- --config configs/validation-recovery-v5-3-development.json --output simulation-runs/ci-recovery-v53-dev
+      - run: python3 tests/verify-recovery-v5-3.py simulation-runs/ci-recovery-v53-dev
+      - run: npm run validate:recovery-v53 -- --config configs/validation-recovery-v5-3-regression.json --output simulation-runs/ci-recovery-v53-regression
+      - run: python3 tests/verify-recovery-v5-3.py simulation-runs/ci-recovery-v53-regression
+      - run: npm run investigate -- --config configs/investigation-recovery-v5-3-model.json --output simulation-runs/ci-recovery-v53-directory
+      - run: python3 tests/verify-investigation.py simulation-runs/ci-recovery-v53-directory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-v53-model
+          path: simulation-runs/ci-recovery-v53-*
+  recovery-v53-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --ignore-scripts
+      - name: Use an installed Chromium browser when available
+        shell: bash
+        run: |
+          for candidate in /usr/bin/chromium /usr/bin/chromium-browser /usr/bin/google-chrome; do
+            if [ -x "$candidate" ]; then
+              echo "SEARCHASSIST_CHROMIUM_PATH=$candidate" >> "$GITHUB_ENV"
+              break
+            fi
+          done
+      - if: env.SEARCHASSIST_CHROMIUM_PATH == ''
+        run: npx playwright install --with-deps chromium
+      - run: node tests/constraint-browser.mjs configs/investigation-recovery-v5-3-browser.json simulation-runs/ci-recovery-v53-browser
+      - run: python3 tests/verify-investigation.py simulation-runs/ci-recovery-v53-browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-v53-browser
+          path: simulation-runs/ci-recovery-v53-browser

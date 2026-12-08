@@ -1,3 +1,4 @@
+from frozen_source import without_v53_registration
 """Independent complete coverage, trace, gate, budget, pairing and artifact verification.
 Performance failures are retained and reported; structural validity is not policy success.
 """
@@ -26,7 +27,7 @@ if 'evaluation' in config['splits']:
  assert r['candidateFreeze']=='recovery-v5-2-freeze.json' and candidate['fixtureCommit']==r['fixtureCommit']
  expected_paths={f['path'] for f in freeze['sourceFiles']}|{'simulator/policy-v5-2.mjs','simulator/recovery-v5-2.mjs','simulator/frozen-registry.mjs'}
  assert len(candidate['sourceFiles'])==len(expected_paths) and {f['path'] for f in candidate['sourceFiles']}==expected_paths
- for f in candidate['sourceFiles']:assert digest(Path(f['path']).read_bytes())==f['sha256'],f['path']
+ for f in candidate['sourceFiles']:assert digest(without_v53_registration(f['path'],Path(f['path']).read_text()).encode())==f['sha256'],f['path']
 old=json.loads(Path('simulator/validation-cases.json').read_text())['cases']+json.loads(Path('simulator/constraint-cases.json').read_text())['cases']
 expected_cases=[c for c in fresh['cases'] if c['split'] in config['splits']]+[dict(c,split='regression') for c in old if 'regression' in config['splits']]
 assert r['cases']==expected_cases

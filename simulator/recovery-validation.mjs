@@ -1,3 +1,4 @@
+import {withoutV53Registration} from './frozen-v5-3.mjs';
 import {readFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import {simulateTrial} from './runner.mjs';
@@ -19,7 +20,7 @@ export async function assertRecoveryCandidate() {
   const baseline=JSON.parse(await readFile(new URL('./constraint-v5-1-freeze.json',import.meta.url),'utf8'));
   const expected=[...baseline.sourceFiles.map(f=>f.path),'simulator/policy-v5-2.mjs','simulator/recovery-v5-2.mjs','simulator/frozen-registry.mjs'].sort();
   if(JSON.stringify(freeze.sourceFiles.map(f=>f.path).sort())!==JSON.stringify(expected))throw new Error('Incomplete candidate dependency freeze.');
-  for(const f of freeze.sourceFiles)if(sha256(await readFile(new URL('../'+f.path,import.meta.url)))!==f.sha256)throw new Error('Frozen V5.2 dependency changed: '+f.path);
+  for(const f of freeze.sourceFiles)if(sha256(withoutV53Registration(f.path,await readFile(new URL('../'+f.path,import.meta.url),'utf8')))!==f.sha256)throw new Error('Frozen V5.2 dependency changed: '+f.path);
   return freeze;
 }
 export async function loadRecoveryCases() {

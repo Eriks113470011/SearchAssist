@@ -9,7 +9,7 @@ import {startBrowserServer} from './browser-server.mjs';
 import {readBrowserDownload} from './browser-downloads.mjs';
 import {classifySelection,summarizeValidation,sha256} from './validation.mjs';
 import {publicChallenge,installChallengeRoutes} from './challenge-fixtures.mjs';
-import {driveChallenge,verifyModelDriver,compareStep,compareRunners} from './challenge-driver.mjs';
+import {driveChallenge,verifyModelDriver,compareStep,compareExecutedStep,compareRunners} from './challenge-driver.mjs';
 import {assertFrozenChallengeSource} from './challenge-artifacts.mjs';
 
 export function validateChallengeBrowserConfig(input,cases) {
@@ -46,7 +46,7 @@ export async function validateBrowserChallenges(input={}, {onProgress=()=>{}}={}
     runner:'matched-model-browser',browserVersion,config,cases,rows,runnerPairs,evidence,screenshots,
     fixtureHashes:{constraint:sha256(JSON.stringify(loaded.suite)),regression:loaded.regressionSha256},
     summaries:summarizeValidation(rows,['runner','policyVersion']),
-    screenshotDefinition:'First observed trace difference per case/policy across this ordered matrix, captured before executing the differing action; terminal-only differences captured after completion. Every differing trial retains its own paired trace. Screenshots are diagnostic samples, not exhaustive.',
+    screenshotDefinition:'First difference per case/policy: planned differences captured before the action, executed trace/ledger differences after the action, and terminal-only differences after completion. Every differing trial retains its own paired trace. Screenshots are diagnostic samples, not exhaustive.',
     scope:'Reused authored fixtures; no fresh held-out cases, human measurements or policy tuning. Browser runs have no interruption injections and no pacing. Raw recorder success/incorrect flags use null task targets and are not evaluation results.'});
   try {
     const {chromium}=await import('playwright');server=await startBrowserServer();
@@ -79,6 +79,8 @@ export async function validateBrowserChallenges(input={}, {onProgress=()=>{}}={}
         };
         browserTrial=await driveChallenge({...args,prompt,query,adapter,signal:controller.signal,beforeAction:async(step,i)=>{
           if(compareStep(model.steps[i],step,i))await capture('before-action');
+        },afterAction:async(executed,i)=>{
+          if(compareExecutedStep(model,executed,i))await capture(['submit','skip'].includes(executed.trace.at(-1).type)?'after-terminal':'after-action');
         }});
         browserTrial.outcome=classifySelection(browserTrial.selectedId,c.acceptableIds);
         if(!compareRunners(model,browserTrial).traceMatch)await capture('after-terminal');
@@ -97,7 +99,7 @@ export async function validateBrowserChallenges(input={}, {onProgress=()=>{}}={}
       } catch(error) {
         const page=context.pages()[0];let screenshot=null;
         if(page&&!page.isClosed())try {screenshot=`screenshots/${trialId}.png`;screenshots.set(screenshot,await page.screenshot({type:'png',animations:'disabled',timeout:5000}));}catch{screenshot=null;}
-        failedEvidence={trialId,...meta,model,browser:browserTrial??null,recording:recording??null,screenshot,pageErrors:errors};throw error;
+        failedEvidence={trialId,...meta,model,browser:browserTrial??error.challengePartialTrial??null,recording:recording??null,screenshot,pageErrors:errors};throw error;
       } finally {await context.close();}
       const comparison={trialId,...meta,...compareRunners(model,browserTrial),screenshot,screenshotStage};
       const summary=(t,runner)=>({trialId,...meta,runner,outcome:t.outcome,selectedId:t.selectedId,termination:t.termination,initialQuery:fixture.query,finalQuery:t.finalQuery,

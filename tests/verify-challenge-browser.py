@@ -22,6 +22,7 @@ fields=['runner','seed','policyVersion','profile','caseId','condition','recordOr
 key=lambda t:tuple(t[k] for k in fields)
 rows={key(t):t for t in r['rows']};assert len(rows)==len(r['rows'])
 assert set(rows)==set(itertools.product(['model','browser'],c['seeds'],c['policyVersions'],c['profiles'],cases,c['conditions'],c['recordOrders']))
+assert len({(t['runner'],t['trialId']) for t in r['rows']})==len(rows),'Duplicate runner/trial ID'
 expected_cases=json.loads(Path('simulator/validation-cases.json').read_text())['cases']+json.loads(Path('simulator/constraint-cases.json').read_text())['cases']
 expected_cases={x['id']:x for x in expected_cases}
 assert set(cases)=={case_id for case_id in c['caseIds'] if expected_cases[case_id].get('split','regression') in c['splits']}
@@ -42,12 +43,23 @@ for t in rows.values():
  if t['policyVersion']=='v5.1' and t['selectedId'] is not None:assert t['submissionQualified'] is True and t['submissionDetailsVerified'] is True
 traces=[json.loads(line) for line in gzip.decompress((root/'traces.jsonl.gz').read_bytes()).decode().splitlines()]
 assert len(traces)*2==len(rows) and len({t['trialId'] for t in traces})==len(traces)
-pairs={t['trialId']:t for t in r['runnerPairs']};assert len(pairs)==len(traces)
+cell=lambda t:tuple(t[k] for k in fields[1:])
+expected_cells={cell(t) for t in rows.values() if t['runner']=='browser'}
+assert len({cell(t) for t in traces})==len(traces),'Duplicate trace cell'
+assert {cell(t) for t in traces}==expected_cells,'Missing or unexpected trace cells'
+pairs={t['trialId']:t for t in r['runnerPairs']}
+assert len(pairs)==len(r['runnerPairs'])==len(traces),'Duplicate or missing runner pair'
+assert set(pairs)=={t['trialId'] for t in traces},'Runner pair/trace IDs differ'
+assert len({cell(t) for t in pairs.values()})==len(pairs),'Duplicate runner-pair cell'
+assert {cell(t) for t in pairs.values()}==expected_cells,'Runner-pair coverage differs'
 sampled=set()
 for t in traces:
  p=pairs[t['trialId']];model=t['model'];browser=t['browser']
+ assert cell(p)==cell(t),'Runner pair metadata differs from trace'
+ for field in ['family','split']:assert p[field]==t[field]==cases[t['caseId']][field]
  for runner,e in [('model',model),('browser',browser)]:
   row=rows[tuple([runner]+[t[f] for f in fields[1:]])]
+  assert row['trialId']==t['trialId'],'Row ID differs from trace/pair'
   for f in ['selectedId','outcome','termination','modeledActiveMs','actions','finalQuery']:assert row[f]==e[f]
   assert sum(x['durationMs'] for x in e['ledger'])==e['modeledActiveMs']
   actions=[a for a in e['trace'] if a['type'] not in ['acquire_task','budget_stop']];assert len(actions)==e['actions']
@@ -60,6 +72,7 @@ for t in traces:
    assert any(x['type']=='read_details' and x.get('attendedText') and x['durationMs']>0 for x in actions)
  if not unit:
   recording=t['recording'];assert recording['dataOrigin']=='synthetic' and recording['runner']=='browser' and recording['humanRatings'] is None and recording['ratings']==[]
+  assert recording['participant']==t['trialId'],'Recording belongs to another trial'
   assert len(recording['trials'])==1;raw=recording['trials'][0]
   assert raw['targetId'] is None and raw['selectedId']==browser['selectedId'] and raw['condition']==t['condition']
   assert raw['initialQuery']==cases[t['caseId']]['query'] and raw['finalQuery']==browser['finalQuery']
@@ -67,33 +80,56 @@ for t in traces:
   assert raw['activeElapsedMs']==browser['observedBrowserActiveMs'] and raw['wallElapsedMs']==browser['observedBrowserWallMs']
   events=[e for e in recording['events'] if e['taskIndex']==0]
   assert sum(e['type']=='task_completed' for e in events)==1
- first=None
+ def executed_difference(i):
+  entry=i+1
+  for field,kind in [('trace','executed-trace'),('ledger','charged-ledger')]:
+   a=model[field][entry] if entry<len(model[field]) else None
+   b=browser[field][entry] if entry<len(browser[field]) else None
+   if a!=b:return {'index':None if i<0 else i,'kind':kind,'entryIndex':entry,'model':a,'browser':b}
+  return None
+ first=executed_difference(-1)
  kinds=[('observation','observation'),('action','decision'),('preview','attended-evidence'),('decisionEvidence','policy-evidence'),('cost','modeled-cost')]
- for i in range(max(len(model['steps']),len(browser['steps']))):
-  if i>=len(model['steps']) or i>=len(browser['steps']):first={'index':i,'kind':'action-count'};break
-  for field,kind in kinds:
-   if model['steps'][i].get(field)!=browser['steps'][i].get(field):first={'index':i,'kind':kind};break
+ count=max(len(model['steps']),len(browser['steps']),len(model['trace'])-1,len(browser['trace'])-1,len(model['ledger'])-1,len(browser['ledger'])-1)
+ for i in range(count):
   if first:break
+  if i<max(len(model['steps']),len(browser['steps'])):
+   a=model['steps'][i] if i<len(model['steps']) else None
+   b=browser['steps'][i] if i<len(browser['steps']) else None
+   if a is None or b is None:first={'index':i,'kind':'action-count','model':a,'browser':b}
+   else:
+    for field,kind in kinds:
+     if a.get(field)!=b.get(field):first={'index':i,'kind':kind,'model':a.get(field),'browser':b.get(field)};break
+  if first is None:first=executed_difference(i)
  terminal=all(model[f]==browser[f] for f in ['outcome','selectedId','termination'])
- if first is None and not terminal:first={'index':None,'kind':'terminal'}
+ if first is None and not terminal:first={'index':None,'kind':'terminal','model':{f:model[f] for f in ['outcome','selectedId','termination']},'browser':{f:browser[f] for f in ['outcome','selectedId','termination']}}
  assert p['outcomeMatch']==(model['outcome']==browser['outcome']) and p['selectionMatch']==(model['selectedId']==browser['selectedId'])
- assert p['terminationMatch']==(model['termination']==browser['termination']) and p['traceMatch']==(first is None)
+ assert p['terminationMatch']==(model['termination']==browser['termination']) and p['traceMatch']==(first is None),'Trace agreement flags differ'
+ assert p['plannedStepsMatch']==(model['steps']==browser['steps'])
+ assert p['executedTraceMatch']==(model['trace']==browser['trace'])
+ assert p['ledgerMatch']==(model['ledger']==browser['ledger'])
  assert p['deltaModeledActiveMs']==browser['modeledActiveMs']-model['modeledActiveMs']
  assert p['modeledCostMatch']==(browser['modeledActiveMs']==model['modeledActiveMs'])
  if first:
   assert p['firstDifference']['kind']==first['kind'] and p['firstDifference']['index']==first['index']
+  assert p['firstDifference'].get('model')==first['model'] and p['firstDifference'].get('browser')==first['browser']
+  if 'entryIndex' in first:assert p['firstDifference']['entryIndex']==first['entryIndex']
   sample_key=(t['caseId'],t['policyVersion'])
   if sample_key not in sampled and not unit:
-   assert p['screenshot'] in listed and p['screenshotStage'] in ['before-action','after-terminal']
+   assert p['screenshot'] in listed and p['screenshotStage'] in ['before-action','after-action','after-terminal']
    assert (root/p['screenshot']).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
   sampled.add(sample_key)
  else:assert p['firstDifference'] is None
 assert len(r['policyPairs'])*2==len(rows)
+policy_key=lambda t:tuple(t[k] for k in ['runner','seed','profile','caseId','condition','recordOrder'])
+assert len({policy_key(t) for t in r['policyPairs']})==len(r['policyPairs']),'Duplicate policy pair'
+assert {policy_key(t) for t in r['policyPairs']}=={policy_key(t) for t in rows.values() if t['policyVersion']=='v5.1'},'Policy pair coverage differs'
 for p in r['policyPairs']:
  base=(p['runner'],p['seed']);tail=(p['profile'],p['caseId'],p['condition'],p['recordOrder'])
  before=rows[base+('v4',)+tail];after=rows[base+('v5.1',)+tail]
  assert (p['beforeOutcome'],p['afterOutcome'])==(before['outcome'],after['outcome'])
  assert p['deltaModeledActiveMs']==after['modeledActiveMs']-before['modeledActiveMs']
+assert len(r['summaries'])==len({(s['runner'],s['policyVersion']) for s in r['summaries']})==4
+assert {(s['runner'],s['policyVersion']) for s in r['summaries']}==set(itertools.product(['model','browser'],c['policyVersions']))
 for s in r['summaries']:
  rs=[t for t in rows.values() if t['runner']==s['runner'] and t['policyVersion']==s['policyVersion']]
  assert len(rs)==s['tasks']

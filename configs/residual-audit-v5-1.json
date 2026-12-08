@@ -1,0 +1,19 @@
+{
+  "format": "searchassist-residual-audit-config",
+  "schemaVersion": 1,
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "profiles": [
+    "careful-scanner",
+    "first-result-chooser",
+    "frequent-reformulator",
+    "limited-vocabulary",
+    "explanation-reader",
+    "cautious-suggestion-user"
+  ]
+}

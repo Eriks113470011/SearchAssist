@@ -294,3 +294,12 @@ python3 tests/verify-residual-audit.py simulation-runs/residual-v5-1-001
 ```
 
 The full audit reproduces 7,380 model baseline trials, preserves all 86 residual traces and 258 failure-conditioned diagnostic controls, and cross-checks the single A browser skip against an archived CI recording. It identifies 60 vocabulary-queue skips, six typing-slip recovery skips and 20 weak-topic first-result selections. These are diagnostics on reused synthetic fixtures, not a new policy or fresh browser evaluation. See [the findings, limitations and next-step protocol](docs/RESIDUAL-AUDIT-V5-1.md).
+
+### V5.2 prospective recovery evaluation
+
+V5.2 copies visible prompt terms, permits one slip-prone correction of a mistyped intended query, and checks service evidence while inspecting bounded alternatives. V5.1, the engine, A/B/C, profiles and existing budgets stay fixed. The 30 new cases were committed before implementation; development, evaluation and reused regressions have separate reports. Evaluation requires a committed candidate-source freeze. See [V5.2 instructions and limitations](docs/V5-2-RECOVERY.md) and [pre-implementation protocol](docs/V5-2-EVALUATION-PROTOCOL.md).
+
+```sh
+npm run validate:recovery -- --config configs/validation-recovery-v5-2-evaluation.json --output simulation-runs/recovery-v52-eval-001
+python3 tests/verify-recovery.py simulation-runs/recovery-v52-eval-001
+```

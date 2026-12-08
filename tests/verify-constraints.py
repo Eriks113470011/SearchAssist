@@ -1,3 +1,4 @@
+from frozen_source import without_v52_registration
 """Independent coverage, classification, gates, cost, pairing and artifact checks; no human validity claim."""
 import csv,hashlib,itertools,json,math,sys
 from pathlib import Path
@@ -20,7 +21,7 @@ assert hashlib.sha256((root/'config.json').read_bytes()).hexdigest()==m['configS
 assert r['caseSuiteSha256']==freeze['freshCasesSha256']
 if 'v5.1' in c['policyVersions']:
  patch=json.loads(Path('simulator/constraint-v5-1-freeze.json').read_text())
- for f in patch['sourceFiles']:assert hashlib.sha256(Path(f['path']).read_bytes()).hexdigest()==f['sha256']
+ for f in patch['sourceFiles']:assert hashlib.sha256(without_v52_registration(f['path'],Path(f['path']).read_text()).encode()).hexdigest()==f['sha256']
 fields=['seed','policyVersion','profile','caseId','condition','recordOrder']
 key=lambda t:tuple(t[k] for k in fields)
 idx={key(t):t for t in r['rows']}

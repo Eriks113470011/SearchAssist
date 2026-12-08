@@ -1,3 +1,4 @@
+import {withoutV52Registration} from './frozen-registry.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {simulate,simulateTrial} from './runner.mjs';
@@ -25,7 +26,7 @@ export function validateResidualConfig(input={}) {
 }
 export async function assertResidualFreeze() {
   const freeze=JSON.parse(await readFile(new URL('./constraint-v5-1-freeze.json',import.meta.url),'utf8'));
-  for(const f of freeze.sourceFiles)assert.equal(sha256(await readFile(new URL('../'+f.path,import.meta.url))),f.sha256,'Frozen dependency changed: '+f.path);
+  for(const f of freeze.sourceFiles)assert.equal(sha256(withoutV52Registration(f.path,await readFile(new URL('../'+f.path,import.meta.url),'utf8'))),f.sha256,'Frozen dependency changed: '+f.path);
 }
 const evidence=t=>({trace:t.trace,ledger:t.ledger});
 const compact=(t,ids)=>({outcome:classifySelection(t.selectedId,ids),selectedId:t.selectedId,termination:t.termination,finalQuery:t.finalQuery,

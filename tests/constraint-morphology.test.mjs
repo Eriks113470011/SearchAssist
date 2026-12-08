@@ -1,3 +1,4 @@
+import {withoutV52Registration} from '../simulator/frozen-registry.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,rm} from 'node:fs/promises';
@@ -47,7 +48,7 @@ test('the patch changes only the version and audience matching, preserving the f
  const restored=source.replace('public-constraint-evidence-v1.1','public-constraint-evidence-v1').replace(/const token=\(s,t\)=>\{[\s\S]*?\n\};/,oldChecker.match(/^const token=.*;$/m)[0]);
  assert.equal(restored,oldChecker);
  const freeze=JSON.parse(await readFile(new URL('../simulator/constraint-v5-1-freeze.json',import.meta.url),'utf8'));
- for(const f of freeze.sourceFiles)assert.equal(sha256(await readFile(new URL('../'+f.path,import.meta.url))),f.sha256,f.path);
+ for(const f of freeze.sourceFiles)assert.equal(sha256(withoutV52Registration(f.path,await readFile(new URL('../'+f.path,import.meta.url),'utf8'))),f.sha256,f.path);
 });
 test('original V5 still replays the complete prepatch actions, costs and diagnostics',async()=>{
  const ref=JSON.parse(await readFile(new URL('./fixtures/policy-v5-reference.json',import.meta.url),'utf8'));

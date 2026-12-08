@@ -31,7 +31,7 @@ To repeat another seed, copy a configuration and replace its `seeds` array. A ba
 
 ## Isolation and evaluator boundary
 
-Each browser trial uses a fresh Playwright context with service workers blocked and requests restricted to the owned localhost server. Two responses are replaced within that context: `data.mjs` exports only allowlisted public records, and the task declaration in `study.mjs` supplies the public prompt/query. All other modules and shipped controls are unchanged. No production file or ordinary server behavior is edited.
+Each browser trial uses a fresh Playwright context with service workers blocked and requests restricted to the owned localhost server. Attempted external asset origins (such as the shipped Google Fonts stylesheet) remain blocked and are logged in the browser trace metadata; a blocked asset request does not itself fail retrieval. Two responses are replaced within that context: `data.mjs` exports only allowlisted public records, and the task declaration in `study.mjs` supplies the public prompt/query. All other modules and shipped controls are unchanged. No production file or ordinary server behavior is edited.
 
 The policy receives opaque handles and the public evidence it explicitly attends. Acceptable-answer arrays, rationale and evaluator metadata are never included in injected modules or passed to the policy. Record IDs are ordinary public record identifiers; their membership in the acceptable set stays outside the browser. Answers are classified externally after terminal execution.
 

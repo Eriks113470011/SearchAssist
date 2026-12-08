@@ -14,4 +14,4 @@ try {
   for(const row of result.rows.filter(t=>t.policyVersion==='v5.1'&&t.selectedId!==null)){assert.equal(row.submissionQualified,true);assert.equal(row.submissionDetailsVerified,true);}
   await writeChallengeArtifacts(result,destination);
   console.log(JSON.stringify({output:destination.output,summaries:result.summaries,outcomeDifferences:result.runnerPairs.filter(p=>!p.outcomeMatch).length,traceDifferences:result.runnerPairs.filter(p=>!p.traceMatch).length}));
-} catch(error) {if(error.challengeFailure)await writeChallengeArtifacts(error.challengeFailure,destination);throw error;}
+} catch(error) {if(error.challengeFailure)await writeChallengeArtifacts(error.challengeFailure,destination);throw new Error(error.message);}

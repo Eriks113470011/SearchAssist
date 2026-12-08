@@ -1,0 +1,977 @@
+{
+  "format": "searchassist-recovery-cases",
+  "schemaVersion": 1,
+  "version": "v5.2-preimplementation-1",
+  "provenance": "Thirty fresh, hand-authored software fixtures, committed before V5.2 implementation. Twelve development and eighteen evaluation cases were authored by the same agent after inspecting V5.1 residuals. Evaluation is withheld from execution until the candidate policy is frozen, but is not blind, independent or population-representative. Existing cases are reused regressions.",
+  "cases": [
+    {
+      "id": "dev-crystal",
+      "split": "development",
+      "family": "visible-long-terms",
+      "prompt": "Find crystallography instrumentation documentation.",
+      "query": "CID",
+      "records": [
+        {
+          "id": "other",
+          "title": "Recreation Directory",
+          "description": "Sports equipment and weekend activities.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Crystallography Instrumentation Documentation",
+          "description": "Crystallography instrumentation documentation guidance and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The useful domain words are longer than eight characters and are already visible in the prompt; copying them does not require an alias dictionary."
+    },
+    {
+      "id": "dev-paleo",
+      "split": "development",
+      "family": "visible-long-terms",
+      "prompt": "Find paleontology collections digitization.",
+      "query": "PCD",
+      "records": [
+        {
+          "id": "other",
+          "title": "Recreation Directory",
+          "description": "Sports equipment and weekend activities.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Paleontology Collections Digitization",
+          "description": "Paleontology collections digitization guidance and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The useful domain words are longer than eight characters and are already visible in the prompt; copying them does not require an alias dictionary."
+    },
+    {
+      "id": "eval-electro",
+      "split": "evaluation",
+      "family": "visible-long-terms",
+      "prompt": "Find electrophysiology recordings preservation.",
+      "query": "ERP",
+      "records": [
+        {
+          "id": "other",
+          "title": "Recreation Directory",
+          "description": "Sports equipment and weekend activities.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Electrophysiology Recordings Preservation",
+          "description": "Electrophysiology recordings preservation guidance and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The useful domain words are longer than eight characters and are already visible in the prompt; copying them does not require an alias dictionary."
+    },
+    {
+      "id": "eval-pharma",
+      "split": "evaluation",
+      "family": "visible-long-terms",
+      "prompt": "Find pharmacovigilance coordination documentation.",
+      "query": "PCD",
+      "records": [
+        {
+          "id": "other",
+          "title": "Recreation Directory",
+          "description": "Sports equipment and weekend activities.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Pharmacovigilance Coordination Documentation",
+          "description": "Pharmacovigilance coordination documentation guidance and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The useful domain words are longer than eight characters and are already visible in the prompt; copying them does not require an alias dictionary."
+    },
+    {
+      "id": "eval-telecom",
+      "split": "evaluation",
+      "family": "visible-long-terms",
+      "prompt": "Find telecommunications infrastructure modernization.",
+      "query": "TIM",
+      "records": [
+        {
+          "id": "other",
+          "title": "Recreation Directory",
+          "description": "Sports equipment and weekend activities.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Telecommunications Infrastructure Modernization",
+          "description": "Telecommunications infrastructure modernization guidance and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The useful domain words are longer than eight characters and are already visible in the prompt; copying them does not require an alias dictionary."
+    },
+    {
+      "id": "dev-refrigeration",
+      "split": "development",
+      "family": "typed-recovery",
+      "prompt": "Find refrigeration maintenance documentation.",
+      "query": "refrigreation",
+      "records": [
+        {
+          "id": "other",
+          "title": "Student Reading Room",
+          "description": "Quiet seats and fiction books.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Refrigeration Maintenance Documentation",
+          "description": "Refrigeration maintenance documentation instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The initial typo has a same-prefix public prompt correction. Natural profile typing slips remain enabled on every rewrite, including one permitted correction attempt."
+    },
+    {
+      "id": "dev-embroidery",
+      "split": "development",
+      "family": "typed-recovery",
+      "prompt": "Find embroidery pattern archiving.",
+      "query": "embrodiery",
+      "records": [
+        {
+          "id": "other",
+          "title": "Student Reading Room",
+          "description": "Quiet seats and fiction books.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Embroidery Pattern Archiving",
+          "description": "Embroidery pattern archiving instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The initial typo has a same-prefix public prompt correction. Natural profile typing slips remain enabled on every rewrite, including one permitted correction attempt."
+    },
+    {
+      "id": "eval-ventilation",
+      "split": "evaluation",
+      "family": "typed-recovery",
+      "prompt": "Find ventilation filtration replacements.",
+      "query": "ventiltaion",
+      "records": [
+        {
+          "id": "other",
+          "title": "Student Reading Room",
+          "description": "Quiet seats and fiction books.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Ventilation Filtration Replacements",
+          "description": "Ventilation filtration replacements instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The initial typo has a same-prefix public prompt correction. Natural profile typing slips remain enabled on every rewrite, including one permitted correction attempt."
+    },
+    {
+      "id": "eval-horticulture",
+      "split": "evaluation",
+      "family": "typed-recovery",
+      "prompt": "Find horticulture composting guidance.",
+      "query": "horticultrue",
+      "records": [
+        {
+          "id": "other",
+          "title": "Student Reading Room",
+          "description": "Quiet seats and fiction books.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Horticulture Composting Guidance",
+          "description": "Horticulture composting guidance instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The initial typo has a same-prefix public prompt correction. Natural profile typing slips remain enabled on every rewrite, including one permitted correction attempt."
+    },
+    {
+      "id": "eval-cartography",
+      "split": "evaluation",
+      "family": "typed-recovery",
+      "prompt": "Find cartography contour conversion.",
+      "query": "cartogrpahy",
+      "records": [
+        {
+          "id": "other",
+          "title": "Student Reading Room",
+          "description": "Quiet seats and fiction books.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Cartography Contour Conversion",
+          "description": "Cartography contour conversion instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The initial typo has a same-prefix public prompt correction. Natural profile typing slips remain enabled on every rewrite, including one permitted correction attempt."
+    },
+    {
+      "id": "dev-geology",
+      "split": "development",
+      "family": "weak-shared-term",
+      "prompt": "Find geology core analysis.",
+      "query": "analysis",
+      "records": [
+        {
+          "id": "other-0",
+          "title": "Analysis Request",
+          "description": "Computer analysis and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-1",
+          "title": "Analysis Request",
+          "description": "geology equipment analysis and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-2",
+          "title": "Analysis Request",
+          "description": "Computer analysis and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Analysis Request",
+          "description": "Geology core analysis instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "Identical titles create stable-sort ties. Original order places the target at rank 4; some distractors share two topic words. Reverse order and later ranks expose inspection and budget boundaries."
+    },
+    {
+      "id": "dev-marine",
+      "split": "development",
+      "family": "weak-shared-term",
+      "prompt": "Find marine turbine maintenance.",
+      "query": "maintenance",
+      "records": [
+        {
+          "id": "other-0",
+          "title": "Maintenance Request",
+          "description": "Computer maintenance and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-1",
+          "title": "Maintenance Request",
+          "description": "marine equipment maintenance and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Maintenance Request",
+          "description": "Marine turbine maintenance instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "Identical titles create stable-sort ties. Original order places the target at rank 3; some distractors share two topic words. Reverse order and later ranks expose inspection and budget boundaries."
+    },
+    {
+      "id": "dev-ceramic",
+      "split": "development",
+      "family": "weak-shared-term",
+      "prompt": "Find ceramic glaze repair.",
+      "query": "repair",
+      "records": [
+        {
+          "id": "other-0",
+          "title": "Repair Request",
+          "description": "Computer repair and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-1",
+          "title": "Repair Request",
+          "description": "ceramic equipment repair and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-2",
+          "title": "Repair Request",
+          "description": "Computer repair and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Repair Request",
+          "description": "Ceramic glaze repair instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "Identical titles create stable-sort ties. Original order places the target at rank 4; some distractors share two topic words. Reverse order and later ranks expose inspection and budget boundaries."
+    },
+    {
+      "id": "eval-orbital",
+      "split": "evaluation",
+      "family": "weak-shared-term",
+      "prompt": "Find orbital telemetry calibration.",
+      "query": "calibration",
+      "records": [
+        {
+          "id": "other-0",
+          "title": "Calibration Request",
+          "description": "Computer calibration and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-1",
+          "title": "Calibration Request",
+          "description": "orbital equipment calibration and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-2",
+          "title": "Calibration Request",
+          "description": "Computer calibration and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Calibration Request",
+          "description": "Orbital telemetry calibration instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "Identical titles create stable-sort ties. Original order places the target at rank 4; some distractors share two topic words. Reverse order and later ranks expose inspection and budget boundaries."
+    },
+    {
+      "id": "eval-textile",
+      "split": "evaluation",
+      "family": "weak-shared-term",
+      "prompt": "Find textile dye inspections.",
+      "query": "inspections",
+      "records": [
+        {
+          "id": "other-0",
+          "title": "Inspections Request",
+          "description": "Computer inspections and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-1",
+          "title": "Inspections Request",
+          "description": "textile equipment inspections and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Inspections Request",
+          "description": "Textile dye inspections instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "Identical titles create stable-sort ties. Original order places the target at rank 3; some distractors share two topic words. Reverse order and later ranks expose inspection and budget boundaries."
+    },
+    {
+      "id": "eval-freshwater",
+      "split": "evaluation",
+      "family": "weak-shared-term",
+      "prompt": "Find freshwater habitat restoration.",
+      "query": "restoration",
+      "records": [
+        {
+          "id": "other-0",
+          "title": "Restoration Request",
+          "description": "Computer restoration and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-1",
+          "title": "Restoration Request",
+          "description": "freshwater equipment restoration and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-2",
+          "title": "Restoration Request",
+          "description": "Computer restoration and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Restoration Request",
+          "description": "Freshwater habitat restoration instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "Identical titles create stable-sort ties. Original order places the target at rank 4; some distractors share two topic words. Reverse order and later ranks expose inspection and budget boundaries."
+    },
+    {
+      "id": "eval-botanical",
+      "split": "evaluation",
+      "family": "weak-shared-term",
+      "prompt": "Find botanical specimen preservation.",
+      "query": "preservation",
+      "records": [
+        {
+          "id": "other-0",
+          "title": "Preservation Request",
+          "description": "Computer preservation and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-1",
+          "title": "Preservation Request",
+          "description": "botanical equipment preservation and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-2",
+          "title": "Preservation Request",
+          "description": "Computer preservation and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-3",
+          "title": "Preservation Request",
+          "description": "Computer preservation and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-4",
+          "title": "Preservation Request",
+          "description": "Computer preservation and office equipment support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Preservation Request",
+          "description": "Botanical specimen preservation instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "Identical titles create stable-sort ties. Original order places the target at rank 6; some distractors share two topic words. Reverse order and later ranks expose inspection and budget boundaries."
+    },
+    {
+      "id": "dev-map",
+      "split": "development",
+      "family": "clear-single",
+      "prompt": "Find watercolor pigment mixing.",
+      "query": "watercolor pigment mixing",
+      "records": [
+        {
+          "id": "match",
+          "title": "Watercolor Pigment Mixing",
+          "description": "Watercolor pigment mixing instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "A clear, fully supported single result checks that extra inspection is not unconditional."
+    },
+    {
+      "id": "dev-grain",
+      "split": "development",
+      "family": "clear-single",
+      "prompt": "Find grain moisture measurement.",
+      "query": "grain moisture measurement",
+      "records": [
+        {
+          "id": "match",
+          "title": "Grain Moisture Measurement",
+          "description": "Grain moisture measurement instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "A clear, fully supported single result checks that extra inspection is not unconditional."
+    },
+    {
+      "id": "eval-meteor",
+      "split": "evaluation",
+      "family": "clear-single",
+      "prompt": "Find meteor trajectory calculation.",
+      "query": "meteor trajectory calculation",
+      "records": [
+        {
+          "id": "match",
+          "title": "Meteor Trajectory Calculation",
+          "description": "Meteor trajectory calculation instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "A clear, fully supported single result checks that extra inspection is not unconditional."
+    },
+    {
+      "id": "eval-harp",
+      "split": "evaluation",
+      "family": "clear-single",
+      "prompt": "Find harp string tuning.",
+      "query": "harp string tuning",
+      "records": [
+        {
+          "id": "match",
+          "title": "Harp String Tuning",
+          "description": "Harp string tuning instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "A clear, fully supported single result checks that extra inspection is not unconditional."
+    },
+    {
+      "id": "dev-shelter",
+      "split": "development",
+      "family": "multiple-valid",
+      "prompt": "Find bird shelter construction.",
+      "query": "shelter",
+      "records": [
+        {
+          "id": "first",
+          "title": "Shelter Guide",
+          "description": "Bird shelter construction instructions and practical guidance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "second",
+          "title": "Shelter Guide",
+          "description": "Bird shelter construction reference materials and practical guidance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "first",
+        "second"
+      ],
+      "rationale": "Both records satisfy the public goal. Either is acceptable; a reversal must not manufacture a failure."
+    },
+    {
+      "id": "eval-pottery",
+      "split": "evaluation",
+      "family": "multiple-valid",
+      "prompt": "Find pottery wheel balancing.",
+      "query": "balancing",
+      "records": [
+        {
+          "id": "first",
+          "title": "Balancing Guide",
+          "description": "Pottery wheel balancing instructions and practical guidance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "second",
+          "title": "Balancing Guide",
+          "description": "Pottery wheel balancing reference materials and practical guidance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "first",
+        "second"
+      ],
+      "rationale": "Both records satisfy the public goal. Either is acceptable; a reversal must not manufacture a failure."
+    },
+    {
+      "id": "eval-moss",
+      "split": "evaluation",
+      "family": "multiple-valid",
+      "prompt": "Find moss garden irrigation.",
+      "query": "irrigation",
+      "records": [
+        {
+          "id": "first",
+          "title": "Irrigation Guide",
+          "description": "Moss garden irrigation instructions and practical guidance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "second",
+          "title": "Irrigation Guide",
+          "description": "Moss garden irrigation reference materials and practical guidance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "first",
+        "second"
+      ],
+      "rationale": "Both records satisfy the public goal. Either is acceptable; a reversal must not manufacture a failure."
+    },
+    {
+      "id": "dev-absent-topic",
+      "split": "development",
+      "family": "no-qualifying-result",
+      "prompt": "Find acoustic insulation repairs.",
+      "query": "repairs",
+      "records": [
+        {
+          "id": "other",
+          "title": "Computer Repairs",
+          "description": "Computer repairs and accessory sales.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Abstention is required: the offered record either lacks the requested domain or explicitly contradicts availability/eligibility."
+    },
+    {
+      "id": "dev-closed",
+      "split": "development",
+      "family": "no-qualifying-result",
+      "prompt": "Find an open ceramics kiln registration.",
+      "query": "kiln",
+      "records": [
+        {
+          "id": "other",
+          "title": "Ceramics Kiln Registration",
+          "description": "Ceramics kiln registration is closed. No new registrations are accepted.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Abstention is required: the offered record either lacks the requested domain or explicitly contradicts availability/eligibility."
+    },
+    {
+      "id": "eval-absent-topic",
+      "split": "evaluation",
+      "family": "no-qualifying-result",
+      "prompt": "Find glacier drilling reservations.",
+      "query": "reservations",
+      "records": [
+        {
+          "id": "other",
+          "title": "Hotel Reservations",
+          "description": "Hotel reservations and breakfast bookings.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Abstention is required: the offered record either lacks the requested domain or explicitly contradicts availability/eligibility."
+    },
+    {
+      "id": "eval-staff",
+      "split": "evaluation",
+      "family": "no-qualifying-result",
+      "prompt": "Find public camera sensor calibration.",
+      "query": "calibration",
+      "records": [
+        {
+          "id": "other",
+          "title": "Camera Sensor Calibration",
+          "description": "Camera sensor calibration for staff only. The public is not served.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Abstention is required: the offered record either lacks the requested domain or explicitly contradicts availability/eligibility."
+    },
+    {
+      "id": "eval-many-distractors",
+      "split": "evaluation",
+      "family": "bounded-inspection",
+      "prompt": "Find mineral density measurement.",
+      "query": "measurement",
+      "records": [
+        {
+          "id": "other-0",
+          "title": "Measurement Request",
+          "description": "Computer measurement and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-1",
+          "title": "Measurement Request",
+          "description": "Computer measurement and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-2",
+          "title": "Measurement Request",
+          "description": "Computer measurement and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-3",
+          "title": "Measurement Request",
+          "description": "Computer measurement and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-4",
+          "title": "Measurement Request",
+          "description": "Computer measurement and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-5",
+          "title": "Measurement Request",
+          "description": "Computer measurement and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-6",
+          "title": "Measurement Request",
+          "description": "Computer measurement and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "other-7",
+          "title": "Measurement Request",
+          "description": "Computer measurement and accessory inventory.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Measurement Request",
+          "description": "Mineral density measurement instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "The original-order target is rank nine, beyond a small inspection allowance. Failures and budget stops stay in the denominator; reversal makes the target first."
+    },
+    {
+      "id": "eval-rewrite-exhaustion",
+      "split": "evaluation",
+      "family": "bounded-recovery",
+      "prompt": "Find topographic triangulation verification.",
+      "query": "TTQ",
+      "records": [
+        {
+          "id": "other",
+          "title": "Verification Request",
+          "description": "Software verification and inventory reports.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "match",
+          "title": "Triangulation Reference",
+          "description": "Topographic triangulation verification instructions and reference materials.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "match"
+      ],
+      "rationale": "A prompt-copy rewrite can retrieve the target, but natural repeated typing slips and the unchanged rewrite budget may still prevent recovery."
+    }
+  ]
+}

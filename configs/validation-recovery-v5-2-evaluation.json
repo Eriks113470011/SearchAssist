@@ -1,0 +1,35 @@
+{
+  "format": "searchassist-recovery-validation-config",
+  "schemaVersion": 1,
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305
+  ],
+  "profiles": [
+    "careful-scanner",
+    "first-result-chooser",
+    "frequent-reformulator",
+    "limited-vocabulary",
+    "explanation-reader",
+    "cautious-suggestion-user"
+  ],
+  "policyVersions": [
+    "v5.1",
+    "v5.2"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "recordOrders": [
+    "original",
+    "reversed"
+  ],
+  "splits": [
+    "evaluation"
+  ]
+}

@@ -236,3 +236,20 @@ jobs:
             simulation-runs/
           if-no-files-found: ignore
 
+
+  residual-audit-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run audit:residuals -- --config configs/residual-audit-v5-1.json --output simulation-runs/ci-residual-v5-1
+      - run: python3 tests/verify-residual-audit.py simulation-runs/ci-residual-v5-1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: residual-audit-qa-${{ github.run_id }}
+          path: simulation-runs/
+          if-no-files-found: ignore

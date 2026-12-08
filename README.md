@@ -282,3 +282,15 @@ python3 tests/verify-constraints.py simulation-runs/constraints-001
 ```
 
 V5.1 corrects the singular/plural audience regression identified in local PR #16 testing. Original V5 remains frozen. Use the new `*-v5-1*.json` configurations and the [V5.1 Mac testing commands](docs/CONSTRAINT-POLICY-V5-1.md) to evaluate the corrected policy. Historical sanity regressions are now visible per case and guarded in CI.
+
+
+### Frozen V5.1 residual audit
+
+Trace the remaining A skips and historical spelling/distractor failures without tuning V5.1 or changing the engine, interfaces or budgets:
+
+```sh
+npm run audit:residuals -- --config configs/residual-audit-v5-1.json --output simulation-runs/residual-v5-1-001
+python3 tests/verify-residual-audit.py simulation-runs/residual-v5-1-001
+```
+
+The full audit reproduces 7,380 model baseline trials, preserves all 86 residual traces and 258 failure-conditioned diagnostic controls, and cross-checks the single A browser skip against an archived CI recording. It identifies 60 vocabulary-queue skips, six typing-slip recovery skips and 20 weak-topic first-result selections. These are diagnostics on reused synthetic fixtures, not a new policy or fresh browser evaluation. See [the findings, limitations and next-step protocol](docs/RESIDUAL-AUDIT-V5-1.md).

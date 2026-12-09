@@ -12,3 +12,5 @@ qa-fixtures/
 simulation-runs/
 
 __pycache__/
+
+build/

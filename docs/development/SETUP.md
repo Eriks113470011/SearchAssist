@@ -6,7 +6,8 @@ Run commands from the repository root unless noted otherwise.
 
 | Activity | Requirements |
 | --- | --- |
-| Frontend | Modern browser and an HTTP static server; Python 3 is sufficient |
+| Submission frontend | Node.js 22+ to build, a modern browser, and an HTTP static server |
+| Archived benchmark frontend | Modern browser and an HTTP static server; Python 3 is sufficient |
 | Node tests, syntax checks, model benchmarks | Node.js 22+ |
 | Artifact verification | Python 3; benchmark verifiers use the standard library |
 | Browser tests/benchmarks | Node.js 22+, pinned Playwright package, Chrome/Chromium |
@@ -15,10 +16,15 @@ Run commands from the repository root unless noted otherwise.
 ## Serve the application
 
 ```sh
-python3 -m http.server 8080 --directory dist
+node scripts/build-frontend.mjs
+python3 -m http.server 8080 --directory build
 ```
 
-Open [http://localhost:8080](http://localhost:8080) and leave the server running. `dist/` is editable static source, with no build step, database, API key, or inference service. Optional Google Fonts has system-font fallbacks.
+Open [http://localhost:8080](http://localhost:8080) and leave the server running. No package installation, database, API key, or inference service is needed. Rebuild after editing `frontend/`; `build/` is generated and ignored. Optional Google Fonts has system-font fallbacks.
+
+The end-user product is at `/`. Open `/demo/` separately for the professor/research interface.
+
+For the unchanged archived benchmark UI, serve `dist/` instead. Benchmark runners still target that interface; the product imports only its directory and engine under `build/core/`. The separate `/demo/` entry loads the archived application for research comparison and study/review tools.
 
 ## Check Node and run tests
 

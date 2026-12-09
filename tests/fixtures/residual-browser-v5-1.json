@@ -1,0 +1,217 @@
+{
+  "format": "searchassist-residual-browser-reference",
+  "schemaVersion": 1,
+  "dataOrigin": "synthetic",
+  "calibrationStatus": "uncalibrated",
+  "humanRatings": null,
+  "source": {
+    "workflowRunId": 48056856947,
+    "artifactId": 16166193237,
+    "artifactZipSha256": "0e6d1665861a1d24cbf112bea9d880579cc6276cdc6ba4542e360181ada218f6",
+    "sourceCommit": "fa64f7f956bc7e28e8dace59174d0dd5be784603",
+    "headCommit": "d5871da1306ea1e20f870eb574a589c856e1daaa",
+    "investigationJsonSha256": "e2144c19f92ebd76824b286ec577e8cba5420ff26928b21e2685e68e1e7efc16",
+    "runtime": {
+      "node": "v22.23.5",
+      "platform": "linux"
+    },
+    "browserProvenance": {
+      "adapterVersion": "guided-dom-v3",
+      "rngVersion": "fnv1a32-mulberry32-keyed-v1",
+      "timingVersion": "operator-cost-hypotheses-v1",
+      "browserVersion": "158.0.8127.88",
+      "browserControlMode": "playwright-isolated-context",
+      "reconciliationVersion": "recorded-browser-actions-v2",
+      "measurementDefinition": "modeled-operator-time-v1",
+      "browserMeasurementDefinition": "active-time-v2-automation",
+      "resolvedProfiles": {
+        "careful-scanner": {
+          "scanLimit": 5,
+          "threshold": 0.42,
+          "rankBias": 0.01,
+          "recognitionNoise": 0.1,
+          "verifyDetails": true,
+          "suggestionAcceptance": 0.35,
+          "explanationAttention": 0.35,
+          "vocabulary": "broad",
+          "timeScale": 1.2,
+          "typingErrorRate": 0.02
+        },
+        "first-result-chooser": {
+          "scanLimit": 1,
+          "threshold": 0.15,
+          "rankBias": 0.12,
+          "recognitionNoise": 0.24,
+          "verifyDetails": false,
+          "suggestionAcceptance": 0.15,
+          "explanationAttention": 0.05,
+          "vocabulary": "basic",
+          "timeScale": 0.8,
+          "typingErrorRate": 0.08
+        },
+        "frequent-reformulator": {
+          "scanLimit": 3,
+          "threshold": 0.5,
+          "rankBias": 0.02,
+          "recognitionNoise": 0.15,
+          "verifyDetails": false,
+          "suggestionAcceptance": 0.1,
+          "explanationAttention": 0.15,
+          "vocabulary": "broad",
+          "timeScale": 1,
+          "typingErrorRate": 0.03
+        },
+        "limited-vocabulary": {
+          "scanLimit": 2,
+          "threshold": 0.48,
+          "rankBias": 0.04,
+          "recognitionNoise": 0.2,
+          "verifyDetails": false,
+          "suggestionAcceptance": 0.4,
+          "explanationAttention": 0.15,
+          "vocabulary": "basic",
+          "timeScale": 1.4,
+          "typingErrorRate": 0.08
+        },
+        "explanation-reader": {
+          "scanLimit": 4,
+          "threshold": 0.42,
+          "rankBias": 0.01,
+          "recognitionNoise": 0.1,
+          "verifyDetails": true,
+          "suggestionAcceptance": 0.4,
+          "explanationAttention": 1,
+          "vocabulary": "broad",
+          "timeScale": 1.1,
+          "typingErrorRate": 0.02
+        },
+        "cautious-suggestion-user": {
+          "scanLimit": 4,
+          "threshold": 0.48,
+          "rankBias": 0.02,
+          "recognitionNoise": 0.12,
+          "verifyDetails": true,
+          "suggestionAcceptance": 1,
+          "explanationAttention": 0.5,
+          "vocabulary": "broad",
+          "timeScale": 1.2,
+          "typingErrorRate": 0.02
+        }
+      }
+    }
+  },
+  "seed": 201,
+  "policyVersion": "v5.1",
+  "profile": "first-result-chooser",
+  "order": "BAC",
+  "setRotation": 2,
+  "participant": "SIM_00006",
+  "trial": {
+    "taskIndex": 5,
+    "condition": "A",
+    "taskSet": 1,
+    "queryType": "spelling",
+    "targetId": "calendar",
+    "selectedId": null,
+    "success": false,
+    "skipped": true,
+    "elapsedMs": 283,
+    "activeElapsedMs": 283,
+    "wallElapsedMs": 282,
+    "pauseCount": 0,
+    "resumeCount": 0,
+    "restored": false,
+    "initialQuery": "calender",
+    "finalQuery": "changing event",
+    "queryReformulations": 4,
+    "resultOpens": 0,
+    "incorrectResultOpens": 0,
+    "incorrectFinalSelection": false
+  },
+  "events": [
+    {
+      "query": "calender",
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "task_started",
+      "elapsedMs": 0,
+      "wallElapsedMs": 0
+    },
+    {
+      "source": "typing",
+      "query": "calnedar",
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "query",
+      "elapsedMs": 56,
+      "wallElapsedMs": 55
+    },
+    {
+      "query": "calnedar",
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "submit",
+      "elapsedMs": 56,
+      "wallElapsedMs": 55
+    },
+    {
+      "source": "typing",
+      "query": "changing",
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "query",
+      "elapsedMs": 108,
+      "wallElapsedMs": 107
+    },
+    {
+      "query": "changing",
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "submit",
+      "elapsedMs": 108,
+      "wallElapsedMs": 107
+    },
+    {
+      "source": "typing",
+      "query": "veent",
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "query",
+      "elapsedMs": 159,
+      "wallElapsedMs": 159
+    },
+    {
+      "query": "veent",
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "submit",
+      "elapsedMs": 160,
+      "wallElapsedMs": 159
+    },
+    {
+      "source": "typing",
+      "query": "changing event",
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "query",
+      "elapsedMs": 211,
+      "wallElapsedMs": 211
+    },
+    {
+      "query": "changing event",
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "submit",
+      "elapsedMs": 211,
+      "wallElapsedMs": 211
+    },
+    {
+      "recordId": null,
+      "taskIndex": 4,
+      "condition": "A",
+      "type": "task_completed",
+      "elapsedMs": 283,
+      "wallElapsedMs": 282
+    }
+  ]
+}

@@ -6,14 +6,14 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {loadConstraintCases} from '../simulator/constraint-validation.mjs';
-import {validateChallengeBrowserConfig,reconcileChallengeRecording} from '../simulator/challenge-browser.mjs';
-import {publicChallenge,fixtureModules,installChallengeRoutes} from '../simulator/challenge-fixtures.mjs';
-import {driveChallenge,verifyModelDriver,compareRunners,compareStep,compareExecutedStep} from '../simulator/challenge-driver.mjs';
+import {validateChallengeBrowserConfig,reconcileChallengeRecording} from '../simulator/browser-challenges/challenge-browser.mjs';
+import {publicChallenge,fixtureModules,installChallengeRoutes} from '../simulator/browser-challenges/challenge-fixtures.mjs';
+import {driveChallenge,verifyModelDriver,compareRunners,compareStep,compareExecutedStep} from '../simulator/browser-challenges/challenge-driver.mjs';
 import {createModelAdapter} from '../simulator/model-adapter.mjs';
 import {validateConfig,resolveProfile,PROFILES} from '../simulator/config.mjs';
 import {simulateTrial} from '../simulator/runner.mjs';
 import {classifySelection,summarizeValidation,sha256} from '../simulator/validation.mjs';
-import {challengePayloads,assertFrozenChallengeSource,writeChallengeArtifacts} from '../simulator/challenge-artifacts.mjs';
+import {challengePayloads,assertFrozenChallengeSource,writeChallengeArtifacts} from '../simulator/browser-challenges/challenge-artifacts.mjs';
 const {cases}=await loadConstraintCases();
 function trialArgs(c=cases[0],policyVersion='v4') {
   const config=validateConfig({masterSeed:201,policyVersion,profiles:['careful-scanner']});

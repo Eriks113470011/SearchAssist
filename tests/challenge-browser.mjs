@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {prepareOutput} from '../simulator/artifacts.mjs';
-import {validateBrowserChallenges} from '../simulator/challenge-browser.mjs';
-import {assertFrozenChallengeSource,writeChallengeArtifacts} from '../simulator/challenge-artifacts.mjs';
+import {validateBrowserChallenges} from '../simulator/browser-challenges/challenge-browser.mjs';
+import {assertFrozenChallengeSource,writeChallengeArtifacts} from '../simulator/browser-challenges/challenge-artifacts.mjs';
 const profile=process.argv[2];assert.ok(['careful-scanner','first-result-chooser'].includes(profile));
 const config=JSON.parse(await readFile(new URL('../configs/validation-challenges-browser.json',import.meta.url),'utf8'));config.profiles=[profile];
 const destination=await prepareOutput(`simulation-runs/ci-challenges-${profile}`);

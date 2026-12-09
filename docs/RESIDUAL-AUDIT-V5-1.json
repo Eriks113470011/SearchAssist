@@ -1,0 +1,177 @@
+{
+  "format": "searchassist-residual-audit-reference-summary",
+  "schemaVersion": 1,
+  "baselineCommit": "8f0d9c2d5f8f9744b55dac426c716cbbf7460d44",
+  "config": {
+    "format": "searchassist-residual-audit-config",
+    "schemaVersion": 1,
+    "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "profiles": [
+      "careful-scanner",
+      "first-result-chooser",
+      "frequent-reformulator",
+      "limited-vocabulary",
+      "explanation-reader",
+      "cautious-suggestion-user"
+    ]
+  },
+  "summary": {
+    "suites": [
+      {
+        "suite": "directory",
+        "trials": 6480,
+        "accepted": 6414,
+        "failures": 66
+      },
+      {
+        "suite": "sanity",
+        "trials": 900,
+        "accepted": 880,
+        "failures": 20
+      }
+    ],
+    "mechanisms": {
+      "typed-recovery-not-retried": 6,
+      "vocabulary-excludes-retrieving-prompt-terms": 60,
+      "weak-topic-first-result": 20
+    },
+    "groups": [
+      {
+        "suite": "directory",
+        "caseId": "set-3-task-2",
+        "profile": "first-result-chooser",
+        "condition": "A",
+        "mechanism": "vocabulary-excludes-retrieving-prompt-terms",
+        "failures": 30
+      },
+      {
+        "suite": "directory",
+        "caseId": "set-1-task-1",
+        "profile": "first-result-chooser",
+        "condition": "A",
+        "mechanism": "typed-recovery-not-retried",
+        "failures": 1
+      },
+      {
+        "suite": "directory",
+        "caseId": "set-3-task-2",
+        "profile": "limited-vocabulary",
+        "condition": "A",
+        "mechanism": "vocabulary-excludes-retrieving-prompt-terms",
+        "failures": 30
+      },
+      {
+        "suite": "sanity",
+        "caseId": "heldout-spelling",
+        "profile": "first-result-chooser",
+        "condition": "A",
+        "mechanism": "weak-topic-first-result",
+        "failures": 5
+      },
+      {
+        "suite": "sanity",
+        "caseId": "heldout-distractor",
+        "profile": "first-result-chooser",
+        "condition": "A",
+        "mechanism": "weak-topic-first-result",
+        "failures": 5
+      },
+      {
+        "suite": "sanity",
+        "caseId": "heldout-distractor",
+        "profile": "first-result-chooser",
+        "condition": "B",
+        "mechanism": "weak-topic-first-result",
+        "failures": 5
+      },
+      {
+        "suite": "sanity",
+        "caseId": "heldout-distractor",
+        "profile": "first-result-chooser",
+        "condition": "C",
+        "mechanism": "weak-topic-first-result",
+        "failures": 5
+      },
+      {
+        "suite": "directory",
+        "caseId": "set-2-task-4",
+        "profile": "first-result-chooser",
+        "condition": "A",
+        "mechanism": "typed-recovery-not-retried",
+        "failures": 1
+      },
+      {
+        "suite": "directory",
+        "caseId": "set-1-task-2",
+        "profile": "limited-vocabulary",
+        "condition": "A",
+        "mechanism": "typed-recovery-not-retried",
+        "failures": 1
+      },
+      {
+        "suite": "directory",
+        "caseId": "set-2-task-4",
+        "profile": "limited-vocabulary",
+        "condition": "A",
+        "mechanism": "typed-recovery-not-retried",
+        "failures": 3
+      }
+    ],
+    "controls": [
+      {
+        "suite": "directory",
+        "name": "no-typing-errors",
+        "baselineFailures": 66,
+        "acceptedAfterControl": 6,
+        "wrongAfterControl": 0,
+        "skippedAfterControl": 60
+      },
+      {
+        "suite": "directory",
+        "name": "no-recognition-noise",
+        "baselineFailures": 66,
+        "acceptedAfterControl": 0,
+        "wrongAfterControl": 0,
+        "skippedAfterControl": 66
+      },
+      {
+        "suite": "directory",
+        "name": "broad-vocabulary",
+        "baselineFailures": 66,
+        "acceptedAfterControl": 65,
+        "wrongAfterControl": 0,
+        "skippedAfterControl": 1
+      },
+      {
+        "suite": "sanity",
+        "name": "no-typing-errors",
+        "baselineFailures": 20,
+        "acceptedAfterControl": 0,
+        "wrongAfterControl": 20,
+        "skippedAfterControl": 0
+      },
+      {
+        "suite": "sanity",
+        "name": "no-recognition-noise",
+        "baselineFailures": 20,
+        "acceptedAfterControl": 0,
+        "wrongAfterControl": 20,
+        "skippedAfterControl": 0
+      },
+      {
+        "suite": "sanity",
+        "name": "inspect-two",
+        "baselineFailures": 20,
+        "acceptedAfterControl": 20,
+        "wrongAfterControl": 0,
+        "skippedAfterControl": 0
+      }
+    ]
+  }
+}

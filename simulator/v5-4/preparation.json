@@ -1,0 +1,21 @@
+{
+  "format": "searchassist-v5.4-preparation",
+  "schemaVersion": 1,
+  "stage": "preimplementation",
+  "baselineCommit": "c82a514afaa9dfa53c4e31dfd7a8d76fc5d90563",
+  "baselineFreezeSha256": "bbc2bfd1a8bd96d85fd31aa2dedb5e00575a12a59eb77f311b674ccb8a2d00af",
+  "files": [
+    {
+      "path": "simulator/v5-4/cases.json",
+      "sha256": "db7e27172a4bc665af62ed990c66a6b722d8773f2bf99dda141d93291a5da5ce"
+    },
+    {
+      "path": "simulator/v5-4/plan.json",
+      "sha256": "fe11d5f320badff8a3766e56d014ffdc167bb8b3ace3468c5f00181516209f55"
+    },
+    {
+      "path": "docs/V5-4-PROTOCOL.md",
+      "sha256": "5019b96c8cdad165c74dffad3597114890e22fba87042885c9c7e87486b950b3"
+    }
+  ]
+}

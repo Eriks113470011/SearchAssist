@@ -1,3 +1,4 @@
+from frozen_source import without_v52_registration
 """Independently verify fixture coverage, outcomes, recording reconciliation, freeze and artifacts."""
 import csv,gzip,hashlib,itertools,json,math,sys
 from pathlib import Path
@@ -12,8 +13,8 @@ for f in m['files']:
  b=(root/p).read_bytes();assert len(b)==f['bytes'] and hashlib.sha256(b).hexdigest()==f['sha256']
 for f in m['sourceFiles']:assert hashlib.sha256(Path(f['path']).read_bytes()).hexdigest()==f['sha256'],f['path']
 for name in ['constraint-v5-1-freeze.json','browser-challenge-freeze.json']:
- freeze=json.loads(Path('simulator',name).read_text())
- for f in freeze['sourceFiles']:assert hashlib.sha256(Path(f['path']).read_bytes()).hexdigest()==f['sha256'],f['path']
+ freeze=json.loads((Path('simulator','browser-challenges',name) if name=='browser-challenge-freeze.json' else Path('simulator',name)).read_text())
+ for f in freeze['sourceFiles']:assert hashlib.sha256(without_v52_registration(f['path'],Path(f['path']).read_text()).encode() if name=='constraint-v5-1-freeze.json' else Path(f['path']).read_bytes()).hexdigest()==f['sha256'],f['path']
 r=json.loads((root/'validation.json').read_text());c=r['config'];cases={x['id']:x for x in r['cases']}
 assert r['format']=='searchassist-browser-challenge-validation' and r['runner']=='matched-model-browser'
 assert c==json.loads((root/'config.json').read_text()) and c['policyVersions']==['v4','v5.1']

@@ -1,0 +1,46 @@
+{
+  "format": "searchassist-v5.3-evaluation-plan",
+  "schemaVersion": 1,
+  "stage": "preimplementation",
+  "runner": "model",
+  "plannedPolicyVersions": [
+    "v5.2",
+    "v5.3"
+  ],
+  "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405
+  ],
+  "profiles": [
+    "careful-scanner",
+    "first-result-chooser",
+    "frequent-reformulator",
+    "limited-vocabulary",
+    "explanation-reader",
+    "cautious-suggestion-user"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "recordOrders": [
+    "original",
+    "reversed"
+  ],
+  "split": "evaluation",
+  "caseSuiteFiles": [
+    "simulator/recovery-v5-3-cases.json"
+  ],
+  "expectedFixtures": 24,
+  "expectedTrialsPerPolicy": 4320,
+  "fixedLimits": {
+    "maxActionsPerTrial": 24,
+    "maxRewrites": 4,
+    "maxModeledActiveMs": 120000
+  },
+  "executionStatus": "No policy execution in preparation; future evaluation requires a committed candidate freeze."
+}

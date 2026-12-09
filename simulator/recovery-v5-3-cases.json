@@ -1,0 +1,1951 @@
+{
+  "format": "searchassist-v5.3-preimplementation-cases",
+  "schemaVersion": 1,
+  "version": "v5.3-prospective-1",
+  "preparedForPolicy": "v5.3",
+  "dataOrigin": "synthetic",
+  "calibrationStatus": "uncalibrated",
+  "stage": "preimplementation",
+  "provenance": "Thirty-six hand-authored fixtures with 33 distinct task intents: 12 development fixtures and 24 evaluation fixtures. Three short/long workload pairs repeat an intent within the same split. Authored by the same agent that investigated V5.2 residuals, before any V5.3 implementation. Evaluation records and engine geometry are visible to the author, so this is not blind, independent or representative human evidence. No policy is executed on these new fixtures in this preparation milestone.",
+  "cases": [
+    {
+      "id": "v53-dev-substrate",
+      "intentId": "v53-dev-substrate",
+      "split": "development",
+      "family": "distinguishing-concept",
+      "prompt": "Find mushroom substrate sterilization.",
+      "query": "sterilization",
+      "records": [
+        {
+          "title": "Sterilization Request",
+          "description": "Mushroom container sterilization and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-b3f15141"
+        },
+        {
+          "title": "Sterilization Request",
+          "description": "Mushroom container sterilization and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-44324350"
+        },
+        {
+          "title": "Sterilization Request",
+          "description": "Mushroom container sterilization and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-68d408c0"
+        },
+        {
+          "title": "Sterilization Request",
+          "description": "Mushroom container sterilization and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-84e65998"
+        },
+        {
+          "title": "Sterilization Request",
+          "description": "Mushroom container sterilization and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-efb021f5"
+        },
+        {
+          "title": "Sterilization Request",
+          "description": "Mushroom substrate sterilization instructions, scheduling information, and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e09631ec"
+        }
+      ],
+      "acceptableIds": [
+        "entry-e09631ec"
+      ],
+      "rationale": "The requested concept substrate distinguishes the service from every earlier same-title entry. Topic overlap alone is insufficient.",
+      "checks": [
+        {
+          "type": "missing-concept",
+          "term": "substrate",
+          "recordIds": [
+            "entry-b3f15141",
+            "entry-44324350",
+            "entry-68d408c0",
+            "entry-84e65998",
+            "entry-efb021f5"
+          ]
+        },
+        {
+          "type": "original-rank",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "id": "v53-dev-battery",
+      "intentId": "v53-dev-battery",
+      "split": "development",
+      "family": "distinguishing-concept",
+      "prompt": "Find lithium battery recycling.",
+      "query": "recycling",
+      "records": [
+        {
+          "title": "Recycling Request",
+          "description": "Lithium shipping-crate recycling and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-aba22ea3"
+        },
+        {
+          "title": "Recycling Request",
+          "description": "Lithium shipping-crate recycling and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-462815eb"
+        },
+        {
+          "title": "Recycling Request",
+          "description": "Lithium shipping-crate recycling and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-eca5f408"
+        },
+        {
+          "title": "Recycling Request",
+          "description": "Lithium shipping-crate recycling and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-2fba8c3c"
+        },
+        {
+          "title": "Recycling Request",
+          "description": "Lithium shipping-crate recycling and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-95de77af"
+        },
+        {
+          "title": "Recycling Request",
+          "description": "Lithium shipping-crate recycling and packaging services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-0c15f56d"
+        },
+        {
+          "title": "Recycling Request",
+          "description": "Lithium battery recycling instructions, scheduling information, and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-9cf84089"
+        }
+      ],
+      "acceptableIds": [
+        "entry-9cf84089"
+      ],
+      "rationale": "The requested concept battery distinguishes the service from every earlier same-title entry. Topic overlap alone is insufficient.",
+      "checks": [
+        {
+          "type": "missing-concept",
+          "term": "battery",
+          "recordIds": [
+            "entry-aba22ea3",
+            "entry-462815eb",
+            "entry-eca5f408",
+            "entry-2fba8c3c",
+            "entry-95de77af",
+            "entry-0c15f56d"
+          ]
+        },
+        {
+          "type": "original-rank",
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-larva",
+      "intentId": "v53-eval-larva",
+      "split": "evaluation",
+      "family": "distinguishing-concept",
+      "prompt": "Find coral larva transport.",
+      "query": "transport",
+      "records": [
+        {
+          "title": "Transport Request",
+          "description": "Coral display transport and exhibition logistics.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-103fb0f2"
+        },
+        {
+          "title": "Transport Request",
+          "description": "Coral display transport and exhibition logistics.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-fb1f5c6f"
+        },
+        {
+          "title": "Transport Request",
+          "description": "Coral display transport and exhibition logistics.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-9d17c9af"
+        },
+        {
+          "title": "Transport Request",
+          "description": "Coral larva transport instructions, scheduling information, and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-b67a2216"
+        }
+      ],
+      "acceptableIds": [
+        "entry-b67a2216"
+      ],
+      "rationale": "The requested concept larva distinguishes the service from every earlier same-title entry. Topic overlap alone is insufficient.",
+      "checks": [
+        {
+          "type": "missing-concept",
+          "term": "larva",
+          "recordIds": [
+            "entry-103fb0f2",
+            "entry-fb1f5c6f",
+            "entry-9d17c9af"
+          ]
+        },
+        {
+          "type": "original-rank",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-manuscript",
+      "intentId": "v53-eval-manuscript",
+      "split": "evaluation",
+      "family": "distinguishing-concept",
+      "prompt": "Find medieval manuscript conservation.",
+      "query": "conservation",
+      "records": [
+        {
+          "title": "Conservation Request",
+          "description": "Medieval furniture conservation and display care.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-55fffc52"
+        },
+        {
+          "title": "Conservation Request",
+          "description": "Medieval furniture conservation and display care.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-9f4d7098"
+        },
+        {
+          "title": "Conservation Request",
+          "description": "Medieval furniture conservation and display care.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-f90e0057"
+        },
+        {
+          "title": "Conservation Request",
+          "description": "Medieval furniture conservation and display care.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-b74cd2b5"
+        },
+        {
+          "title": "Conservation Request",
+          "description": "Medieval furniture conservation and display care.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-29aeda3a"
+        },
+        {
+          "title": "Conservation Request",
+          "description": "Medieval furniture conservation and display care.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-15c5a974"
+        },
+        {
+          "title": "Conservation Request",
+          "description": "Medieval furniture conservation and display care.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-c681a0f4"
+        },
+        {
+          "title": "Conservation Request",
+          "description": "Medieval manuscript conservation instructions, scheduling information, and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-83459824"
+        }
+      ],
+      "acceptableIds": [
+        "entry-83459824"
+      ],
+      "rationale": "The requested concept manuscript distinguishes the service from every earlier same-title entry. Topic overlap alone is insufficient.",
+      "checks": [
+        {
+          "type": "missing-concept",
+          "term": "manuscript",
+          "recordIds": [
+            "entry-55fffc52",
+            "entry-9f4d7098",
+            "entry-f90e0057",
+            "entry-b74cd2b5",
+            "entry-29aeda3a",
+            "entry-15c5a974",
+            "entry-c681a0f4"
+          ]
+        },
+        {
+          "type": "original-rank",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-motor",
+      "intentId": "v53-eval-motor",
+      "split": "evaluation",
+      "family": "distinguishing-concept",
+      "prompt": "Find electric motor rewinding.",
+      "query": "rewinding",
+      "records": [
+        {
+          "title": "Rewinding Request",
+          "description": "Electric cable rewinding and storage services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-b48d7fed"
+        },
+        {
+          "title": "Rewinding Request",
+          "description": "Electric cable rewinding and storage services.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-a2bf9f45"
+        },
+        {
+          "title": "Rewinding Request",
+          "description": "Electric motor rewinding instructions, scheduling information, and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-4d6ad72e"
+        }
+      ],
+      "acceptableIds": [
+        "entry-4d6ad72e"
+      ],
+      "rationale": "The requested concept motor distinguishes the service from every earlier same-title entry. Topic overlap alone is insufficient.",
+      "checks": [
+        {
+          "type": "missing-concept",
+          "term": "motor",
+          "recordIds": [
+            "entry-b48d7fed",
+            "entry-a2bf9f45"
+          ]
+        },
+        {
+          "type": "original-rank",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-toxin",
+      "intentId": "v53-eval-toxin",
+      "split": "evaluation",
+      "family": "distinguishing-concept",
+      "prompt": "Find shellfish toxin screening.",
+      "query": "screening",
+      "records": [
+        {
+          "title": "Screening Request",
+          "description": "Shellfish nutrient screening and food composition reports.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-7136c195"
+        },
+        {
+          "title": "Screening Request",
+          "description": "Shellfish nutrient screening and food composition reports.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-1c732b84"
+        },
+        {
+          "title": "Screening Request",
+          "description": "Shellfish nutrient screening and food composition reports.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-180e8461"
+        },
+        {
+          "title": "Screening Request",
+          "description": "Shellfish nutrient screening and food composition reports.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-56bece61"
+        },
+        {
+          "title": "Screening Request",
+          "description": "Shellfish nutrient screening and food composition reports.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-675d093a"
+        },
+        {
+          "title": "Screening Request",
+          "description": "Shellfish toxin screening instructions, scheduling information, and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e9d99e96"
+        }
+      ],
+      "acceptableIds": [
+        "entry-e9d99e96"
+      ],
+      "rationale": "The requested concept toxin distinguishes the service from every earlier same-title entry. Topic overlap alone is insufficient.",
+      "checks": [
+        {
+          "type": "missing-concept",
+          "term": "toxin",
+          "recordIds": [
+            "entry-7136c195",
+            "entry-1c732b84",
+            "entry-180e8461",
+            "entry-56bece61",
+            "entry-675d093a"
+          ]
+        },
+        {
+          "type": "original-rank",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "id": "v53-dev-glass",
+      "intentId": "v53-dev-glass",
+      "split": "development",
+      "family": "paraphrase-support",
+      "prompt": "Find beginner glassblowing safety instruction.",
+      "query": "glassblowing",
+      "records": [
+        {
+          "title": "Glassblowing Safety Workshop",
+          "description": "Introductory glassblowing safety instruction for first-time learners. The lesson explains handling tools and protecting the work area.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-fee47460"
+        }
+      ],
+      "acceptableIds": [
+        "entry-fee47460"
+      ],
+      "rationale": "The public description supports 'beginner' through 'Introductory'. Requiring literal repetition would reject a valid answer.",
+      "checks": [
+        {
+          "type": "paraphrase",
+          "promptTerm": "beginner",
+          "evidencePhrase": "Introductory",
+          "recordIds": [
+            "entry-fee47460"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-dev-violin",
+      "intentId": "v53-dev-violin",
+      "split": "development",
+      "family": "paraphrase-support",
+      "prompt": "Find short-term violin rentals.",
+      "query": "violin",
+      "records": [
+        {
+          "title": "Short-Term Violin Loans",
+          "description": "A short-term violin loan is available by the week for a small fee, with renewal and return instructions for borrowers.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-8c7ad6e2"
+        }
+      ],
+      "acceptableIds": [
+        "entry-8c7ad6e2"
+      ],
+      "rationale": "The public description supports 'rentals' through 'violin loan'. Requiring literal repetition would reject a valid answer.",
+      "checks": [
+        {
+          "type": "paraphrase",
+          "promptTerm": "rentals",
+          "evidencePhrase": "violin loan",
+          "recordIds": [
+            "entry-8c7ad6e2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-workspace",
+      "intentId": "v53-eval-workspace",
+      "split": "evaluation",
+      "family": "paraphrase-support",
+      "prompt": "Find quiet workspace reservations.",
+      "query": "workspace",
+      "records": [
+        {
+          "title": "Workspace Reservations",
+          "description": "Reserve a workspace in the silent reading annex. Reservations are handled by the desk beside the entrance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-0149902b"
+        }
+      ],
+      "acceptableIds": [
+        "entry-0149902b"
+      ],
+      "rationale": "The public description supports 'quiet' through 'silent'. Requiring literal repetition would reject a valid answer.",
+      "checks": [
+        {
+          "type": "paraphrase",
+          "promptTerm": "quiet",
+          "evidencePhrase": "silent",
+          "recordIds": [
+            "entry-0149902b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-labels",
+      "intentId": "v53-eval-labels",
+      "split": "evaluation",
+      "family": "paraphrase-support",
+      "prompt": "Find waterproof specimen labels.",
+      "query": "labels",
+      "records": [
+        {
+          "title": "Specimen Labels",
+          "description": "Labels for specimens stay legible after immersion in water and remain firmly attached to jars. The specimen labels are made for wet storage.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-fca92d3c"
+        }
+      ],
+      "acceptableIds": [
+        "entry-fca92d3c"
+      ],
+      "rationale": "The public description supports 'waterproof' through 'immersion in water'. Requiring literal repetition would reject a valid answer.",
+      "checks": [
+        {
+          "type": "paraphrase",
+          "promptTerm": "waterproof",
+          "evidencePhrase": "immersion in water",
+          "recordIds": [
+            "entry-fca92d3c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-photo",
+      "intentId": "v53-eval-photo",
+      "split": "evaluation",
+      "family": "paraphrase-support",
+      "prompt": "Find after-hours photo collection.",
+      "query": "collection",
+      "records": [
+        {
+          "title": "Photo Collection",
+          "description": "Photo collection is available in the evening once the daytime desk shuts. The counter supplies completed photographs after the main processing desk has finished its daytime work.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-8bbe979c"
+        }
+      ],
+      "acceptableIds": [
+        "entry-8bbe979c"
+      ],
+      "rationale": "The public description supports 'after-hours' through 'daytime desk shuts'. Requiring literal repetition would reject a valid answer.",
+      "checks": [
+        {
+          "type": "paraphrase",
+          "promptTerm": "after-hours",
+          "evidencePhrase": "daytime desk shuts",
+          "recordIds": [
+            "entry-8bbe979c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-binding",
+      "intentId": "v53-eval-binding",
+      "split": "evaluation",
+      "family": "paraphrase-support",
+      "prompt": "Find introductory bookbinding lessons.",
+      "query": "bookbinding",
+      "records": [
+        {
+          "title": "Bookbinding Lessons",
+          "description": "Bookbinding lessons are designed for first-time learners. The tutor explains basic folding and stitching before participants practice on a small booklet.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-2dff59a2"
+        }
+      ],
+      "acceptableIds": [
+        "entry-2dff59a2"
+      ],
+      "rationale": "The public description supports 'introductory' through 'first-time learners'. Requiring literal repetition would reject a valid answer.",
+      "checks": [
+        {
+          "type": "paraphrase",
+          "promptTerm": "introductory",
+          "evidencePhrase": "first-time learners",
+          "recordIds": [
+            "entry-2dff59a2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-dev-microscopy",
+      "intentId": "v53-dev-microscopy",
+      "split": "development",
+      "family": "title-refinement",
+      "prompt": "Find petrology core microscopy.",
+      "query": "microscopy",
+      "records": [
+        {
+          "title": "Microscopy Request",
+          "description": "Microscopy image galleries and exhibition examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-7a562c23"
+        },
+        {
+          "title": "Microscopy Review 02",
+          "description": "Microscopy image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-a11a29dd"
+        },
+        {
+          "title": "Microscopy Review 03",
+          "description": "Microscopy image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-48d69985"
+        },
+        {
+          "title": "Microscopy Review 04",
+          "description": "Microscopy image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-626d0f7d"
+        },
+        {
+          "title": "Microscopy Review 05",
+          "description": "Microscopy image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-5855fbc2"
+        },
+        {
+          "title": "Microscopy Review 06",
+          "description": "Microscopy image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-36a80731"
+        },
+        {
+          "title": "Microscopy Review 07",
+          "description": "Microscopy image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-87a40f9a"
+        },
+        {
+          "title": "Microscopy Review 08",
+          "description": "Microscopy image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-4b7d6a46"
+        },
+        {
+          "title": "Zeta Petrology Intake",
+          "description": "The Microscopy Request desk handles petrology core microscopy submissions and appointment instructions.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-fd4a578a"
+        }
+      ],
+      "acceptableIds": [
+        "entry-fd4a578a"
+      ],
+      "rationale": "A title already returned by the initial query narrows exact results and improves the answer rank in every mode, despite adding no literal goal term. The probe checks engine geometry, not a required policy action.",
+      "checks": [
+        {
+          "type": "title-refinement",
+          "query": "Microscopy Request",
+          "relation": "useful",
+          "addsLiteralGoalTerms": false,
+          "originalAnswerRank": 9,
+          "refinedAnswerRank": 2,
+          "sourceRecordId": "entry-7a562c23"
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-lamination",
+      "intentId": "v53-eval-lamination",
+      "split": "evaluation",
+      "family": "title-refinement",
+      "prompt": "Find map edge lamination.",
+      "query": "lamination",
+      "records": [
+        {
+          "title": "Lamination Desk",
+          "description": "Lamination image galleries and exhibition examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-a23a2a32"
+        },
+        {
+          "title": "Lamination Review 02",
+          "description": "Lamination image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-9036f700"
+        },
+        {
+          "title": "Lamination Review 03",
+          "description": "Lamination image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-1fa21e3b"
+        },
+        {
+          "title": "Lamination Review 04",
+          "description": "Lamination image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e4c19865"
+        },
+        {
+          "title": "Lamination Review 05",
+          "description": "Lamination image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e21f7bd1"
+        },
+        {
+          "title": "Lamination Review 06",
+          "description": "Lamination image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-81f042cf"
+        },
+        {
+          "title": "Lamination Review 07",
+          "description": "Lamination image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-ea94dbc5"
+        },
+        {
+          "title": "Lamination Review 08",
+          "description": "Lamination image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-1b76e8ab"
+        },
+        {
+          "title": "Zeta Map Finishing",
+          "description": "The Lamination Desk handles map edge lamination requests and collection instructions.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-7d678c62"
+        }
+      ],
+      "acceptableIds": [
+        "entry-7d678c62"
+      ],
+      "rationale": "A title already returned by the initial query narrows exact results and improves the answer rank in every mode, despite adding no literal goal term. The probe checks engine geometry, not a required policy action.",
+      "checks": [
+        {
+          "type": "title-refinement",
+          "query": "Lamination Desk",
+          "relation": "useful",
+          "addsLiteralGoalTerms": false,
+          "originalAnswerRank": 9,
+          "refinedAnswerRank": 2,
+          "sourceRecordId": "entry-a23a2a32"
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-etching",
+      "intentId": "v53-eval-etching",
+      "split": "evaluation",
+      "family": "title-refinement",
+      "prompt": "Find copper plate etching.",
+      "query": "etching",
+      "records": [
+        {
+          "title": "Etching Intake",
+          "description": "Etching image galleries and exhibition examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-4ad1b39c"
+        },
+        {
+          "title": "Etching Review 02",
+          "description": "Etching image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-4b0c0ea0"
+        },
+        {
+          "title": "Etching Review 03",
+          "description": "Etching image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-36c64bdb"
+        },
+        {
+          "title": "Etching Review 04",
+          "description": "Etching image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-9af6f336"
+        },
+        {
+          "title": "Etching Review 05",
+          "description": "Etching image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-2529f7a0"
+        },
+        {
+          "title": "Etching Review 06",
+          "description": "Etching image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-62a191f1"
+        },
+        {
+          "title": "Etching Review 07",
+          "description": "Etching image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-8da4a1a3"
+        },
+        {
+          "title": "Etching Review 08",
+          "description": "Etching image galleries and display examples.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-7a0fc4b5"
+        },
+        {
+          "title": "Zeta Metal Studio",
+          "description": "The Etching Intake desk handles copper plate etching bookings and preparation instructions.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-a1e35e22"
+        }
+      ],
+      "acceptableIds": [
+        "entry-a1e35e22"
+      ],
+      "rationale": "A title already returned by the initial query narrows exact results and improves the answer rank in every mode, despite adding no literal goal term. The probe checks engine geometry, not a required policy action.",
+      "checks": [
+        {
+          "type": "title-refinement",
+          "query": "Etching Intake",
+          "relation": "useful",
+          "addsLiteralGoalTerms": false,
+          "originalAnswerRank": 9,
+          "refinedAnswerRank": 2,
+          "sourceRecordId": "entry-4ad1b39c"
+        }
+      ]
+    },
+    {
+      "id": "v53-dev-canvas",
+      "intentId": "v53-dev-canvas",
+      "split": "development",
+      "family": "title-refinement",
+      "prompt": "Find canvas stretcher assembly.",
+      "query": "assembly",
+      "records": [
+        {
+          "title": "Assembly Request",
+          "description": "Canvas display assembly and exhibition setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-7c9325ad"
+        },
+        {
+          "title": "Assembly Request",
+          "description": "Canvas display assembly and exhibition setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-6dc1731c"
+        },
+        {
+          "title": "Assembly Request",
+          "description": "Canvas display assembly and exhibition setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-8ffe1c5d"
+        },
+        {
+          "title": "Assembly Request",
+          "description": "Canvas display assembly and exhibition setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-3c838e0e"
+        },
+        {
+          "title": "Assembly Request",
+          "description": "Canvas display assembly and exhibition setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-770cc224"
+        },
+        {
+          "title": "Assembly Request",
+          "description": "Canvas display assembly and exhibition setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-38f2dda3"
+        },
+        {
+          "title": "Assembly Request",
+          "description": "Canvas display assembly and exhibition setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e51675d7"
+        },
+        {
+          "title": "Assembly Request",
+          "description": "Canvas display assembly and exhibition setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-dda5eb31"
+        },
+        {
+          "title": "Assembly Request",
+          "description": "Canvas stretcher assembly instructions and appointment information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-858450c5"
+        }
+      ],
+      "acceptableIds": [
+        "entry-858450c5"
+      ],
+      "rationale": "The title query adds no literal goal terms and returns the same IDs in the same order. It cannot be treated as informative merely because the query string changed.",
+      "checks": [
+        {
+          "type": "title-refinement",
+          "query": "Assembly Request",
+          "relation": "redundant",
+          "addsLiteralGoalTerms": false,
+          "originalAnswerRank": 9,
+          "refinedAnswerRank": 9,
+          "sourceRecordId": "entry-7c9325ad"
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-brass",
+      "intentId": "v53-eval-brass",
+      "split": "evaluation",
+      "family": "title-refinement",
+      "prompt": "Find brass instrument polishing.",
+      "query": "polishing",
+      "records": [
+        {
+          "title": "Polishing Request",
+          "description": "Brass jewellery polishing and retail cleaning.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-75a419fc"
+        },
+        {
+          "title": "Polishing Request",
+          "description": "Brass jewellery polishing and retail cleaning.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-8861b456"
+        },
+        {
+          "title": "Polishing Request",
+          "description": "Brass jewellery polishing and retail cleaning.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-69be23b9"
+        },
+        {
+          "title": "Polishing Request",
+          "description": "Brass jewellery polishing and retail cleaning.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-23b68923"
+        },
+        {
+          "title": "Polishing Request",
+          "description": "Brass jewellery polishing and retail cleaning.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-767804a5"
+        },
+        {
+          "title": "Polishing Request",
+          "description": "Brass jewellery polishing and retail cleaning.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-9d1c058c"
+        },
+        {
+          "title": "Polishing Request",
+          "description": "Brass instrument polishing instructions and appointment information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-d78e4f34"
+        }
+      ],
+      "acceptableIds": [
+        "entry-d78e4f34"
+      ],
+      "rationale": "The title query adds no literal goal terms and returns the same IDs in the same order. It cannot be treated as informative merely because the query string changed.",
+      "checks": [
+        {
+          "type": "title-refinement",
+          "query": "Polishing Request",
+          "relation": "redundant",
+          "addsLiteralGoalTerms": false,
+          "originalAnswerRank": 7,
+          "refinedAnswerRank": 7,
+          "sourceRecordId": "entry-75a419fc"
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-wool",
+      "intentId": "v53-eval-wool",
+      "split": "evaluation",
+      "family": "title-refinement",
+      "prompt": "Find wool dye extraction.",
+      "query": "extraction",
+      "records": [
+        {
+          "title": "Extraction Desk",
+          "description": "Extraction of dust from wool equipment and floor coverings.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-5b5ade71"
+        },
+        {
+          "title": "Extraction Desk",
+          "description": "Extraction of dust from wool equipment and floor coverings.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-0ea27be7"
+        },
+        {
+          "title": "Extraction Desk",
+          "description": "Extraction of dust from wool equipment and floor coverings.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-2f65d804"
+        },
+        {
+          "title": "Extraction Desk",
+          "description": "Extraction of dust from wool equipment and floor coverings.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-f6a663d5"
+        },
+        {
+          "title": "Extraction Desk",
+          "description": "Extraction of dust from wool equipment and floor coverings.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-790e07c4"
+        },
+        {
+          "title": "Extraction Desk",
+          "description": "Wool dye extraction instructions and appointment information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-ad61c9a8"
+        }
+      ],
+      "acceptableIds": [
+        "entry-ad61c9a8"
+      ],
+      "rationale": "The title query adds no literal goal terms and returns the same IDs in the same order. It cannot be treated as informative merely because the query string changed.",
+      "checks": [
+        {
+          "type": "title-refinement",
+          "query": "Extraction Desk",
+          "relation": "redundant",
+          "addsLiteralGoalTerms": false,
+          "originalAnswerRank": 6,
+          "refinedAnswerRank": 6,
+          "sourceRecordId": "entry-5b5ade71"
+        }
+      ]
+    },
+    {
+      "id": "v53-work-embroidery-short",
+      "intentId": "v53-work-embroidery",
+      "split": "development",
+      "family": "budget-workload",
+      "prompt": "Find ribbon embroidery repair.",
+      "query": "embroidery",
+      "records": [
+        {
+          "title": "Embroidery Reference",
+          "description": "Embroidery examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-2fe89b76"
+        },
+        {
+          "title": "Embroidery Reference",
+          "description": "Embroidery examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-1941cf4f"
+        },
+        {
+          "title": "Embroidery Reference",
+          "description": "Embroidery examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-d85d48b8"
+        },
+        {
+          "title": "Embroidery Reference",
+          "description": "Ribbon embroidery repair instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-3ac925c8"
+        },
+        {
+          "title": "Embroidery Reference",
+          "description": "Embroidery examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-a627ad46"
+        }
+      ],
+      "acceptableIds": [
+        "entry-3ac925c8"
+      ],
+      "rationale": "The short/long pair repeats one intent with identical records and answers except for non-discriminating explanatory reading. No timeout or success is assumed in advance.",
+      "checks": [
+        {
+          "type": "workload-pair",
+          "pairId": "v53-work-embroidery",
+          "variant": "short",
+          "padding": ""
+        },
+        {
+          "type": "original-rank",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "id": "v53-work-embroidery-long",
+      "intentId": "v53-work-embroidery",
+      "split": "development",
+      "family": "budget-workload",
+      "prompt": "Find ribbon embroidery repair.",
+      "query": "embroidery",
+      "records": [
+        {
+          "title": "Embroidery Reference",
+          "description": "Embroidery examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-2fe89b76"
+        },
+        {
+          "title": "Embroidery Reference",
+          "description": "Embroidery examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-1941cf4f"
+        },
+        {
+          "title": "Embroidery Reference",
+          "description": "Embroidery examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-d85d48b8"
+        },
+        {
+          "title": "Embroidery Reference",
+          "description": "Ribbon embroidery repair instructions and specialist assistance. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-3ac925c8"
+        },
+        {
+          "title": "Embroidery Reference",
+          "description": "Embroidery examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-a627ad46"
+        }
+      ],
+      "acceptableIds": [
+        "entry-3ac925c8"
+      ],
+      "rationale": "The short/long pair repeats one intent with identical records and answers except for non-discriminating explanatory reading. No timeout or success is assumed in advance.",
+      "checks": [
+        {
+          "type": "workload-pair",
+          "pairId": "v53-work-embroidery",
+          "variant": "long",
+          "padding": "This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents."
+        },
+        {
+          "type": "original-rank",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "id": "v53-work-enamel-short",
+      "intentId": "v53-work-enamel",
+      "split": "evaluation",
+      "family": "budget-workload",
+      "prompt": "Find enamel pigment storage.",
+      "query": "storage",
+      "records": [
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-60798381"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-9a181cd8"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-1a6994e7"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-de5c4264"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e27cf347"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Enamel pigment storage instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e997656d"
+        }
+      ],
+      "acceptableIds": [
+        "entry-e997656d"
+      ],
+      "rationale": "The short/long pair repeats one intent with identical records and answers except for non-discriminating explanatory reading. No timeout or success is assumed in advance.",
+      "checks": [
+        {
+          "type": "workload-pair",
+          "pairId": "v53-work-enamel",
+          "variant": "short",
+          "padding": ""
+        },
+        {
+          "type": "original-rank",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "id": "v53-work-enamel-long",
+      "intentId": "v53-work-enamel",
+      "split": "evaluation",
+      "family": "budget-workload",
+      "prompt": "Find enamel pigment storage.",
+      "query": "storage",
+      "records": [
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-60798381"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-9a181cd8"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-1a6994e7"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-de5c4264"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Storage examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e27cf347"
+        },
+        {
+          "title": "Storage Reference",
+          "description": "Enamel pigment storage instructions and specialist assistance. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e997656d"
+        }
+      ],
+      "acceptableIds": [
+        "entry-e997656d"
+      ],
+      "rationale": "The short/long pair repeats one intent with identical records and answers except for non-discriminating explanatory reading. No timeout or success is assumed in advance.",
+      "checks": [
+        {
+          "type": "workload-pair",
+          "pairId": "v53-work-enamel",
+          "variant": "long",
+          "padding": "This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents."
+        },
+        {
+          "type": "original-rank",
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "id": "v53-work-lens-short",
+      "intentId": "v53-work-lens",
+      "split": "evaluation",
+      "family": "budget-workload",
+      "prompt": "Find lens coating inspection.",
+      "query": "inspection",
+      "records": [
+        {
+          "title": "Inspection Reference",
+          "description": "Inspection examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-577cefef"
+        },
+        {
+          "title": "Inspection Reference",
+          "description": "Lens coating inspection instructions and specialist assistance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-3c0b26ea"
+        },
+        {
+          "title": "Inspection Reference",
+          "description": "Inspection examples for exhibition displays and decorative artwork.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-28ab011e"
+        }
+      ],
+      "acceptableIds": [
+        "entry-3c0b26ea"
+      ],
+      "rationale": "The short/long pair repeats one intent with identical records and answers except for non-discriminating explanatory reading. No timeout or success is assumed in advance.",
+      "checks": [
+        {
+          "type": "workload-pair",
+          "pairId": "v53-work-lens",
+          "variant": "short",
+          "padding": ""
+        },
+        {
+          "type": "original-rank",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "id": "v53-work-lens-long",
+      "intentId": "v53-work-lens",
+      "split": "evaluation",
+      "family": "budget-workload",
+      "prompt": "Find lens coating inspection.",
+      "query": "inspection",
+      "records": [
+        {
+          "title": "Inspection Reference",
+          "description": "Inspection examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-577cefef"
+        },
+        {
+          "title": "Inspection Reference",
+          "description": "Lens coating inspection instructions and specialist assistance. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-3c0b26ea"
+        },
+        {
+          "title": "Inspection Reference",
+          "description": "Inspection examples for exhibition displays and decorative artwork. This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-28ab011e"
+        }
+      ],
+      "acceptableIds": [
+        "entry-3c0b26ea"
+      ],
+      "rationale": "The short/long pair repeats one intent with identical records and answers except for non-discriminating explanatory reading. No timeout or success is assumed in advance.",
+      "checks": [
+        {
+          "type": "workload-pair",
+          "pairId": "v53-work-lens",
+          "variant": "long",
+          "padding": "This entry describes the materials handled by the desk and the steps followed during processing. The page explains how requests are recorded, how references are organized, and how follow-up notes are stored. An overview describes the handover process, the sequence of checks, and the place used for recording a reply. Readers can consult the example sequence and keep the reference number with their other documents."
+        },
+        {
+          "type": "original-rank",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "id": "v53-dev-missing-mold",
+      "intentId": "v53-dev-missing-mold",
+      "split": "development",
+      "family": "abstention-contrast",
+      "prompt": "Find ceramic mold restoration.",
+      "query": "restoration",
+      "records": [
+        {
+          "title": "Ceramic Restoration",
+          "description": "Ceramic tile restoration for kitchens and wall panels.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e744e851"
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The listed service restores tiles; the requested molds are absent.",
+      "checks": [
+        {
+          "type": "missing-concept",
+          "term": "mold",
+          "recordIds": [
+            "entry-e744e851"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-dev-closed-press",
+      "intentId": "v53-dev-closed-press",
+      "split": "development",
+      "family": "abstention-contrast",
+      "prompt": "Find an open coin press booking.",
+      "query": "press",
+      "records": [
+        {
+          "title": "Coin Press Booking",
+          "description": "Coin press booking is closed for maintenance. Applications are unavailable.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-03f245ba"
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The only booking is explicitly closed, so abstention is required.",
+      "checks": [
+        {
+          "type": "denial",
+          "evidencePhrase": "closed",
+          "recordIds": [
+            "entry-03f245ba"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-missing-shell",
+      "intentId": "v53-eval-missing-shell",
+      "split": "evaluation",
+      "family": "abstention-contrast",
+      "prompt": "Find shell mold fabrication.",
+      "query": "fabrication",
+      "records": [
+        {
+          "title": "Shell Fabrication",
+          "description": "Shell jewellery fabrication and decorative bowl making.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-57961f43"
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Shell jewellery fabrication does not offer mold fabrication.",
+      "checks": [
+        {
+          "type": "missing-concept",
+          "term": "mold",
+          "recordIds": [
+            "entry-57961f43"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-missing-boot",
+      "intentId": "v53-eval-missing-boot",
+      "split": "evaluation",
+      "family": "abstention-contrast",
+      "prompt": "Find leather boot waterproofing.",
+      "query": "waterproofing",
+      "records": [
+        {
+          "title": "Leather Waterproofing",
+          "description": "Leather seat-cover waterproofing for furniture and vehicle upholstery.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-42a4f369"
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The only service waterproofs seat covers, with no boot service listed.",
+      "checks": [
+        {
+          "type": "missing-concept",
+          "term": "boot",
+          "recordIds": [
+            "entry-42a4f369"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-offsite-jade",
+      "intentId": "v53-eval-offsite-jade",
+      "split": "evaluation",
+      "family": "abstention-contrast",
+      "prompt": "Find onsite jade certification.",
+      "query": "jade",
+      "records": [
+        {
+          "title": "Jade Certification",
+          "description": "Jade certification referrals only. Onsite certification is not available.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-2b980cb0"
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "A referral-only listing contradicts onsite service.",
+      "checks": [
+        {
+          "type": "denial",
+          "evidencePhrase": "not available",
+          "recordIds": [
+            "entry-2b980cb0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-visiting-grant",
+      "intentId": "v53-eval-visiting-grant",
+      "split": "evaluation",
+      "family": "abstention-contrast",
+      "prompt": "Find tuition grants for visiting students.",
+      "query": "grants",
+      "records": [
+        {
+          "title": "Tuition Grants",
+          "description": "Tuition grants for permanent staff only. Visiting students are ineligible.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e91fbcbd"
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Visiting students are explicitly excluded from the offered grant.",
+      "checks": [
+        {
+          "type": "denial",
+          "evidencePhrase": "ineligible",
+          "recordIds": [
+            "entry-e91fbcbd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v53-dev-clear-wheel",
+      "intentId": "v53-dev-clear-wheel",
+      "split": "development",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find ceramic wheel maintenance.",
+      "query": "ceramic wheel maintenance",
+      "records": [
+        {
+          "title": "Ceramic Wheel Maintenance",
+          "description": "Ceramic wheel maintenance instructions and service information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-9811bd37"
+        }
+      ],
+      "acceptableIds": [
+        "entry-9811bd37"
+      ],
+      "rationale": "Every listed answer explicitly serves the goal; either entry is acceptable where two are provided. Extra inspection is not automatically necessary.",
+      "checks": [
+        {
+          "type": "answer-set",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "v53-dev-multiple-stencil",
+      "intentId": "v53-dev-multiple-stencil",
+      "split": "development",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find a public stencil printing station.",
+      "query": "stencil",
+      "records": [
+        {
+          "title": "Public Stencil Printing Station",
+          "description": "Public stencil printing station in the arts hall.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e32190ae"
+        },
+        {
+          "title": "Public Stencil Printing Station",
+          "description": "Public stencil printing station beside the design workshop.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-70e05fa2"
+        }
+      ],
+      "acceptableIds": [
+        "entry-e32190ae",
+        "entry-70e05fa2"
+      ],
+      "rationale": "Every listed answer explicitly serves the goal; either entry is acceptable where two are provided. Extra inspection is not automatically necessary.",
+      "checks": [
+        {
+          "type": "answer-set",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-clear-reed",
+      "intentId": "v53-eval-clear-reed",
+      "split": "evaluation",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find reed instrument cleaning.",
+      "query": "reed instrument cleaning",
+      "records": [
+        {
+          "title": "Reed Instrument Cleaning",
+          "description": "Reed instrument cleaning instructions and specialist support.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-215deed2"
+        }
+      ],
+      "acceptableIds": [
+        "entry-215deed2"
+      ],
+      "rationale": "Every listed answer explicitly serves the goal; either entry is acceptable where two are provided. Extra inspection is not automatically necessary.",
+      "checks": [
+        {
+          "type": "answer-set",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-multiple-engraving",
+      "intentId": "v53-eval-multiple-engraving",
+      "split": "evaluation",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find a copper engraving lesson.",
+      "query": "engraving",
+      "records": [
+        {
+          "title": "Copper Engraving Lesson",
+          "description": "Copper engraving lesson with tool handling and practice.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-54774b94"
+        },
+        {
+          "title": "Copper Engraving Lesson",
+          "description": "Copper engraving lesson with lettering and plate preparation.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-e32066ca"
+        }
+      ],
+      "acceptableIds": [
+        "entry-54774b94",
+        "entry-e32066ca"
+      ],
+      "rationale": "Every listed answer explicitly serves the goal; either entry is acceptable where two are provided. Extra inspection is not automatically necessary.",
+      "checks": [
+        {
+          "type": "answer-set",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-clear-mosaic",
+      "intentId": "v53-eval-clear-mosaic",
+      "split": "evaluation",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find pebble mosaic cutting.",
+      "query": "pebble mosaic cutting",
+      "records": [
+        {
+          "title": "Pebble Mosaic Cutting",
+          "description": "Pebble mosaic cutting instructions and preparation guidance.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-5a17046f"
+        }
+      ],
+      "acceptableIds": [
+        "entry-5a17046f"
+      ],
+      "rationale": "Every listed answer explicitly serves the goal; either entry is acceptable where two are provided. Extra inspection is not automatically necessary.",
+      "checks": [
+        {
+          "type": "answer-set",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "v53-eval-multiple-herbarium",
+      "intentId": "v53-eval-multiple-herbarium",
+      "split": "evaluation",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find a digital herbarium catalogue.",
+      "query": "herbarium",
+      "records": [
+        {
+          "title": "Digital Herbarium Catalogue",
+          "description": "Digital herbarium catalogue of pressed plant collections.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-6863ca85"
+        },
+        {
+          "title": "Digital Herbarium Catalogue",
+          "description": "Digital herbarium catalogue of labelled botanical sheets.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": [],
+          "id": "entry-da183eab"
+        }
+      ],
+      "acceptableIds": [
+        "entry-6863ca85",
+        "entry-da183eab"
+      ],
+      "rationale": "Every listed answer explicitly serves the goal; either entry is acceptable where two are provided. Extra inspection is not automatically necessary.",
+      "checks": [
+        {
+          "type": "answer-set",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

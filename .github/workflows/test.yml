@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -236,6 +238,193 @@ jobs:
             simulation-runs/
           if-no-files-found: ignore
 
+
+  residual-audit-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run audit:residuals -- --config configs/residual-audit-v5-1.json --output simulation-runs/ci-residual-v5-1
+      - run: python3 tests/verify-residual-audit.py simulation-runs/ci-residual-v5-1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: residual-audit-qa-${{ github.run_id }}
+          path: simulation-runs/
+          if-no-files-found: ignore
+
+  recovery-v52-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run validate:recovery -- --config configs/validation-recovery-v5-2-development.json --output simulation-runs/ci-recovery-v52-dev
+      - run: python3 tests/verify-recovery.py simulation-runs/ci-recovery-v52-dev
+      - run: npm run validate:recovery -- --config configs/validation-recovery-v5-2-evaluation.json --output simulation-runs/ci-recovery-v52-eval
+      - run: python3 tests/verify-recovery.py simulation-runs/ci-recovery-v52-eval
+      - run: npm run validate:recovery -- --config configs/validation-recovery-v5-2-regression.json --output simulation-runs/ci-recovery-v52-regression
+      - run: python3 tests/verify-recovery.py simulation-runs/ci-recovery-v52-regression
+      - run: npm run investigate -- --config configs/investigation-recovery-v5-2-model.json --output simulation-runs/ci-recovery-v52-directory
+      - run: python3 tests/verify-investigation.py simulation-runs/ci-recovery-v52-directory
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-v52-model-qa-${{ github.run_id }}
+          path: simulation-runs/
+          if-no-files-found: ignore
+
+  recovery-v52-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --ignore-scripts
+      - name: Use an installed Chromium browser when available
+        run: |
+          searchassist_chromium_path="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -n "$searchassist_chromium_path" ]; then
+            printf 'SEARCHASSIST_CHROMIUM_PATH=%s\n' "$searchassist_chromium_path" >> "$GITHUB_ENV"
+          fi
+      - if: env.SEARCHASSIST_CHROMIUM_PATH == ''
+        run: npx playwright install --with-deps chromium
+      - run: node tests/constraint-browser.mjs configs/investigation-recovery-v5-2-browser.json simulation-runs/ci-recovery-v52-browser
+      - run: python3 tests/verify-investigation.py simulation-runs/ci-recovery-v52-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-v52-browser-qa-${{ github.run_id }}
+          path: simulation-runs/
+          if-no-files-found: ignore
+
+  recovery-v52-residual-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run audit:recovery -- --config configs/recovery-audit-v5-2.json --output simulation-runs/ci-recovery-v52-audit
+      - run: python3 tests/verify-recovery-audit.py simulation-runs/ci-recovery-v52-audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-v52-audit-qa-${{ github.run_id }}
+          path: simulation-runs/
+          if-no-files-found: ignore
+  recovery-v53-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run validate:recovery-v53 -- --config configs/validation-recovery-v5-3-development.json --output simulation-runs/ci-recovery-v53-dev
+      - run: python3 tests/verify-recovery-v5-3.py simulation-runs/ci-recovery-v53-dev
+      - run: npm run validate:recovery-v53 -- --config configs/validation-recovery-v5-3-regression.json --output simulation-runs/ci-recovery-v53-regression
+      - run: python3 tests/verify-recovery-v5-3.py simulation-runs/ci-recovery-v53-regression
+      - run: npm run investigate -- --config configs/investigation-recovery-v5-3-model.json --output simulation-runs/ci-recovery-v53-directory
+      - run: python3 tests/verify-investigation.py simulation-runs/ci-recovery-v53-directory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-v53-model
+          path: simulation-runs/ci-recovery-v53-*
+  recovery-v53-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --ignore-scripts
+      - name: Use an installed Chromium browser when available
+        shell: bash
+        run: |
+          for candidate in /usr/bin/chromium /usr/bin/chromium-browser /usr/bin/google-chrome; do
+            if [ -x "$candidate" ]; then
+              echo "SEARCHASSIST_CHROMIUM_PATH=$candidate" >> "$GITHUB_ENV"
+              break
+            fi
+          done
+      - if: env.SEARCHASSIST_CHROMIUM_PATH == ''
+        run: npx playwright install --with-deps chromium
+      - run: node tests/constraint-browser.mjs configs/investigation-recovery-v5-3-browser.json simulation-runs/ci-recovery-v53-browser
+      - run: python3 tests/verify-investigation.py simulation-runs/ci-recovery-v53-browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-v53-browser
+          path: simulation-runs/ci-recovery-v53-browser
+  v54-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node simulator/v5-4/cli.mjs --config simulator/v5-4/development.json --output simulation-runs/ci-v54-dev
+      - run: python3 tests/verify-v54.py simulation-runs/ci-v54-dev
+      - run: node simulator/v5-4/cli.mjs --config simulator/v5-4/regression.json --output simulation-runs/ci-v54-regression
+      - run: python3 tests/verify-v54.py simulation-runs/ci-v54-regression
+      - run: node simulator/v5-4/cli.mjs --config simulator/v5-4/original-residuals.json --output simulation-runs/ci-v54-original32
+      - run: python3 tests/verify-v54.py simulation-runs/ci-v54-original32
+      - run: node simulator/v5-4/cli.mjs --kind directory --config simulator/v5-4/directory-model.json --output simulation-runs/ci-v54-directory
+      - run: python3 tests/verify-investigation-v54.py simulation-runs/ci-v54-directory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v54-model
+          path: simulation-runs/ci-v54-*
+  v54-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --ignore-scripts
+      - name: Use an installed Chromium browser when available
+        shell: bash
+        run: |
+          for candidate in /usr/bin/chromium /usr/bin/chromium-browser /usr/bin/google-chrome; do
+            if [ -x "$candidate" ]; then
+              echo "SEARCHASSIST_CHROMIUM_PATH=$candidate" >> "$GITHUB_ENV"
+              break
+            fi
+          done
+      - if: env.SEARCHASSIST_CHROMIUM_PATH == ''
+        run: npx playwright install --with-deps chromium
+      - run: node simulator/v5-4/browser-cli.mjs simulator/v5-4/directory-browser.json simulation-runs/ci-v54-browser
+      - run: python3 tests/verify-investigation-v54.py simulation-runs/ci-v54-browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v54-browser
+          path: simulation-runs/ci-v54-browser
+  v54-evaluation:
+    needs: [test, v54-model, v54-browser]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node simulator/v5-4/cli.mjs --config simulator/v5-4/evaluation.json --output simulation-runs/ci-v54-evaluation
+      - run: python3 tests/verify-v54.py simulation-runs/ci-v54-evaluation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v54-frozen-evaluation
+          path: simulation-runs/ci-v54-evaluation
 
   challenge-browser:
     runs-on: ubuntu-latest

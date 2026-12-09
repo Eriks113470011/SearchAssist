@@ -18,7 +18,10 @@
     "validate:broad": "node simulator/validation-cli.mjs",
     "test:validation-browser": "node tests/validation-browser.mjs",
     "validate:constraints": "node simulator/constraint-cli.mjs",
-    "validate:challenges-browser": "node simulator/challenge-cli.mjs"
+    "audit:residuals": "node simulator/residual-cli.mjs",
+    "validate:recovery": "node simulator/recovery-cli.mjs",
+    "audit:recovery": "node simulator/recovery-audit-cli.mjs",
+    "validate:recovery-v53": "node simulator/recovery-v5-3-cli.mjs"
   },
   "engines": {
     "node": ">=22"

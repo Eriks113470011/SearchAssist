@@ -1,20 +1,38 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#113e38"><meta name="description" content="Find directory entries with forgiving search, clear match reasons, and corrections you control."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23103d36'/%3E%3Ctext x='20' y='29' font-size='30' text-anchor='middle' fill='white' font-family='system-ui'%3Es%3C/text%3E%3C/svg%3E"><title>SearchAssist · Find what you need</title><link rel="stylesheet" href="./core/styles.css"><link rel="stylesheet" href="./styles.css"></head>
-<body class="product"><a class="skip" href="#main">Skip to content</a><div class="shell">
-
-<div class="workspace"><header class="topbar product-header"><a class="brand" href="./" aria-label="SearchAssist home"><span class="brand-icon">s</span>SearchAssist</a><span>Directory search</span></header>
-<main id="main" tabindex="-1"><section id="view-search" class="view"><div class="page-heading"><div><div class="eyebrow"><span></span> FORGIVING SEARCH. CLEAR REASONS.</div><h1>Find what you need<span>.</span></h1><p>A name, a few words, or a spelling that’s almost right.<br class="desktop-break"> Explore the directory and see why each result matches.</p></div><div class="heading-index">01 <span>/ EXPLORE</span></div></div>
-
-<div class="search-panel"><p id="mode-description" class="mode-description">Search with close spellings and related terms. You decide whether to apply a correction.</p>
-<form id="search-form" role="search"><label for="query" >Search the directory</label><div class="input-wrap"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" id="query" maxlength="256" autocomplete="off" placeholder="Search tools, places, and resources…" spellcheck="false"><button class="clear-btn" id="clear-query" type="button" aria-label="Clear search" hidden>×</button><kbd id="shortcut">/</kbd><button type="submit" class="search-button">Search</button></div></form>
-<div class="try-row" id="examples"><span>Try an example:</span><button data-example="calender">calender <small>typo</small></button><button data-example="NYC">NYC <small>alias</small></button><button data-example="laptop">laptop <small>related term</small></button><button data-example="reset pass">reset pass <small>partial</small></button></div>
-<div id="category-shortcuts" class="category-shortcuts" role="group" aria-label="Browse by category"></div>
-<div class="filter-row"><div><label for="category">Category</label><select id="category"></select><label for="field">Search in</label><select id="field"><option value="all">All fields</option><option value="title">Titles only</option></select></div><button id="reset-filters" class="text-btn" type="button" hidden>Reset filters</button><button id="options-toggle" class="text-btn" aria-expanded="false" aria-controls="search-options">⚙ <span>Search options</span></button></div>
-<div id="search-options" class="options" hidden><label><input type="checkbox" id="related" checked> Include related terms and abbreviations</label><label>Explanations <select id="explanation-style"><option value="short">Short explanations</option><option value="demand">Only when requested</option><option value="off">Hidden</option></select></label><label>Approximate results <select id="approx-style"><option value="separate">Show separately</option><option value="request">Only when requested</option><option value="none">Hide</option></select></label></div>
-<div id="suggestion" hidden></div></div>
-<div class="results-toolbar"><div><h2 id="results-heading">The directory</h2><span id="result-count"></span></div><span id="query-note">A small dataset. Room to explore.</span></div><p id="relevance-hint" class="relevance-hint">Open a result to read its description. Match reasons explain the words found, not whether a service meets your needs.</p><div id="results" aria-labelledby="results-heading"></div><div id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-<div class="bottom-note"><span>✦</span><p><strong>A match should never be a mystery.</strong> SearchAssist uses a controlled, synthetic directory. Related terms are explicitly curated, and your query is always yours to change.</p></div></section>
-
-<footer class="page-footer"><span>SearchAssist</span><span>48 synthetic directory entries</span></footer></main></div></div>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#113e38"><meta name="description" content="Search the public web with visible match reasons and corrections you control.">
+  <title>SearchAssist · Search the web</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23103d36'/%3E%3Ctext x='20' y='29' font-size='30' text-anchor='middle' fill='white'%3Es%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./core/styles.css"><link rel="stylesheet" href="./styles.css">
+</head>
+<body class="product web-product">
+<a class="skip" href="#main">Skip to content</a>
+<div class="workspace">
+  <header class="topbar product-header"><a class="brand" href="./" aria-label="SearchAssist home"><span class="brand-icon">s</span>SearchAssist</a><span>Public web search</span></header>
+  <main id="main" tabindex="-1">
+    <section id="view-search">
+      <div class="page-heading"><div><div class="eyebrow">FORGIVING SEARCH. CLEAR REASONS.</div><h1>A world of things to find<span>.</span></h1><p>Search beyond a fixed list. Explore live web results,<br class="desktop-break"> see the matching words, and stay in control of corrections.</p></div></div>
+      <div class="search-panel">
+        <p class="mode-description">Your search text stays unchanged unless you apply a correction. The search engine may interpret your words.</p>
+        <form id="search-form" role="search">
+          <label for="query">Search the web</label>
+          <div class="input-wrap"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" id="query" maxlength="600" autocomplete="off" placeholder="What would you like to find?" spellcheck="false" required><button class="clear-btn" id="clear-query" type="button" aria-label="Clear search" hidden>×</button><kbd>/</kbd><button type="submit" class="search-button">Search</button></div>
+        </form>
+        <div class="try-row"><span>Try a search:</span><button type="button" data-example="James Webb telescope">James Webb telescope</button><button type="button" data-example="learn Python">Learn Python</button><button type="button" data-example="New York museums">New York museums</button></div>
+        <div class="filter-row"><div><label for="freshness">Updated</label><select id="freshness"><option value="any">Any time</option><option value="day">Past day</option><option value="week">Past week</option><option value="month">Past month</option><option value="year">Past year</option></select><label for="explanation-style">Match reasons</label><select id="explanation-style"><option value="short">Show</option><option value="demand">On request</option><option value="off">Hide</option></select></div></div>
+        <div id="suggestion" hidden></div>
+      </div>
+      <div class="results-toolbar"><div><h2 id="results-heading">Ready when you are</h2><span id="result-count"></span></div><span id="query-note"></span></div>
+      <p class="relevance-hint">Match reasons and requirement checks use search-result snippets. Open the source to check the full page.</p>
+      <div id="results" aria-labelledby="results-heading"><div class="empty"><h3>Start with a question or a few words</h3><p>SearchAssist retrieves web results when you choose Search.</p></div></div>
+      <div id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="bottom-note"><p><strong>Your query, your choice.</strong> Searches are sent to DuckDuckGo through a local browser. This application does not save your search history. The search engine and websites have their own privacy practices.</p></div>
+    </section>
+    <footer class="page-footer"><span>SearchAssist</span><span>Live web results · Local application</span></footer>
+  </main>
+</div>
 <dialog id="detail-dialog" aria-labelledby="detail-title"><button class="dialog-close" aria-label="Close details">×</button><div id="detail-content"></div></dialog>
-<script type="module" src="./search.mjs"></script><script type="module" src="./enhancements.mjs"></script></body></html>
+<script type="module" src="./search.mjs"></script>
+</body></html>

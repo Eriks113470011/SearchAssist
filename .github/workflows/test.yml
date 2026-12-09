@@ -44,6 +44,8 @@ jobs:
       - run: npm run test:browser
       - name: Verify submission frontend and responsive layouts
         run: node tests/frontend-browser.mjs
+      - name: Verify local Chromium search pipeline with provider fixtures
+        run: node tests/local-search-browser.mjs
       - name: Verify downloaded ZIP bundles independently
         run: python3 tests/verify-bundles.py
       - uses: actions/upload-artifact@v4

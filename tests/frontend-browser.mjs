@@ -41,20 +41,6 @@ try {
       assert.deepEqual(shown, ordered.slice(0,12).map(match => match.record.id));
     }
   }
-  // The product must load search without importing research/study code.
-  const productRequests = [];
-  page.on('request', request => productRequests.push(request.url()));
-  await page.goto(url);
-  await page.locator('#category-shortcuts button').last().waitFor();
-  assert.equal(await page.locator('[data-mode],#view-study,#view-research,#view-workspace,#study-banner').count(), 0);
-  assert.equal(await page.locator('a[href*="demo"],a[href="#study"],a[href="#workspace"]').count(), 0);
-  assert.deepEqual(productRequests.filter(request => /\/core\/(app|study|workspace[^/]*)\.mjs/.test(request)), []);
-  for (const query of ['calender','NYC','laptop','reset pass','zzzz-not-found']) {
-    await page.locator('#query').fill(query);
-    const expected = search(records,query,{mode:'assist',category:'All categories',field:'all',related:true});
-    const ordered = [...expected.filter(match => ['direct','browse'].includes(match.kind)),...expected.filter(match => !['direct','browse'].includes(match.kind))];
-    assert.deepEqual(await page.locator('#results .result-title').evaluateAll(nodes => nodes.map(node => node.dataset.record)), ordered.slice(0,12).map(match => match.record.id));
-  }
   await page.locator('[data-example="calender"]').click();
   assert.equal(await page.locator('#query').inputValue(), 'calender');
   await page.locator('#suggested-query').fill('campus calendar');
@@ -90,15 +76,6 @@ try {
   await mkdir('test-results/frontend', {recursive:true});
   await page.locator('#options-toggle').click();
   await page.locator('#clear-query').click();
-  await page.locator('[data-action="more"]').click();
-  assert.equal(await page.locator('#results .result-card').count(),24);
-  for (const width of [320,390,768,1440]) {
-    await page.setViewportSize({width,height:1000});
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),false,`Product overflow at ${width}px`);
-    await page.screenshot({path:`test-results/frontend/product-${width}.png`,fullPage:true});
-  }
-  await page.goto(`${url}/demo/`);
-  await page.locator('#category-shortcuts button').last().waitFor();
   // The separate professor demo retains comparison and secondary workflows.
   for (const width of [320,390,768,1440]) {
     await page.setViewportSize({width,height:1000});
@@ -127,13 +104,8 @@ try {
   await page.locator('#resume-session').waitFor();
   await page.locator('#resume-session').click();
   assert.equal(await page.locator('#study-banner').isVisible(), true);
-  // Even a saved synthetic study must not activate evaluation UI in the product.
-  await page.goto(`${url}/?simulation=1#workspace`);
-  await page.locator('#category-shortcuts button').last().waitFor();
-  assert.equal(await page.locator('#view-search').isVisible(),true);
-  assert.equal(await page.locator('#simulation-notice,#study-banner,#participant-code,[data-mode]').count(),0);
   assert.deepEqual(errors, []);
-  console.log('Frontend QA passed: isolated search product and separate professor demo, shared-engine parity, editable corrections and undo, filters, preferences, keyboard/dialogs, 4 responsive widths, all views, and synthetic task pause/resume.');
+  console.log('Professor demo QA passed: shared-engine parity, editable corrections and undo, filters, preferences, keyboard/dialogs, 4 responsive widths, all views, and synthetic task pause/resume.');
 } catch (error) {
   if (page) {
     await mkdir('test-results/frontend', {recursive:true});

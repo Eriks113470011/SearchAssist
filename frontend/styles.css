@@ -1083,3 +1083,16 @@ dialog p {
   #suggestion #apply-suggestion {width:100%}
   #suggestion #suggested-query {flex-basis:100%;width:100%;min-width:0}
 }
+.web-product .result-title {color:var(--deep);text-decoration:none;display:inline-block}
+.web-product .result-title:hover {text-decoration:underline}
+.web-product .result-card h3 {margin-top:8px}
+.web-product .inspect-result {padding:0;min-height:44px;margin-left:auto;font-size:.875rem}
+.web-product .external-search {display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.web-product .external-search.primary {color:white;background:var(--green)}
+.web-product .snippet-checks {font-size:.875rem;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;line-height:1.7}
+.web-product .snippet-checks summary {cursor:pointer;min-height:32px;font-weight:600}
+.web-product .snippet-checks ul {padding-left:20px}
+.web-product .snippet-checks li p {font-size:.8rem;overflow-wrap:anywhere}
+.web-product .web-source {overflow-wrap:anywhere;font-size:.875rem}
+.web-product .search-button:disabled {opacity:.65;cursor:wait}
+.web-product #suggestion {flex-wrap:wrap}

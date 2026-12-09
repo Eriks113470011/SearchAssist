@@ -6,25 +6,24 @@ Run commands from the repository root unless noted otherwise.
 
 | Activity | Requirements |
 | --- | --- |
-| Submission frontend | Node.js 22+ to build, a modern browser, and an HTTP static server |
+| Local web product | Node.js 22+, pinned Playwright dependency, compatible Chromium, and an internet connection |
 | Archived benchmark frontend | Modern browser and an HTTP static server; Python 3 is sufficient |
 | Node tests, syntax checks, model benchmarks | Node.js 22+ |
 | Artifact verification | Python 3; benchmark verifiers use the standard library |
 | Browser tests/benchmarks | Node.js 22+, pinned Playwright package, Chrome/Chromium |
 | Survey aggregates | Python 3, `openpyxl`, and the separately retained workbook |
 
-## Serve the application
+## Run the local web product
 
 ```sh
-node scripts/build-frontend.mjs
-python3 -m http.server 8080 --directory build
+npm install --no-package-lock --ignore-scripts
+npx playwright install chromium
+node scripts/start-local.mjs
 ```
 
-Open [http://localhost:8080](http://localhost:8080) and leave the server running. No package installation, database, API key, or inference service is needed. Rebuild after editing `frontend/`; `build/` is generated and ignored. Optional Google Fonts has system-font fallbacks.
+Skip the browser installation if the matching Chromium is already available. Open http://127.0.0.1:8080 for public web search, or http://127.0.0.1:8080/demo/ for the research interface. Keep the terminal running. No API key is required. See [browser search details](LOCAL-WEB-SEARCH.md).
 
-The end-user product is at `/`. Open `/demo/` separately for the professor/research interface.
-
-For the unchanged archived benchmark UI, serve `dist/` instead. Benchmark runners still target that interface; the product imports only its directory and engine under `build/core/`. The separate `/demo/` entry loads the archived application for research comparison and study/review tools.
+The start command builds `build/` and runs a loopback Node server. Static hosting and Python's static HTTP server cannot execute the live search endpoint. For archived benchmark UI only, use `python3 -m http.server 8081 --directory dist`.
 
 ## Check Node and run tests
 

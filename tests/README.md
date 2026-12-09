@@ -15,6 +15,8 @@ Node.js 22+ is required. Unit/model checks need no npm installation; tests that 
 | --- | --- |
 | `*.test.mjs`, `npm test` | Node test suite for search, study state, workspaces, exports, policies, source freezes, and artifact/mutation checks |
 | `browser.mjs`, `npm run test:browser` | Real-browser application, import/export, state recovery, and layout checks |
+| `local-search.test.mjs` | Local web-search validation, URL normalization, bounded evidence, adapter cleanup/failure handling, and loopback HTTP boundaries |
+| `local-search-browser.mjs` | Real Chromium and local-server pipeline with labelled provider HTML fixtures; public-web UI, corrections/Undo, error states, and four responsive widths |
 | `frontend-browser.mjs`, `node tests/frontend-browser.mjs` | Product/demo separation (including module requests and saved-study isolation), engine parity, corrections/Undo, filters/preferences, keyboard/dialogs, all views at four viewport widths, and synthetic task pause/resume. Builds `build/` first and saves screenshots under `test-results/frontend/`. Uses the same Playwright/browser setup as the original browser checks. |
 | `simulator-browser.mjs`, `recovery-browser.mjs`, `investigation-browser.mjs`, `validation-browser.mjs`, `constraint-browser.mjs` | Version-specific browser runner/investigation checks |
 | `verify-*.py` | Independent artifact verification matched to a specific schema/runner |

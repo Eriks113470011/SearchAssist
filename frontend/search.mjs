@@ -1,4 +1,5 @@
 // Public web UI. No synthetic directory, study, workspace, or recording imports.
+import {installArrowNavigation} from './keyboard.mjs';
 const $=selector=>document.querySelector(selector);
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 let response=null,error=null,previousQuery=null,loading=false,requestId=0,controller;
@@ -251,14 +252,14 @@ $('#results').addEventListener('click',event=>{
   $('#detail-content').innerHTML=`<div class="eyebrow">RESULT DESCRIPTION</div><h2 id="detail-title">${esc(result.title)}</h2><p>${esc(result.snippet)}</p><p class="web-source">${esc(url)}</p>${reason(result)}${checks(result)}<div class="detail-section"><p>These explanations use the title and short description supplied by the search engine. Open the source page to check the complete information.</p><a class="primary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source page</a></div>`;
   detailReturnFocus=button;dialog.showModal();
 });
-dialog.addEventListener('close',()=>{(detailReturnFocus?.isConnected?detailReturnFocus:$('#query')).focus();});
+dialog.addEventListener('close',()=>{const active=document.activeElement;if(active===document.body||active===dialog||dialog.contains(active))(detailReturnFocus?.isConnected?detailReturnFocus:$('#query')).focus();});
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
 document.addEventListener('keydown',event=>{
   if(dialog.open||$('#help-dialog').open)return;
   if(event.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){event.preventDefault();$('#query').focus();}
   if(event.key==='Escape'&&loading){event.preventDefault();cancel();error=null;render();$('#status').textContent='Search cancelled.';}
-  if(event.key==='ArrowDown'&&document.activeElement===$('#query')){event.preventDefault();$('#results .result-title')?.focus();}
+  if(event.key==='ArrowDown'&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&document.activeElement===$('#query')&&$('#results .result-title')){event.preventDefault();$('#results .result-title').focus();}
 });
 const helpDialog=$('#help-dialog');
 let helpReturnFocus;
@@ -267,7 +268,7 @@ function showHelp(topic=''){$('#help-filter').value=topic;filterHelp();if(!helpD
 document.addEventListener('click',event=>{const button=event.target.closest('[data-help]');if(button)showHelp(button.dataset.help);});
 $('#help-filter').addEventListener('input',filterHelp);
 helpDialog.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();helpDialog.close();}});
-helpDialog.addEventListener('close',()=>{(helpReturnFocus?.isConnected?helpReturnFocus:$('#open-help')).focus();});
+helpDialog.addEventListener('close',()=>{const active=document.activeElement;if(active===document.body||active===helpDialog||helpDialog.contains(active))(helpReturnFocus?.isConnected?helpReturnFocus:$('#open-help')).focus();});
 helpDialog.querySelector('.dialog-close').addEventListener('click',()=>helpDialog.close());
 helpDialog.addEventListener('click',event=>{if(event.target!==helpDialog)return;const r=helpDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)helpDialog.close();});
 // Keep keyboard focus within the active dialog until it is closed.
@@ -279,6 +280,7 @@ for(const modal of [dialog,helpDialog])modal.addEventListener('keydown',event=>{
   if(event.shiftKey&&(current===first||!modal.contains(current))){event.preventDefault();last.focus();}
   else if(!event.shiftKey&&(current===last||!modal.contains(current))){event.preventDefault();first.focus();}
 });
+installArrowNavigation();
 try{if(!/^#saved-[1-9]\d{0,14}$/.test(location.hash))window.history.replaceState({searchAssist:true,savedSearchId:null},'',location.href);}catch{}
 render();
 void loadHistory();

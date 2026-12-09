@@ -42,7 +42,7 @@ Browser **Back and Forward** reopen completed saved searches from the local data
 
 The **Match reasons** display setting is remembered in this browser; no queries or results are placed in browser storage. The introduction becomes compact after results arrive, leaving more room for results. Returning to the initial page restores the introduction.
 
-Keyboard focus, dialogs, live status announcements, reduced motion and 200% enlargement have deterministic browser checks. These checks do not constitute a complete accessibility-conformance audit or a human usability study.
+Arrow keys supplement Tab: Left/Right move between visible controls; on buttons and links, Up/Down also move backward/forward in page order. Text fields retain normal caret movement until the start/end, dropdown Up/Down retain option selection, and open dialogs keep navigation inside. Enter/Space activate buttons; arrows never activate actions. Keyboard focus, dialogs, live status announcements, reduced motion and 200% enlargement have deterministic browser checks. These checks do not constitute a complete accessibility-conformance audit or a human usability study.
 
 For the unchanged archived benchmark interface only:
 

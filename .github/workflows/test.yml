@@ -52,6 +52,8 @@ jobs:
         run: node tests/heuristics-browser.mjs
       - name: Verify navigation and accessibility task checks
         run: node tests/navigation-browser.mjs
+      - name: Verify arrow-key navigation across controls
+        run: node tests/arrows-browser.mjs
       - name: Verify downloaded ZIP bundles independently
         run: python3 tests/verify-bundles.py
       - uses: actions/upload-artifact@v4

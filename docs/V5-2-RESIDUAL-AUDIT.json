@@ -1,0 +1,127 @@
+{
+  "format": "searchassist-v5.2-residual-audit-summary",
+  "schemaVersion": 1,
+  "dataOrigin": "synthetic",
+  "calibrationStatus": "uncalibrated",
+  "runner": "model",
+  "baselineCommit": "5ec4ddfd128e6064a331e05edaf094e95e9134a6",
+  "sourceReferenceSha256": "88bb71afe1aebd9858576f6251abb7998a67b337f4dc8578778a9266942471ac",
+  "summary": {
+    "baselineTrials": 6480,
+    "v52Trials": 3240,
+    "residualTrials": 32,
+    "controlTrials": 96,
+    "baseline": [
+      {
+        "policyVersion": "v5.1",
+        "tasks": 3240,
+        "correct-selection": 2338,
+        "wrong-selection": 251,
+        "answerable-skip": 291,
+        "correct-abstention": 360,
+        "meanModeledActiveMs": 31929.068827160492
+      },
+      {
+        "policyVersion": "v5.2",
+        "tasks": 3240,
+        "correct-selection": 2848,
+        "wrong-selection": 30,
+        "answerable-skip": 2,
+        "correct-abstention": 360,
+        "meanModeledActiveMs": 34784.708333333336
+      }
+    ],
+    "groups": [
+      {
+        "group": "partial-evidence-before-rank-six",
+        "trials": 30
+      },
+      {
+        "group": "repeated-result-rewrite-before-time-stop",
+        "trials": 2
+      }
+    ],
+    "controls": [
+      {
+        "name": "require-complete-only",
+        "trials": 30,
+        "correctSelection": 0,
+        "wrongSelection": 0,
+        "answerableSkip": 30,
+        "correctAbstention": 0,
+        "meanModeledActiveMs": 41090.7,
+        "meanDeltaModeledActiveMs": 1725.1
+      },
+      {
+        "name": "inspect-two-more-only",
+        "trials": 30,
+        "correctSelection": 30,
+        "wrongSelection": 0,
+        "answerableSkip": 0,
+        "correctAbstention": 0,
+        "meanModeledActiveMs": 46058.63333333333,
+        "meanDeltaModeledActiveMs": 6693.033333333334
+      },
+      {
+        "name": "complete-and-inspect-two-more",
+        "trials": 30,
+        "correctSelection": 30,
+        "wrongSelection": 0,
+        "answerableSkip": 0,
+        "correctAbstention": 0,
+        "meanModeledActiveMs": 46058.63333333333,
+        "meanDeltaModeledActiveMs": 6693.033333333334
+      },
+      {
+        "name": "time-plus-5000-only",
+        "trials": 2,
+        "correctSelection": 2,
+        "wrongSelection": 0,
+        "answerableSkip": 0,
+        "correctAbstention": 0,
+        "meanModeledActiveMs": 121624,
+        "meanDeltaModeledActiveMs": 2329
+      },
+      {
+        "name": "replace-uninformative-title-only",
+        "trials": 2,
+        "correctSelection": 2,
+        "wrongSelection": 0,
+        "answerableSkip": 0,
+        "correctAbstention": 0,
+        "meanModeledActiveMs": 74655.5,
+        "meanDeltaModeledActiveMs": -44639.5
+      },
+      {
+        "name": "replacement-and-time-plus-5000",
+        "trials": 2,
+        "correctSelection": 2,
+        "wrongSelection": 0,
+        "answerableSkip": 0,
+        "correctAbstention": 0,
+        "meanModeledActiveMs": 74655.5,
+        "meanDeltaModeledActiveMs": -44639.5
+      }
+    ]
+  },
+  "budgetProposals": [
+    {
+      "seed": 303,
+      "profile": "careful-scanner",
+      "condition": "C",
+      "elapsedMs": 118804,
+      "submitCostMs": 2314,
+      "projectedActiveMs": 121118,
+      "shortfallMs": 1118
+    },
+    {
+      "seed": 304,
+      "profile": "careful-scanner",
+      "condition": "C",
+      "elapsedMs": 119786,
+      "submitCostMs": 2344,
+      "projectedActiveMs": 122130,
+      "shortfallMs": 2130
+    }
+  ]
+}

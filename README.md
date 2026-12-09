@@ -303,3 +303,12 @@ V5.2 copies visible prompt terms, permits one slip-prone correction of a mistype
 npm run validate:recovery -- --config configs/validation-recovery-v5-2-evaluation.json --output simulation-runs/recovery-v52-eval-001
 python3 tests/verify-recovery.py simulation-runs/recovery-v52-eval-001
 ```
+
+### Investigate the 32 remaining V5.2 failures
+
+This audit leaves production V5.2 and its dependency freeze unchanged. It reproduces the original evaluation grid, then uses 96 failure-conditioned diagnostic controls to examine all 32 residuals. Controls are not a new policy benchmark or estimates of net improvements. See [findings, limitations and next evaluation requirements](docs/V5-2-RESIDUAL-AUDIT.md).
+
+```sh
+npm run audit:recovery -- --config configs/recovery-audit-v5-2.json --output simulation-runs/recovery-audit-v52-001
+python3 tests/verify-recovery-audit.py simulation-runs/recovery-audit-v52-001
+```

@@ -302,3 +302,20 @@ jobs:
           name: recovery-v52-browser-qa-${{ github.run_id }}
           path: simulation-runs/
           if-no-files-found: ignore
+
+  recovery-v52-residual-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run audit:recovery -- --config configs/recovery-audit-v5-2.json --output simulation-runs/ci-recovery-v52-audit
+      - run: python3 tests/verify-recovery-audit.py simulation-runs/ci-recovery-v52-audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-v52-audit-qa-${{ github.run_id }}
+          path: simulation-runs/
+          if-no-files-found: ignore

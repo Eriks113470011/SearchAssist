@@ -14,3 +14,8 @@ simulation-runs/
 __pycache__/
 
 build/
+
+# Local saved searches and SQLite journal files
+data/
+*.sqlite
+*.sqlite-*

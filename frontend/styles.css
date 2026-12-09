@@ -1096,3 +1096,26 @@ dialog p {
 .web-product .web-source {overflow-wrap:anywhere;font-size:.875rem}
 .web-product .search-button:disabled {opacity:.65;cursor:wait}
 .web-product #suggestion {flex-wrap:wrap}
+
+/* Honest indeterminate progress: the provider does not report a percentage. */
+.web-product #search-progress {margin-top:20px}
+.web-product #search-progress[hidden],.web-product #saved-context[hidden] {display:none}
+.web-product .progress-copy {display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.web-product .progress-track {height:6px;border-radius:10px;background:#dce9e3;overflow:hidden;margin:10px 0}
+.web-product .progress-track span {display:block;width:35%;height:100%;border-radius:10px;background:var(--green);animation:search-wait 1.5s ease-in-out infinite}
+.web-product #search-progress p {font-size:.875rem;color:var(--muted)}
+@keyframes search-wait {from{transform:translateX(-110%)}to{transform:translateX(390%)}}
+@media(prefers-reduced-motion:reduce){.web-product .progress-track span{animation:none;width:100%}}
+.web-product .saved-searches {margin:20px 0;border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:white}
+.web-product .saved-searches summary {cursor:pointer;font-weight:600;min-height:28px}
+.web-product .saved-searches p,.web-product .history-open span {font-size:.875rem;color:var(--muted)}
+.web-product .history-controls {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.web-product #history-filter {flex:1;min-width:140px;border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit}
+.web-product .history-row {display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.web-product .history-open {flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:8px;color:var(--deep);font:inherit;cursor:pointer}
+.web-product .history-open strong,.web-product .history-open span {display:block;overflow-wrap:anywhere}
+.web-product .history-open:hover {background:#f0f6f2;border-radius:6px}
+.web-product .saved-context {display:flex;align-items:center;justify-content:space-between;gap:16px;border-left:3px solid var(--green);padding:12px 16px;background:#edf4ef;margin-top:20px}
+.web-product .saved-context p {margin:4px 0;font-size:.875rem;color:var(--muted)}
+.web-product .saved-context button {min-height:44px;white-space:nowrap}
+@media(max-width:580px){.web-product .saved-context{align-items:stretch;flex-direction:column}.web-product .history-controls label{width:100%}}

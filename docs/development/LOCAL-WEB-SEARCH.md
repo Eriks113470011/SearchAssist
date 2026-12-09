@@ -4,7 +4,7 @@ The search-only product uses Google organic results through SearchApi, requested
 
 ## Start on your machine or the professor's machine
 
-1. Use Node.js 22 or newer and download/clone this repository.
+1. Use Node.js 22.13 or newer and download/clone this repository.
 2. From the repository root, run `cp local/env.example .env.local`.
 3. Open `.env.local` in a text editor and set `SEARCHAPI_API_KEY=your_actual_key`. Obtain the key from your SearchApi account. Do not paste it into chat, commit it, or put it in frontend code.
 4. Run `node scripts/start-local.mjs` and open http://127.0.0.1:8080. Leave the terminal running. Ctrl+C stops the server.
@@ -17,11 +17,11 @@ The server binds only to 127.0.0.1 and serves an allowlist of frontend assets. `
 
 ## Search behavior and limits
 
-- One explicit Search, example, correction Apply, or Undo triggers one API search. There are no automatic paid retries, pagination fetches, or searches while typing. One request runs at a time.
+- One explicit Search, example, correction Apply, or Undo checks the exact query and time filter in the local history first. A cache miss makes one API search; Refresh live results always requests a new search. There are no automatic paid retries, pagination fetches, or searches while typing. One request runs at a time.
 - Queries are passed unchanged with `nfpr=1` to avoid automatic spelling correction. Google may still interpret synonyms and other query features. Local correction proposals remain editable and require Apply.
 - Time filters map to SearchApi's last-day/week/month/year parameters. Provider order is preserved; ads are not imported. Duplicate and unsafe links are discarded. Google redirect links may remain as Google links when not resolved by the provider; their displayed domain reflects the actual returned URL.
 - Existing matching, constraint, and V5.4 paraphrase helpers annotate only the returned titles/snippets. These rules neither read the full source page nor establish real-world availability or eligibility. Results without a local lexical match remain visible.
-- The app does not save search history. Queries are sent to SearchApi/Google; their retention and privacy practices still apply. No enterprise zero-retention feature is assumed.
+- Successful responses are saved in `data/search-history.sqlite`, separate from frontend files and excluded from Git. Saved searches can be reopened without the API or a configured key, filtered, deleted individually, or cleared. The newest 100 matching queries are listed; filtering can find older entries. Snapshots do not expire automatically and show their original retrieval date. A failed refresh does not replace saved results. Anyone using this local app can see this machine’s history. Queries are sent to SearchApi/Google; their retention and privacy practices still apply. No enterprise zero-retention feature is assumed.
 - Frozen synthetic policy benchmarks are unchanged and do not measure live-web retrieval quality.
 
 ## Test and troubleshoot

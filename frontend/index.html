@@ -23,12 +23,15 @@
         <div class="try-row"><span>Try a search:</span><button type="button" data-example="James Webb telescope">James Webb telescope</button><button type="button" data-example="learn Python">Learn Python</button><button type="button" data-example="New York museums">New York museums</button></div>
         <div class="filter-row"><div><label for="freshness">Updated</label><select id="freshness"><option value="any">Any time</option><option value="day">Past day</option><option value="week">Past week</option><option value="month">Past month</option><option value="year">Past year</option></select><label for="explanation-style">Match reasons</label><select id="explanation-style"><option value="short">Show</option><option value="demand">On request</option><option value="off">Hide</option></select></div></div>
         <div id="suggestion" hidden></div>
+        <div id="search-progress" hidden><div class="progress-copy"><span id="progress-label">Searching…</span><button id="cancel-search" class="text-btn" type="button">Cancel search</button></div><div class="progress-track" role="progressbar" aria-label="Search in progress" aria-valuetext="Waiting for search results"><span></span></div><p>Checking saved results or retrieving web results. This may take a moment.</p></div>
       </div>
+      <details id="saved-searches" class="saved-searches"><summary>Saved searches <span id="history-count"></span></summary><p>Reopen results saved on this computer without another API search.</p><div class="history-controls"><label for="history-filter">Find a saved search</label><input type="search" id="history-filter" maxlength="600" placeholder="Filter your saved searches"><button id="clear-history" class="text-btn" type="button">Clear all</button></div><div id="history-list"></div><p id="history-status" role="status" aria-live="polite"></p></details>
+      <div id="saved-context" class="saved-context" hidden></div>
       <div class="results-toolbar"><div><h2 id="results-heading">Ready when you are</h2><span id="result-count"></span></div><span id="query-note"></span></div>
       <p class="relevance-hint">Match reasons and requirement checks use search-result snippets. Open the source to check the full page.</p>
       <div id="results" aria-labelledby="results-heading"><div class="empty"><h3>Start with a question or a few words</h3><p>SearchAssist retrieves web results when you choose Search.</p></div></div>
       <div id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-      <div class="bottom-note"><p><strong>Your query, your choice.</strong> Searches are sent to Google through SearchApi. This application does not save your search history. The search engine and websites have their own privacy practices.</p></div>
+      <div class="bottom-note"><p><strong>Your query, your choice.</strong> New live searches are sent to Google through SearchApi. Successful searches are saved in a local database on this computer. Reopen or delete them under Saved searches. Anyone using this local application can see its saved searches. The search engine and websites have their own privacy practices.</p></div>
     </section>
     <footer class="page-footer"><span>SearchAssist</span><span>Live web results · Local application</span></footer>
   </main>

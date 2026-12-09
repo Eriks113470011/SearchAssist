@@ -16,7 +16,7 @@ try{
   page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   for(const query of ['learn Python','calender'])await page.request.post(app.origin+'/api/search',{data:{query}});
   await page.goto(app.origin);await page.locator('#saved-searches summary').click();await page.waitForFunction(()=>document.querySelectorAll('.history-row').length===2);
-  const focused=async selector=>assert.equal(await page.locator(selector).evaluate(n=>n===document.activeElement),true,`Expected focus on ${selector}`);
+  const focused=async selector=>assert.equal(await page.locator(selector).evaluate(n=>n===document.activeElement),true,`Expected focus on ${selector}; active: ${await page.evaluate(()=>document.activeElement?.outerHTML.slice(0,300))}`);
   // Reproduce the reported empty history-field → Clear all interaction.
   await page.locator('#history-filter').focus();await page.keyboard.press('ArrowRight');await focused('#clear-history');
   await page.keyboard.press('ArrowLeft');await focused('#history-filter');assert.equal(calls,2);
@@ -46,7 +46,7 @@ try{
   await page.locator('.inspect-result').focus();await page.keyboard.press('Space');await page.locator('#detail-dialog[open]').waitFor();
   await page.locator('#detail-dialog .dialog-close').focus();await page.keyboard.press('ArrowLeft');await focused('#detail-dialog a');await page.keyboard.press('ArrowRight');await focused('#detail-dialog .dialog-close');await page.keyboard.press('Enter');
   await page.waitForFunction(()=>document.activeElement?.matches('.inspect-result'));
-  await page.locator('#open-help').focus();await page.keyboard.press('Enter');await page.locator('#help-filter').focus();await page.keyboard.press('ArrowRight');await focused('#help-dialog .dialog-close');await page.keyboard.press('ArrowUp');await focused('#help-filter');await page.keyboard.press('Escape');
+  await page.locator('#open-help').focus();await page.keyboard.press('Enter');await page.locator('#help-filter').focus();await page.keyboard.press('ArrowRight');await focused('#help-dialog .dialog-close');await page.keyboard.press('ArrowUp');await focused('#help-filter');await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#help-dialog').open&&document.activeElement?.id==='open-help');
   await page.locator('#query').fill('slow');await page.locator('#query').press('Enter');await page.locator('#cancel-search').waitFor();
   await page.locator('#explanation-style').focus();await page.keyboard.press('ArrowRight');await focused('#cancel-search');await page.keyboard.press('Enter');await page.locator('#search-progress').waitFor({state:'hidden'});
   await page.setViewportSize({width:390,height:1000});await verifyAllButtons();

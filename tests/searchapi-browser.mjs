@@ -41,10 +41,10 @@ try{
   // Wait until the fixture request is pending before releasing the provider response.
   await page.waitForFunction(()=>document.querySelector('#search-form').getAttribute('aria-busy')==='true');
   const deadline=Date.now()+3000;while(!release&&Date.now()<deadline)await new Promise(done=>setTimeout(done,10));assert.equal(typeof release,'function');release();release=null;
-  await page.locator('#search-progress[hidden]').waitFor();
+  await page.locator('#search-progress').waitFor({state:'hidden'});
   await page.locator('#query').fill('cancel');await page.locator('.search-button').click();
   await page.locator('#search-progress:not([hidden])').waitFor();await page.locator('#cancel-search').click();
-  await page.locator('#search-progress[hidden]').waitFor();assert.equal(await page.locator('.search-button').isEnabled(),true);
+  await page.locator('#search-progress').waitFor({state:'hidden'});assert.equal(await page.locator('.search-button').isEnabled(),true);
   const savedPokemon=page.locator('.history-row').filter({hasText:'Pokemon'});
   await savedPokemon.locator('[data-history-delete]').click();await page.waitForFunction(()=>![...document.querySelectorAll('.history-open strong')].some(n=>n.textContent==='Pokemon'));
   page.once('dialog',dialog=>dialog.accept());await page.locator('#clear-history').click();

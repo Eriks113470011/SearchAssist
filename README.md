@@ -1,33 +1,44 @@
 # SearchAssist
 
-SearchAssist is a local HCI research prototype for forgiving, transparent directory search. It combines approximate matching, visible match reasons, and editable corrections over 48 synthetic directory entries.
+SearchAssist is a local public-web search application with visible match reasons and editable corrections. The local Node server retrieves Google results through SearchApi; SearchAssist annotates their titles and snippets with the existing matching and bounded requirement/paraphrase rules. A SearchApi key and internet connection are required for live results.
 
-The repository contains the static browser application, guided study/review workspace, and reproducible model and browser benchmarks. The application version is **1.5**; the latest frozen behavior policy is **V5.4**. These are separate version numbers. Generic simulation commands retain their historical defaults; use the V5.4 entry points for the final comparison.
+The separate professor/research interface retains the original 48-entry synthetic directory and reproducible model/browser benchmarks. Frozen behavior policies end at **V5.4**; those benchmark outcomes do not establish accuracy on arbitrary live web searches.
 
-## Start the application
+## Run locally
 
-From the repository root:
+Use **Node.js 22+**. From the repository root:
 
 ```sh
-node scripts/build-frontend.mjs
-python3 -m http.server 8080 --directory build
+cp local/env.example .env.local
+# Edit .env.local privately and set SEARCHAPI_API_KEY to your key.
+node scripts/start-local.mjs
 ```
 
-Open [http://localhost:8080](http://localhost:8080). Building needs Node.js 22+ but no npm installation, database, or API key. Serve it over HTTP rather than opening the HTML file directly. Rebuild after editing `frontend/`.
+Open **http://127.0.0.1:8080** for the search-only product or **http://127.0.0.1:8080/demo/** for the professor interface. Keep the terminal running; press Ctrl+C to stop. The live-search product needs Node only; Chromium is used for automated browser tests, not live retrieval.
 
-The product frontend offers search, category filters, match reasons, and editable corrections with Undo. It imports only the shared directory and matching engine: study recording, session restoration, A/B/C switches, and review workspaces are absent from the product. The separate professor demo at [http://localhost:8080/demo/](http://localhost:8080/demo/) retains the research comparison, survey context, and study/review tools. There is no demo navigation in the end-user product. The archived benchmark interface remains available with `python3 -m http.server 8081 --directory dist`; historical benchmark commands continue to use it. The newer presentation has its own browser QA and is not a new behavior-policy version.
+**Professor handoff:** share the repository link and [local setup guide](docs/development/LOCAL-WEB-SEARCH.md), then provide the key privately. Never commit a key or include `.env.local` in a submission archive. The file is ignored by Git and never served to the browser. The professor follows the same three setup steps above. The controlled research demo works without a live-search key.
 
-For development and benchmarking, use **Node.js 22+** and **Python 3**:
+Searches run only on explicit submit/example/correction actions. Typing, inspecting explanations, and changing display settings do not send searches. Changing the time filter waits for Search. Each submitted search may consume quota; requests are never automatically retried. This remains a local application, not a hosted deployment.
+
+For the unchanged archived benchmark interface only:
 
 ```sh
-node --version
+python3 -m http.server 8081 --directory dist
+```
+
+For checks:
+
+```sh
 npm run check
 npm test
+node tests/local-search-browser.mjs
 ```
 
-Browser automation additionally needs Playwright and Chrome/Chromium. See [setup and troubleshooting](docs/development/SETUP.md).
+Python 3 is needed for benchmark artifact verification. Browser automation uses the pinned Playwright dependency. See [setup and troubleshooting](docs/development/SETUP.md).
 
 ## What the system does
+
+The following conditions belong to the separate research demo, not the end-user web product.
 
 | Interface | Search behavior | Interaction |
 | --- | --- | --- |
@@ -43,7 +54,8 @@ The guided workflow supports local task recording, pause/resume, export/restore,
 
 | Location | Purpose | Starting points |
 | --- | --- | --- |
-| [`frontend/`](frontend/) | Submission layout, responsive styles, and progressive UX enhancements | `index.html`, `search.mjs`, `styles.css`, `enhancements.mjs`, `demo/index.html` |
+| [`frontend/`](frontend/) | Public-web product UI and separate research-demo layout | `index.html`, `search.mjs`, `styles.css`, `enhancements.mjs`, `demo/index.html` |
+| [`local/`](local/) | Loopback HTTP server, SearchApi adapter, live-result normalization and evidence | `server.mjs`, `searchapi.mjs`, `results.mjs` |
 | `build/` (generated, ignored) | Submission frontend plus unchanged shared application under `core/` | Product at `/`, professor demo at `/demo/`; generated by `node scripts/build-frontend.mjs` |
 | [`dist/`](dist/) | Archived benchmark frontend and shared application/engine source | `index.html`, `app.mjs`, `engine.mjs`, `study.mjs` |
 | [`simulator/`](simulator/README.md) | Policies, public adapters, model/browser runners, reports, and audits | `runner.mjs`, `policy.mjs`, `model-adapter.mjs`, `browser-runner.mjs` |
@@ -56,7 +68,7 @@ The guided workflow supports local task recording, pause/resume, export/restore,
 
 Despite its name, `dist/` contains handwritten source, not disposable generated output. Its bytes are part of historical source freezes; make presentation changes in `frontend/` so those benchmarks remain reproducible. [The architecture guide](docs/development/ARCHITECTURE.md) explains each subsystem and the policy/adapter/evaluator boundaries.
 
-For a short demonstration: try **calender**, edit or apply **calendar**, and choose **Undo**. Open a result to inspect the match explanation. Use `/demo/` to compare Exact, Flexible, and Assisted (SearchAssist). Category shortcuts and Reset filters provide a separate browsing path.
+For a live demonstration, search **James Webb telescope**, open **Inspect match**, and follow a real source link. Try a misspelling and review any available editable suggestion; suggestions depend on returned text. Use `/demo/` for the original **calender** example and Exact/Flexible/Assisted comparison.
 
 ## Benchmark types
 

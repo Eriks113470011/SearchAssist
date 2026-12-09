@@ -1,158 +1,124 @@
-import {records, categories} from './core/data.mjs';
-import {search, normalize, explain, kindLabels} from './core/engine.mjs';
-
-// End-user search only. No study/workspace imports, routing, recording, or
-// session restoration. The research demo loads the archived application.
-const $ = selector => document.querySelector(selector);
-const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const symbols = {Tools:'⌘', Services:'◎', Resources:'▤', Places:'⌖', Forms:'▧'};
-let limit = 12, revealApprox = false, previousQuery = null, matches = [], announcement;
-$('#category').innerHTML = categories.map(category => `<option>${esc(category)}</option>`).join('');
-
-function highlight(text, match) {
-  if ($('#explanation-style').value === 'off' || !$('#query').value.trim()) return esc(text);
-  const terms = [...new Set(match.evidence.flatMap(e => [e.query,e.term]).filter(term => term && term.length > 1))].sort((a,b) => b.length-a.length);
-  if (!terms.length) return esc(text);
-  const escaped = terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  return String(text).split(new RegExp(`(${escaped.join('|')})`, 'ig')).map((part,index) => index%2 ? `<mark>${esc(part)}</mark>` : esc(part)).join('');
+// Public web UI. No synthetic directory, study, workspace, or recording imports.
+const $=selector=>document.querySelector(selector);
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+let response=null,error=null,previousQuery=null,loading=false,requestId=0,controller;
+function safeURL(value) {try {const url=new URL(value);return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?url.href:null;}catch{return null;}}
+function marked(text,result) {
+  if($('#explanation-style').value==='off')return esc(text);
+  const terms=[...new Set((result.evidence??[]).flatMap(e=>[e.query,e.term]).filter(term=>term?.length>1))].sort((a,b)=>b.length-a.length);
+  if(!terms.length)return esc(text);
+  const pattern=terms.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  return String(text).split(new RegExp(`(${pattern})`,'ig')).map((part,index)=>index%2?`<mark>${esc(part)}</mark>`:esc(part)).join('');
 }
-function explanation(match) {
-  if (match.kind === 'browse' || $('#explanation-style').value === 'off') return '';
-  const text = esc(explain(match));
-  return `<div class="explanation">${$('#explanation-style').value === 'demand' ? `<details><summary>Why this matched</summary>${text}</details>` : text}</div>`;
+function checks(result) {
+  const items=result.requirements??[];
+  const phrases=result.positivePhrases??[];
+  if(!items.length&&!result.contradiction&&!phrases.length)return '';
+  const labels={supported:'Mentioned in snippet',contradicted:'Snippet conflicts',unknown:'Not established by snippet'};
+  return `<div class="snippet-checks"><details><summary>${result.contradiction||items.some(item=>item.status==='contradicted')?'Check requirements carefully':'Requirement checks'}</summary><p class="small-print">Bounded English text checks, based only on the snippet.</p><ul>${items.map(item=>`<li><strong>${esc(item.term)}</strong>: ${esc(labels[item.status]??labels.unknown)}${item.evidence?`<p>“${esc(item.evidence)}”</p>`:''}</li>`).join('')}${phrases.map(item=>`<li>Descriptive support for <strong>${esc(item.term)}</strong>: “${esc(item.phrase)}”</li>`).join('')}</ul>${result.contradiction?`<p>Possible conflict: “${esc(result.contradiction)}”</p>`:''}</details></div>`;
 }
-function card(match) {
-  const record = match.record;
-  const approximate = !['direct','browse'].includes(match.kind);
-  const showReason = match.kind !== 'browse' && $('#explanation-style').value !== 'off';
-  return `<article class="result-card"><div class="card-top"><span class="card-symbol" aria-hidden="true">${symbols[record.category]}</span><div><div class="card-category">${esc(record.category)}</div><h3><button class="result-title" data-record="${esc(record.id)}">${highlight(record.title,match)}</button></h3></div></div><p>${highlight(record.description,match)}</p><div class="card-bottom"><span class="tag">${esc(record.tags[0])}</span>${showReason ? `<span class="match-badge ${approximate ? 'approx' : ''}">${esc(kindLabels[match.kind])}</span>` : '<span class="tag">Directory entry</span>'}</div>${explanation(match)}</article>`;
+function reason(result) {
+  const style=$('#explanation-style').value;
+  if(style==='off')return '';
+  const text=`${esc(result.reason)} These are text-match reasons, not a guarantee of relevance.`;
+  return `<div class="explanation">${style==='demand'?`<details><summary>Why this appeared</summary>${text}</details>`:text}</div>`;
 }
-const grid = entries => `<div class="result-grid">${entries.map(card).join('')}</div>`;
-
-function suggestion() {
-  const box = $('#suggestion');
-  box.hidden = true;
-  if (!$('#query').value.trim()) return;
-  if (previousQuery !== null) {
-    box.innerHTML = 'Correction applied. <button id="undo-query">Undo</button>';
-    box.hidden = false;
-    return;
+function card(result) {
+  const url=safeURL(result.url);
+  if(!url)return '';
+  return `<article class="result-card"><div class="card-category">${esc(result.domain)}</div><h3><a class="result-title" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${marked(result.title,result)}</a></h3><p>${marked(result.snippet||'No description was provided by the search engine.',result)}</p><div class="card-bottom"><span class="tag">Web result</span><button class="text-btn inspect-result" data-record="${esc(result.id)}">Inspect match</button></div>${reason(result)}${checks(result)}</article>`;
+}
+function renderSuggestion() {
+  const box=$('#suggestion');
+  box.hidden=true;
+  if(previousQuery!==null) {
+    box.innerHTML='Correction applied. <button id="undo-query">Undo</button>';
+    box.hidden=false;return;
   }
-  const first = matches[0];
-  if (!first || first.kind !== 'spelling' || first.coverage < 1) return;
-  const changes = first.evidence.filter(e => e.kind === 'spelling');
-  const proposed = normalize($('#query').value).split(' ').map(term => changes.find(e => e.query === term)?.term ?? term).join(' ');
-  if (proposed === normalize($('#query').value)) return;
-  box.innerHTML = `<label for="suggested-query">Did you mean</label><input id="suggested-query" maxlength="256" aria-label="Edit suggested query" value="${esc(proposed)}"><button id="apply-suggestion">Apply correction</button><span class="sr-only">Your original query has not changed.</span>`;
-  box.hidden = false;
+  if(!response?.suggestion)return;
+  box.innerHTML=`<label for="suggested-query">Try instead</label><input id="suggested-query" maxlength="600" aria-label="Edit suggested query" value="${esc(response.suggestion)}"><button id="apply-suggestion">Apply correction</button><p class="correction-hint">Your query has not changed. Edit this suggestion before applying it.</p>`;
+  box.hidden=false;
 }
-
 function render() {
-  clearTimeout(announcement);
-  const query = $('#query').value;
-  matches = search(records, query, {mode:'assist', category:$('#category').value, field:$('#field').value, related:$('#related').checked});
-  const direct = matches.filter(match => ['direct','browse'].includes(match.kind));
-  const approximate = matches.filter(match => !['direct','browse'].includes(match.kind));
-  const preference = $('#approx-style').value;
-  const showApproximate = preference === 'separate' || (preference === 'request' && revealApprox);
-  $('#results-heading').textContent = query.trim() ? 'Search results' : 'The directory';
-  $('#result-count').textContent = `${matches.length} ${query.trim() ? (matches.length === 1 ? 'match' : 'matches') : (matches.length === 1 ? 'entry' : 'entries')}`;
-  $('#query-note').textContent = query.trim() ? `Results for “${query}”` : 'Browse all entries or search above.';
-  let html = '', shown = 0;
-  if (!query.trim()) {
-    html = grid(direct.slice(0,limit));
-    shown = Math.min(limit,direct.length);
+  $('#clear-query').hidden=!$('#query').value;
+  $('#search-form .search-button').disabled=loading;
+  $('#results').setAttribute('aria-busy',String(loading));
+  $('#result-count').textContent='';$('#query-note').textContent='';
+  if(loading) {
+    $('#results-heading').textContent='Searching the web';
+    $('#results').innerHTML='<div class="empty"><h3>Looking for live results…</h3><p>You can clear or edit your query to cancel.</p></div>';
+  } else if(error) {
+    $('#results-heading').textContent='Search could not finish';
+    const url=safeURL(error.sourceUrl);
+    const titles={blocked:'The search engine needs your attention',verification_required:'DuckDuckGo requires verification',access_denied:'DuckDuckGo refused this request',rate_limited:'Search limit reached',not_configured:'Web search needs setup',credentials:'Web search needs setup'};
+    $('#results').innerHTML=`<div class="empty search-error" role="alert"><h3>${titles[error.code]??'Search unavailable'}</h3><p>${esc(error.message)}</p>${url?`<a class="secondary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open Google directly</a>`:''}</div>`;
+  } else if(response) {
+    $('#results-heading').textContent=response.results.length?'Web results':'No results found';
+    $('#result-count').textContent=`${response.results.length} shown`;
+    $('#query-note').textContent=`Results for “${response.query}” · ${response.provider??'Search provider'}${response.displayedQuery&&response.displayedQuery.trim()!==response.query.trim()?` · Engine text: “${response.displayedQuery}”`:''}`;
+    $('#results').innerHTML=response.results.length?`<div class="result-grid">${response.results.map(card).join('')}</div>`:'<div class="empty"><h3>No web results found</h3><p>Try fewer words or a different time filter.</p></div>';
+    const url=safeURL(response.sourceUrl);
+    if(url)$('#results').insertAdjacentHTML('beforeend',`<div class="load-row"><a class="secondary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">See more on Google</a></div>`);
   } else {
-    if (direct.length) {
-      const visible = direct.slice(0,limit);
-      shown += visible.length;
-      html += `<div class="group-heading">Direct matches <span>${direct.length} containing your words</span></div>${grid(visible)}`;
-    } else if (approximate.length && showApproximate) {
-      html += '<div class="empty recovery-notice"><h3>Close matches worth a look</h3><p>These results use related terms, partial words, or close spellings. Your query is unchanged.</p></div>';
+    $('#results-heading').textContent='Ready when you are';
+    $('#results').innerHTML='<div class="empty"><h3>Start with a question or a few words</h3><p>Choose a time filter if needed, then select Search.</p></div>';
+  }
+  renderSuggestion();
+}
+function cancel() {requestId++;controller?.abort();controller=null;loading=false;}
+function edited() {cancel();response=null;error=null;previousQuery=null;render();}
+async function run({preserveUndo=false}={}) {
+  const query=$('#query').value.trim();
+  if(!query){$('#query').focus();return;}
+  cancel();const id=requestId;controller=new AbortController();
+  if(!preserveUndo)previousQuery=null;
+  response=null;error=null;loading=true;render();$('#status').textContent='Searching the web.';
+  try {
+    const result=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,freshness:$('#freshness').value}),signal:controller.signal});
+    let payload;
+    try {payload=await result.json();}catch{throw new Error('Start SearchAssist with “node scripts/start-local.mjs” to enable live web search.');}
+    if(id!==requestId)return;
+    if(!result.ok||payload.error)error={code:payload.error?.code,message:payload.error?.message??'The search engine could not complete the request.',sourceUrl:payload.sourceUrl};
+    else if(!Array.isArray(payload.results))throw new Error('The search server returned an unreadable response.');
+    else response=payload;
+  } catch(cause) {
+    if(id!==requestId||cause.name==='AbortError')return;
+    error={code:'connection',message:cause.message==='Failed to fetch'?'The local search server is unavailable. Make sure it is still running.':cause.message};
+  } finally {
+    if(id===requestId) {
+      loading=false;render();
+      $('#status').textContent=error?'Search could not finish.':`${response?.results.length??0} web results shown.`;
     }
-    if (approximate.length && showApproximate) {
-      const visible = approximate.slice(0,Math.max(0,limit-shown));
-      shown += visible.length;
-      if (visible.length) html += `<div class="group-heading">Approximate matches <span>Related, partial, or close in spelling · ${approximate.length} found</span></div>${grid(visible)}`;
-    }
-    if (approximate.length && preference === 'request' && !revealApprox) html += `<div class="load-row"><button class="secondary" data-action="reveal">Show ${approximate.length} approximate matches</button></div>`;
-    if (approximate.length && preference === 'none') html += `<p class="small-print section-gap">${approximate.length} approximate matches are hidden. Change Search options to see them.</p>`;
   }
-  if (!matches.length) html = '<div class="empty"><h3>No results found</h3><p>Try fewer words, change your filters, or browse the directory.</p><div class="empty-actions"><button class="secondary" data-action="browse">Browse all entries</button></div></div>';
-  const available = direct.length + (query.trim() && showApproximate ? approximate.length : 0);
-  if (available > shown) html += '<div class="load-row"><button class="secondary" data-action="more">Show more entries</button></div>';
-  $('#results').innerHTML = html;
-  $('#clear-query').hidden = !query;
-  suggestion();
-  announcement = setTimeout(() => {$('#status').textContent = `${matches.length} matches found. ${shown} shown.`;}, 200);
 }
-function changed() {
-  previousQuery = null;
-  limit = 12;
-  revealApprox = false;
-  render();
-}
-$('#query').addEventListener('input', changed);
-$('#clear-query').addEventListener('click', () => {$('#query').value = ''; changed(); $('#query').focus();});
-$('#search-form').addEventListener('submit', event => {event.preventDefault(); render(); $('#results .result-title')?.focus();});
-for (const button of document.querySelectorAll('[data-example]')) button.addEventListener('click', () => {$('#query').value = button.dataset.example; changed(); $('#query').focus();});
-for (const id of ['category','field','related','explanation-style','approx-style']) $('#' + id).addEventListener('change', changed);
-$('#options-toggle').addEventListener('click', () => {
-  $('#search-options').hidden = !$('#search-options').hidden;
-  $('#options-toggle').setAttribute('aria-expanded', String(!$('#search-options').hidden));
+$('#search-form').addEventListener('submit',event=>{event.preventDefault();void run();});
+$('#query').addEventListener('input',edited);
+$('#freshness').addEventListener('change',edited);
+$('#explanation-style').addEventListener('change',render);
+$('#clear-query').addEventListener('click',()=>{$('#query').value='';edited();$('#query').focus();});
+for(const button of document.querySelectorAll('[data-example]'))button.addEventListener('click',()=>{$('#query').value=button.dataset.example;void run();});
+$('#suggestion').addEventListener('click',event=>{
+  if(event.target.id==='apply-suggestion') {
+    const query=$('#suggested-query').value.trim();
+    if(!query){$('#suggested-query').focus();return;}
+    previousQuery=$('#query').value;$('#query').value=query;void run({preserveUndo:true});
+  } else if(event.target.id==='undo-query') {$('#query').value=previousQuery;void run();}
 });
-$('#suggestion').addEventListener('click', event => {
-  if (event.target.id === 'apply-suggestion') {
-    previousQuery = $('#query').value;
-    $('#query').value = $('#suggested-query').value;
-    limit = 12;
-    revealApprox = false;
-    render();
-    $('#query').focus();
-  } else if (event.target.id === 'undo-query') {
-    $('#query').value = previousQuery;
-    changed();
-    $('#query').focus();
-  }
+const dialog=$('#detail-dialog');
+$('#results').addEventListener('click',event=>{
+  const button=event.target.closest('[data-record]');
+  const result=response?.results.find(item=>item.id===button?.dataset.record);
+  const url=safeURL(result?.url);
+  if(!result||!url)return;
+  $('#detail-content').innerHTML=`<div class="eyebrow">SEARCH-RESULT SNIPPET</div><h2 id="detail-title">${esc(result.title)}</h2><p>${esc(result.snippet)}</p><p class="web-source">${esc(url)}</p>${reason(result)}${checks(result)}<div class="detail-section"><p>This check uses the search engine’s snippet. The source page has not been independently read or verified.</p><a class="primary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source page</a></div>`;
+  dialog.showModal();
 });
-function details(id) {
-  const match = matches.find(entry => entry.record.id === id);
-  if (!match) return;
-  const record = match.record;
-  $('#detail-content').innerHTML = `<div class="eyebrow">${esc(record.category)} / DIRECTORY ENTRY</div><h2 id="detail-title">${highlight(record.title,match)}</h2><p>${esc(record.description)}</p><div class="detail-meta">${record.tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div>${match.kind !== 'browse' && $('#explanation-style').value !== 'off' ? `<div class="detail-section"><h3>Why this matched</h3><p>${esc(explain(match))}</p></div>` : ''}<div class="detail-section"><h3>About this entry</h3><p>This is a synthetic directory entry. It does not open an external service.</p></div>`;
-  $('#detail-dialog').showModal();
-}
-$('#results').addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (!button) return;
-  if (button.dataset.record) return details(button.dataset.record);
-  if (button.dataset.action === 'more') {limit += 12; render();}
-  if (button.dataset.action === 'reveal') {revealApprox = true; render();}
-  if (button.dataset.action === 'browse') {
-    $('#query').value = '';
-    $('#category').value = 'All categories';
-    $('#field').value = 'all';
-    changed();
-    $('#query').focus();
-  }
-});
-const dialog = $('#detail-dialog');
-dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return;
-  const rect = dialog.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-});
-document.addEventListener('keydown', event => {
-  if (dialog.open) return;
-  if (event.key === '/' && !['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)) {event.preventDefault(); $('#query').focus();}
-  if (event.key === 'Escape' && document.activeElement === $('#query')) {$('#query').value = ''; changed();}
-  if (event.key === 'ArrowDown' && document.activeElement === $('#query')) {event.preventDefault(); $('#results .result-title')?.focus(); return;}
-  if (['ArrowDown','ArrowUp'].includes(event.key) && document.activeElement?.matches('.result-title')) {
-    const buttons = [...document.querySelectorAll('#results .result-title')];
-    const next = buttons.indexOf(document.activeElement) + (event.key === 'ArrowDown' ? 1 : -1);
-    event.preventDefault();
-    if (next < 0) $('#query').focus(); else buttons[Math.min(next,buttons.length-1)]?.focus();
-  }
+dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
+document.addEventListener('keydown',event=>{
+  if(dialog.open)return;
+  if(event.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){event.preventDefault();$('#query').focus();}
+  if(event.key==='Escape'&&document.activeElement===$('#query')){$('#query').value='';edited();}
+  if(event.key==='ArrowDown'&&document.activeElement===$('#query')){event.preventDefault();$('#results .result-title')?.focus();}
 });
 render();

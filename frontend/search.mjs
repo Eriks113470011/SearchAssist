@@ -234,10 +234,13 @@ document.addEventListener('keydown',event=>{
   if(event.key==='ArrowDown'&&document.activeElement===$('#query')){event.preventDefault();$('#results .result-title')?.focus();}
 });
 const helpDialog=$('#help-dialog');
+let helpReturnFocus;
 function filterHelp(){const term=$('#help-filter').value.trim().toLowerCase();let matches=0;for(const article of helpDialog.querySelectorAll('[data-help-topic]')){article.hidden=!!term&&!article.textContent.toLowerCase().includes(term);if(!article.hidden)matches++;}$('#help-empty').hidden=matches>0;}
-function showHelp(topic=''){$('#help-filter').value=topic;filterHelp();if(!helpDialog.open)helpDialog.showModal();$('#help-filter').focus();}
+function showHelp(topic=''){$('#help-filter').value=topic;filterHelp();if(!helpDialog.open){helpReturnFocus=document.activeElement;helpDialog.showModal();}$('#help-filter').focus();}
 document.addEventListener('click',event=>{const button=event.target.closest('[data-help]');if(button)showHelp(button.dataset.help);});
 $('#help-filter').addEventListener('input',filterHelp);
+helpDialog.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();helpDialog.close();}});
+helpDialog.addEventListener('close',()=>{(helpReturnFocus?.isConnected?helpReturnFocus:$('#open-help')).focus();});
 helpDialog.querySelector('.dialog-close').addEventListener('click',()=>helpDialog.close());
 helpDialog.addEventListener('click',event=>{if(event.target!==helpDialog)return;const r=helpDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)helpDialog.close();});
 render();

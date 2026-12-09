@@ -25,7 +25,7 @@ try{
   await page.locator('#help-filter').fill('corrections');
   assert.equal(await page.locator('#help-dialog article:not([hidden])').count(),1);
   await page.locator('#help-filter').fill('zzzz-no-match');await page.locator('#help-empty').waitFor();
-  await page.keyboard.press('Escape');assert.equal(await page.locator('#open-help').evaluate(n=>n===document.activeElement),true);assert.equal(calls,0);
+  await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#help-dialog').open&&document.activeElement===document.querySelector('#open-help'));assert.equal(await page.locator('#open-help').evaluate(n=>n===document.activeElement),true);assert.equal(calls,0);
   await page.locator('#query').fill('open museum');await page.locator('#query').press('Enter');
   await page.getByRole('link',{name:'Result for open museum'}).waitFor();assert.equal(calls,1);
   assert.equal(await page.locator('.inspect-result').textContent(),'Why this result?');

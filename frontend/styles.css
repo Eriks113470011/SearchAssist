@@ -1060,6 +1060,7 @@ dialog p {
   .product main {padding-top:28px}
 }
 #suggestion #apply-suggestion,#suggestion #undo-query {
+  font-size:.875rem;
   background:var(--green);
   color:#fff;
   border:1px solid var(--green);
@@ -1068,6 +1069,7 @@ dialog p {
   padding:8px 14px;
 }
 #suggestion #suggested-query {
+  font-size:1rem;
   background:#fff;
   border:1px solid #a3bd95;
   border-radius:6px;

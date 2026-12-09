@@ -24,7 +24,7 @@ Open [http://localhost:8080](http://localhost:8080) and leave the server running
 
 The end-user product is at `/`. Open `/demo/` separately for the professor/research interface.
 
-For the unchanged archived benchmark UI, serve `dist/` instead. Benchmark runners still target that interface; the submission frontend reuses its application and engine unchanged under `build/core/`.
+For the unchanged archived benchmark UI, serve `dist/` instead. Benchmark runners still target that interface; the product imports only its directory and engine under `build/core/`. The separate `/demo/` entry loads the archived application for research comparison and study/review tools.
 
 ## Check Node and run tests
 

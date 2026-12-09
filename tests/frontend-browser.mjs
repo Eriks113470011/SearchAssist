@@ -13,7 +13,8 @@ const server = createServer(async (request, response) => {
     const pathname = new URL(request.url, 'http://localhost').pathname;
     const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
     if (!file.startsWith(root + sep)) return response.writeHead(403).end();
-    response.writeHead(200, {'Content-Type': {'.html':'text/html', '.mjs':'text/javascript', '.css':'text/css'}[extname(file)] ?? 'application/octet-stream'}).end(await readFile(file));
+    const content = await readFile(file);
+    response.writeHead(200, {'Content-Type': {'.html':'text/html', '.mjs':'text/javascript', '.css':'text/css'}[extname(file)] ?? 'application/octet-stream'}).end(content);
   } catch {response.writeHead(404).end();}
 });
 await new Promise(done => server.listen(0, '127.0.0.1', done));

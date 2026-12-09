@@ -6,4 +6,4 @@ The legacy V2 policy remains selectable and is checked against frozen V1.3 outco
 
 A bounded investigation command compares both policies across seeds and one-setting controls for recognition noise, typing errors and browser interruptions. Reports retain wrong answers, skips, budgets, rewrites, modeled costs and separate automation timing. Separate development/held-out synthetic fixtures include absent and ambiguous targets; these remain software checks rather than human validation.
 
-See docs/INVESTIGATION-v1.4.md for commands, pairing definitions, configuration, artifact fingerprints and limitations. Existing recovery, recording provenance, rating isolation and app/workspace regression checks remain part of CI.
+See docs/benchmarks/history/INVESTIGATION-v1.4.md for commands, pairing definitions, configuration, artifact fingerprints and limitations. Existing recovery, recording provenance, rating isolation and app/workspace regression checks remain part of CI.

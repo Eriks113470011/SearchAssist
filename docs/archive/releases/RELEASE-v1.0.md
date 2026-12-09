@@ -14,7 +14,7 @@ Generation captures/revalidates state before asynchronous hashing. Workspace cha
 
 ## Acceptance workflow
 
-Run npm run fixtures:qa to create 18 clean synthetic sessions and three edge-case files in the ignored qa-fixtures folder. The script refuses to overwrite existing files. docs/ACCEPTANCE-v1.0.md gives baseline results and manual checks for duplicate handling, additions/undo, ratings, bundles, workspace restoration, print, devices, and participant recovery. These are QA fixtures, not evidence of participant performance.
+Run npm run fixtures:qa to create 18 clean synthetic sessions and three edge-case files in the ignored qa-fixtures folder. The script refuses to overwrite existing files. docs/testing/ACCEPTANCE-v1.0.md gives baseline results and manual checks for duplicate handling, additions/undo, ratings, bundles, workspace restoration, print, devices, and participant recovery. These are QA fixtures, not evidence of participant performance.
 
 ## Compatibility and scope
 

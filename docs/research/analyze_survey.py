@@ -1,5 +1,5 @@
 """Read the supplied workbook, emit only aggregate counts. Requires openpyxl.
-Usage: python docs/analyze_survey.py /path/to/responses.xlsx [output.json]
+Usage: python docs/research/analyze_survey.py /path/to/responses.xlsx [output.json]
 Raw respondent text is never exported. Do not add the raw workbook to the repo.
 """
 import sys,json,hashlib
@@ -24,7 +24,7 @@ for i in [2,3,6,13,*range(16,44),*range(46,51)]:
   counts=dict(Counter(values));valid=len(values)
  summary['items'][str(i+1)]={'question':headers[i],'valid_nonblank_n':valid,'overall_n':len(data),'counts':counts}
 summary['quality_notes'] += ['One malformed top-frustration option excluded from option counts; respondent remains in denominator.','Truncated incomplete-name option normalized only for display.','All 26 response rows retained without formal quality screening.','Multiple-selection totals can exceed 26.','No efficacy or causal conclusions from survey responses.']
-out=Path(sys.argv[2] if len(sys.argv)>2 else 'docs/survey-summary.json');out.write_text(json.dumps(summary,indent=2,ensure_ascii=False));print(f'Wrote aggregate summary: {len(data)} responses, {len(summary["items"])} items')
+out=Path(sys.argv[2] if len(sys.argv)>2 else 'docs/research/survey-summary.json');out.write_text(json.dumps(summary,indent=2,ensure_ascii=False));print(f'Wrote aggregate summary: {len(data)} responses, {len(summary["items"])} items')
 assert summary['items']['29']['counts']['Too many irrelevant results appeared']==15
 assert summary['items']['35']['counts']['Show an editable suggestion before applying it']==15
 assert summary['items']['32']['counts']['Showing whether the title, category, or description matched']==14

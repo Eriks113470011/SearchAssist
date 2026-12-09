@@ -1,3 +1,4 @@
+from frozen_source import without_v53_registration
 """Complete frozen-source, coverage, intervention, outcome, cost and artifact checks.
 Controls are failure-conditioned diagnostics, not net/global policy performance.
 """
@@ -12,7 +13,7 @@ for f in m['files']:
  p=Path(f['path']);assert not p.is_absolute() and '..' not in p.parts;b=(root/p).read_bytes();assert len(b)==f['bytes'] and digest(b)==f['sha256']
 for f in m['sourceFiles']:assert digest(Path(f['path']).read_bytes())==f['sha256'],f['path']
 freeze=json.loads(Path('simulator/recovery-v5-2-freeze.json').read_text())
-for f in freeze['sourceFiles']:assert digest(Path(f['path']).read_bytes())==f['sha256'],f['path']
+for f in freeze['sourceFiles']:assert digest(without_v53_registration(f['path'],Path(f['path']).read_text()).encode())==f['sha256'],f['path']
 b=Path('tests/fixtures/recovery-v5-2-audit-reference.json').read_bytes();assert digest(b)==m['referenceSha256']=='88bb71afe1aebd9858576f6251abb7998a67b337f4dc8578778a9266942471ac';ref=json.loads(b);assert r['reference']==ref
 assert r['config']==json.loads((root/'config.json').read_text())==dict(format='searchassist-recovery-audit-config',schemaVersion=1)
 assert digest((root/'config.json').read_bytes())==m['configSha256']

@@ -24,7 +24,7 @@ test('SearchApi failures never echo upstream secrets and never retry',async()=>{
     let calls=0;const provider=createSearchApi({apiKey:secret,fetchImpl:async()=>{calls++;return new Response(secret,{status});}});
     await assert.rejects(provider.search({query:'test'}),e=>e.code===code&&!e.message.includes(secret));assert.equal(calls,1);
   }
-  for(const body of [{error:secret},{},null,{organic_results:[{title:'bad',link:'javascript:alert(1)'}]}]){
+  for(const body of [{error:secret},{},null,{organic_results:[{title:'bad',link:'javascript:alert(1)'}]},{organic_results:[{title:'missing URL'}]},{organic_results:[null]}]){
     const provider=createSearchApi({apiKey:secret,fetchImpl:async()=>response(body)});await assert.rejects(provider.search({query:'test'}),e=>e.code==='invalid_response'&&!e.message.includes(secret));
   }
   const provider=createSearchApi({apiKey:'',fetchImpl:()=>assert.fail('must not call upstream')});await assert.rejects(provider.search({query:'test'}),e=>e.code==='not_configured');

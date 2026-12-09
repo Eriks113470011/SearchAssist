@@ -36,9 +36,10 @@ export function createSearchApi({apiKey=process.env.SEARCHAPI_API_KEY,fetchImpl=
         let body;try{body=await response.json();}catch{throw new SearchError('invalid_response','The search provider returned an unreadable response.');}
         // Never return raw upstream errors, metadata, request URLs, or tokens.
         if(!body||body.error||!Array.isArray(body.organic_results)&&!(body.search_metadata?.status==='Success'&&body.search_information?.total_results===0))throw new SearchError('invalid_response','The search provider did not return a valid results response.');
-        const rows=(body.organic_results??[]).slice(0,20).map(row=>({title:typeof row.title==='string'?row.title:'',url:typeof row.link==='string'?row.link:'',snippet:typeof row.snippet==='string'?row.snippet:''}));
+        const organic=(body.organic_results??[]).slice(0,20);
+        const rows=organic.filter(row=>row&&typeof row.link==='string'&&/^https?:\/\//i.test(row.link)).map(row=>({title:typeof row.title==='string'?row.title:'',url:row.link,snippet:typeof row.snippet==='string'?row.snippet:''}));
         const normalized=normalizeResults({rows},query);
-        if(rows.length&&!normalized.results.length)throw new SearchError('invalid_response','The search provider returned no usable result links.');
+        if(organic.length&&!normalized.results.length)throw new SearchError('invalid_response','The search provider returned no usable result links.');
         return {status:normalized.results.length?'success':'no-results',provider:'Google via SearchApi',mode:'live-api',query,displayedQuery:query,sourceUrl:publicSearchURL(query,freshness),fetchedAt:new Date().toISOString(),...normalized};
       }catch(error){
         if(error instanceof SearchError)throw error;

@@ -1140,3 +1140,14 @@ dialog p {
 .web-product .help-dialog code {overflow-wrap:anywhere;font-size:.875rem}
 .web-product .help-dialog li {margin:6px 0}
 @media(max-width:580px){.web-product .header-actions>span{display:none}.web-product .help-dialog{padding:20px}.web-product .recovery-actions{align-items:stretch;flex-direction:column}}
+
+/* Keep the first visit explanatory and completed-search pages focused on results. */
+.web-product.has-results main {padding-top:22px}
+.web-product.has-results .page-heading {margin-bottom:14px}
+.web-product.has-results .page-heading .eyebrow,.web-product.has-results .page-heading p {display:none}
+.web-product.has-results .page-heading h1 {font-size:1.75rem;line-height:1.3;margin:0}
+.web-product .saved-context>div {min-width:0;overflow-wrap:anywhere}
+.web-product #query-note {overflow-wrap:anywhere;min-width:0}
+.web-product #navigation-status[hidden] {display:none}
+.web-product #navigation-status {padding:12px 16px;background:#edf4ef;border-radius:8px;margin:16px 0}
+.web-product #results-heading:focus-visible {outline:3px solid #197d68;outline-offset:4px}

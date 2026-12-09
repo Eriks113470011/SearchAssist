@@ -36,6 +36,14 @@ Deleting one saved search offers **Undo deletion** for five minutes while the se
 
 See the [usability review and task checks](docs/development/USABILITY-REVIEW.md) for how these changes address the HCI heuristics.
 
+## Navigation and display preferences
+
+Browser **Back and Forward** reopen completed saved searches from the local database without requesting new live results. Reloading a saved-search address does the same. Addresses contain only a saved row ID, not your query or a result snapshot. Deleted entries show an explanation instead of triggering another search. Only successfully saved searches create navigation entries.
+
+The **Match reasons** display setting is remembered in this browser; no queries or results are placed in browser storage. The introduction becomes compact after results arrive, leaving more room for results. Returning to the initial page restores the introduction.
+
+Keyboard focus, dialogs, live status announcements, reduced motion and 200% enlargement have deterministic browser checks. These checks do not constitute a complete accessibility-conformance audit or a human usability study.
+
 For the unchanged archived benchmark interface only:
 
 ```sh

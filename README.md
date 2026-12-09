@@ -56,7 +56,7 @@ The guided workflow supports local task recording, pause/resume, export/restore,
 
 Despite its name, `dist/` contains handwritten source, not disposable generated output. Its bytes are part of historical source freezes; make presentation changes in `frontend/` so those benchmarks remain reproducible. [The architecture guide](docs/development/ARCHITECTURE.md) explains each subsystem and the policy/adapter/evaluator boundaries.
 
-For a short demonstration: try **calender**, edit or apply **calendar**, choose **Undo**, and compare Exact, Approximate, and SearchAssist. Open a result to inspect the match explanation. Category shortcuts and Reset filters provide a separate browsing path.
+For a short demonstration: try **calender**, edit or apply **calendar**, choose **Undo**, and compare Exact, Flexible, and Assisted (SearchAssist). Open a result to inspect the match explanation. Category shortcuts and Reset filters provide a separate browsing path.
 
 ## Benchmark types
 

@@ -1033,3 +1033,14 @@ dialog p {
   .sidebar nav a {font-size:.875rem;overflow-wrap:anywhere}
   .category-shortcuts button,.try-row button {font-size:.875rem}
 }
+@media(max-width:580px) {
+  .sidebar nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sidebar nav a {overflow-wrap:normal;min-height:42px}
+  .segmented button {padding:9px 6px}
+  #mode-info span {display:inline}
+  .mode-row #mode-info {margin-top:4px}
+}
+@media(max-width:580px) {
+  .filter-row>div {flex:0 0 100%;width:100%}
+  .segmented {flex:0 0 100%}
+}

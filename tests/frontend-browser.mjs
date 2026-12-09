@@ -20,10 +20,11 @@ const server = createServer(async (request, response) => {
 await new Promise(done => server.listen(0, '127.0.0.1', done));
 const url = `http://127.0.0.1:${server.address().port}`;
 let browser;
+let page;
 const errors = [];
 try {
   browser = await chromium.launch({headless: true, ...(process.env.SEARCHASSIST_CHROMIUM_PATH ? {executablePath:process.env.SEARCHASSIST_CHROMIUM_PATH} : {})});
-  const page = await browser.newPage({viewport:{width:1440,height:1000}});
+  page = await browser.newPage({viewport:{width:1440,height:1000}});
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => {if (response.status() >= 400 && response.url().startsWith(url)) errors.push(`${response.status()} ${response.url()}`);});
   await page.goto(url);
@@ -82,6 +83,10 @@ try {
       await page.locator(`#view-${view}`).waitFor();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       assert.equal(overflow, false, `Page overflow at ${width}px on ${view}`);
+      if (view === 'search') {
+        const clipped = await page.locator('[data-mode]').evaluateAll(buttons => buttons.filter(button => button.scrollWidth > button.clientWidth + 1).map(button => button.textContent));
+        assert.deepEqual(clipped, [], `Clipped search-mode label at ${width}px`);
+      }
     }
     await page.locator('nav [data-view="search"]').click();
     await page.screenshot({path:`test-results/frontend/search-${width}.png`,fullPage:true});
@@ -100,6 +105,13 @@ try {
   assert.equal(await page.locator('#study-banner').isVisible(), true);
   assert.deepEqual(errors, []);
   console.log('Frontend QA passed: shared-engine parity, editable corrections and undo, filters, preferences, keyboard/dialogs, 4 responsive widths, all views, and synthetic task pause/resume.');
+} catch (error) {
+  if (page) {
+    await mkdir('test-results/frontend', {recursive:true});
+    await page.screenshot({path:'test-results/frontend/failure.png',fullPage:true}).catch(() => {});
+    console.error('Frontend failure context:', {url:page.url(),viewport:page.viewportSize(),errors});
+  }
+  throw error;
 } finally {
   await browser?.close();
   await new Promise(done => server.close(done));

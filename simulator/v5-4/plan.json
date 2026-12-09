@@ -1,0 +1,62 @@
+{
+  "format": "searchassist-v5.4-preimplementation-plan",
+  "schemaVersion": 1,
+  "baselineCommit": "c82a514afaa9dfa53c4e31dfd7a8d76fc5d90563",
+  "policyVersions": [
+    "v5.3",
+    "v5.4"
+  ],
+  "seeds": [
+    501,
+    502,
+    503,
+    504,
+    505
+  ],
+  "profiles": [
+    "careful-scanner",
+    "first-result-chooser",
+    "frequent-reformulator",
+    "limited-vocabulary",
+    "explanation-reader",
+    "cautious-suggestion-user"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "recordOrders": [
+    "original",
+    "reversed"
+  ],
+  "limits": {
+    "maxActionsPerTrial": 24,
+    "maxRewrites": 4,
+    "maxModeledActiveMs": 120000
+  },
+  "freshDevelopment": 24,
+  "freshEvaluation": 24,
+  "trialsPerFreshSplitPerPolicy": 4320,
+  "reusedRegressionCases": 110,
+  "regressionTrialsPerPolicy": 19800,
+  "originalFailureCells": 32,
+  "legacySeeds": [
+    301,
+    302,
+    303,
+    304,
+    305
+  ],
+  "sourceScope": [
+    "waterproof",
+    "introductory",
+    "portable",
+    "refundable",
+    "reusable",
+    "quiet",
+    "insulated",
+    "adjustable"
+  ],
+  "frontendHandoff": "This is the final backend policy milestone before frontend work. Freeze V5.4 after the first evaluation; document remaining limits rather than tuning against evaluation outcomes."
+}

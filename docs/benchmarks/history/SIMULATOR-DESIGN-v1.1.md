@@ -181,7 +181,7 @@ Simulation can support the course project now and make a later pilot more target
 2. Card, S. K., Moran, T. P., and Newell, A. (1980). *Computer Text-Editing: An Information-Processing Analysis of a Routine Cognitive Skill*. Cognitive Psychology 12, 32–74. DOI: 10.1016/0010-0285(80)90003-1. [Primary paper](https://www.sciencedirect.com/science/article/pii/0010028580900031). Background for goals, operators, methods and selection rules; this proposal is not a faithful implementation of the full published model.
 3. Bothell, D. *ACT-R Reference Manual*, introduction. [Official manual](https://act-r.psy.cmu.edu/actr7.x/reference-manual.pdf) and [CMU project](https://hcii.cmu.edu/project/act-r). ACT-R is an actual cognitive architecture; task-specific models require assumptions and comparison with human data. We should use its name only if we implement and evaluate an ACT-R model.
 
-Repository basis: `docs/EVALUATION.md`, `docs/RESEARCH.md`, `docs/ACCEPTANCE-v1.0.md`, the current renderer and session validator. Proposed behavior/configuration choices above are engineering decisions to test, not findings supplied by these references.
+Repository basis: `docs/workflows/EVALUATION.md`, `docs/research/RESEARCH.md`, `docs/testing/ACCEPTANCE-v1.0.md`, the current renderer and session validator. Proposed behavior/configuration choices above are engineering decisions to test, not findings supplied by these references.
 
 ## V1.2 implementation status
 

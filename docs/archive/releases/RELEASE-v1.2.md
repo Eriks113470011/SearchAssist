@@ -8,4 +8,4 @@ Accelerated execution is the default. Optional modeled pacing waits the assumed 
 
 Opening and reading details are now separate policy actions. The fast adapter includes actual C detail explanations. Model/adapter versions advance so previous V1.1 numerical baselines remain identifiable. The normal search engine, dataset, tasks and participant timing definitions are retained.
 
-See `docs/BROWSER-RUNNER-v1.2.md` for setup, all configurations, watching a paced demo, limits, provenance, failure handling and validation. The smoke configuration covers 18 sessions / 216 tasks; the full configuration covers 108 sessions / 1,296 tasks. All outcomes remain SIMULATED / UNCALIBRATED and cannot establish real volunteer effectiveness, trust, ease or accessibility.
+See `docs/benchmarks/history/BROWSER-RUNNER-v1.2.md` for setup, all configurations, watching a paced demo, limits, provenance, failure handling and validation. The smoke configuration covers 18 sessions / 216 tasks; the full configuration covers 108 sessions / 1,296 tasks. All outcomes remain SIMULATED / UNCALIBRATED and cannot establish real volunteer effectiveness, trust, ease or accessibility.

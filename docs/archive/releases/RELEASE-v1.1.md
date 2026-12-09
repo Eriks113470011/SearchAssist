@@ -4,7 +4,7 @@ The first simulator milestone is implemented as a local Node CLI. Six bounded se
 
 Run npm run simulate -- --config configs/simulator-smoke.json --output simulation-runs/smoke-001 for 18 sessions / 216 tasks. Use configs/simulator-profiles.json for 108 sessions / 1,296 tasks. The generated report, CSVs, distinct simulation sessions, action traces, operator ledgers and source/payload SHA-256 manifest are labelled SIMULATED / UNCALIBRATED. Human confidence/trust/ease and actual browser timing stay unavailable.
 
-See docs/SIMULATOR-v1.1.md for commands, file definitions, all parameters, sensitivity examples, bounds, timing accounting, and limitations. The original design remains as a staged roadmap; this release implements the fast baseline and profile coverage, not the browser-agent or empirical-calibration milestones.
+See docs/benchmarks/history/SIMULATOR-v1.1.md for commands, file definitions, all parameters, sensitivity examples, bounds, timing accounting, and limitations. The original design remains as a staged roadmap; this release implements the fast baseline and profile coverage, not the browser-agent or empirical-calibration milestones.
 
 The normal study importer rejects simulation envelopes and explicit synthetic-origin tags before metadata sanitization. Legacy v0.2 recordings and workspace project versions 1/2 remain readable. Participant recording schema 0.2 / 2, workspace and summary versions 2, and bundle version 1 are unchanged. UI/download version labels move to 1.1. Normal matching, tasks, timing definitions and analysis calculations are retained.
 

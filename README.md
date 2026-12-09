@@ -28,6 +28,14 @@ Successful searches (including empty results) are saved automatically in **`data
 
 The database stays on this computer and is excluded from Git and served frontend files. Anyone using this local app can see its saved searches. There are no accounts or device synchronization. Snapshots have no automatic expiry; use Refresh when current information matters. The professor starts with an empty database unless they create their own searches.
 
+## Help and recovery
+
+Select **Help** in the header for searchable, task-focused instructions. Editing a query or changing a filter keeps the last completed results visible; a notice identifies which search is still displayed. **Restore displayed search** restores its query and filter without searching. A failed refresh keeps previous results and offers contextual recovery actions.
+
+Deleting one saved search offers **Undo deletion** for five minutes while the server remains running. Undo preserves any newer saved version. **Clear all** asks for confirmation and cannot be undone. The deleted snapshot is retained temporarily in server memory for Undo, not in another persistent database table.
+
+See the [usability review and task checks](docs/development/USABILITY-REVIEW.md) for how these changes address the HCI heuristics.
+
 For the unchanged archived benchmark interface only:
 
 ```sh

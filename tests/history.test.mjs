@@ -46,3 +46,32 @@ test('HTTP saved history avoids paid queries, refreshes explicitly, and retains 
     await remove('/api/history');assert.equal((await (await get('/api/history')).json()).searches.length,0);
   }finally{await app.close();await rm(root,{recursive:true,force:true});}
 });
+
+test('deletion Undo restores once, expires, respects Clear all, and never overwrites a newer snapshot',()=>{
+  let clock=1000;const history=createHistory(':memory:',{now:()=>clock,undoTtlMs:300000});
+  const input={query:'one',freshness:'any'};
+  try{
+    const first=history.save(input,result('one'));
+    const deleted=history.deleteWithUndo(first.savedSearchId);assert.equal(history.find('one','any'),null);
+    const restored=history.undoDelete(deleted.undoToken);assert.equal(restored.restored,true);assert.equal(restored.search.savedSearchId,first.savedSearchId);assert.equal(history.undoDelete(deleted.undoToken),null);
+    const conflict=history.deleteWithUndo(first.savedSearchId);
+    history.save(input,{...result('one'),results:[{title:'Newer result',url:'https://example.org/new'}]});
+    const kept=history.undoDelete(conflict.undoToken);assert.equal(kept.restored,false);assert.equal(kept.search.results[0].title,'Newer result');
+    const expired=history.deleteWithUndo(kept.search.savedSearchId);clock+=300001;assert.equal(history.undoDelete(expired.undoToken),null);
+    const second=history.save(input,result('one'));const cleared=history.deleteWithUndo(second.savedSearchId);history.clear();assert.equal(history.undoDelete(cleared.undoToken),null);
+  }finally{history.close();}
+});
+test('Undo endpoint accepts only server-issued tokens from local JSON requests',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'searchassist-undo-'));await writeFile(join(root,'index.html'),'<h1>Search</h1>');
+  const app=await startLocalServer({root,port:0,provider:{async search(input){return result(input.query);}}});
+  const request=(path,body,headers={})=>fetch(app.origin+path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
+  try{
+    const saved=await (await request('/api/search',{query:'undo me'})).json();
+    const deleted=await (await fetch(app.origin+`/api/history/${saved.savedSearchId}`,{method:'DELETE',headers:{'Content-Type':'application/json'}})).json();
+    assert.equal((await request('/api/history/undo',{token:deleted.undoToken},{Origin:'https://evil.example'})).status,403);
+    assert.equal((await request('/api/history/undo',{payload:{query:'injected'}})).status,400);
+    assert.equal((await request('/api/history/undo',{token:'x'.repeat(300)})).status,413);
+    const restored=await (await request('/api/history/undo',{token:deleted.undoToken})).json();assert.equal(restored.restored,true);assert.equal(restored.search.query,'undo me');
+    assert.equal((await request('/api/history/undo',{token:deleted.undoToken})).status,404);
+  }finally{await app.close();await rm(root,{recursive:true,force:true});}
+});

@@ -1119,3 +1119,24 @@ dialog p {
 .web-product .saved-context p {margin:4px 0;font-size:.875rem;color:var(--muted)}
 .web-product .saved-context button {min-height:44px;white-space:nowrap}
 @media(max-width:580px){.web-product .saved-context{align-items:stretch;flex-direction:column}.web-product .history-controls label{width:100%}}
+
+.web-product .header-actions,.web-product .recovery-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.web-product .header-actions>span {font-size:.875rem;color:var(--muted)}
+.web-product .header-actions button {min-height:44px}
+.web-product #search-feedback[hidden],.web-product #history-feedback[hidden] {display:none}
+.web-product #search-feedback {padding:18px;border:1px solid #b77848;border-left:4px solid #9a5627;border-radius:8px;background:#fff9f3;margin-top:16px}
+.web-product #search-feedback h3 {margin-top:0}
+.web-product .recovery-actions button,.web-product .recovery-actions a {min-height:44px}
+.web-product .history-feedback {display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:#edf4ef;border:1px solid var(--line);border-radius:8px;margin:16px 0}
+.web-product .history-feedback>span {flex:1 1 220px;overflow-wrap:anywhere}
+.web-product .history-feedback button {min-height:44px}
+.web-product .draft-notice {font-weight:600}
+.web-product .help-dialog {width:min(720px,calc(100vw - 32px));max-height:85vh;overflow:auto;padding:28px;border:1px solid var(--line);border-radius:14px;color:var(--deep);background:#fff}
+.web-product .help-dialog h2 {padding-right:32px}
+.web-product .help-dialog label {display:block;font-weight:600;margin-bottom:8px}
+.web-product .help-dialog input {width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.web-product .help-dialog article {border-top:1px solid var(--line);margin-top:20px;padding-top:8px;line-height:1.65}
+.web-product .help-dialog article[hidden] {display:none}
+.web-product .help-dialog code {overflow-wrap:anywhere;font-size:.875rem}
+.web-product .help-dialog li {margin:6px 0}
+@media(max-width:580px){.web-product .header-actions>span{display:none}.web-product .help-dialog{padding:20px}.web-product .recovery-actions{align-items:stretch;flex-direction:column}}

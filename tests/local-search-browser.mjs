@@ -74,22 +74,23 @@ try {
   assert.equal(await page.locator('#query').inputValue(),'calender');
   await page.locator('#freshness').selectOption('week');
   const before=queries.length;
-  assert.equal(await page.locator('#results .result-card').count(),0);
+  assert.equal(await page.locator('#results .result-card').count(),1);
   assert.equal(queries.length,before,'Changing a filter must wait for submit');
   for(const query of ['blocked','forbidden','rate-limited','empty','changed-layout']) {
+    const previousCount=await page.locator('#results .result-card').count();
     await page.locator('#query').fill(query);await page.locator('#query').press('Enter');
     await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
-    assert.equal(await page.locator('#results .result-card').count(),0);
+    assert.equal(await page.locator('#results .result-card').count(),query==='empty'?0:previousCount);
     if(query==='empty')assert.equal(await page.locator('#results-heading').textContent(),'No results found');
     else {
-      assert.equal(await page.locator('#results [role=alert]').isVisible(),true);
+      assert.equal(await page.locator('#search-feedback[role=alert]').isVisible(),true);
       const headings={blocked:'DuckDuckGo requires verification',forbidden:'DuckDuckGo refused this request','rate-limited':'Search limit reached'};
-      if(headings[query])assert.equal(await page.locator('#results h3').textContent(),headings[query]);
+      if(headings[query])assert.equal(await page.locator('#search-feedback h3').textContent(),headings[query]);
     }
   }
   await page.locator('#query').fill('waterproof parcel labels');await page.locator('#query').press('Enter');
   await page.locator('.snippet-checks').waitFor();
-  assert.match(await page.locator('.snippet-checks').textContent(),/Descriptive support for waterproof/);
+  assert.match(await page.locator('.snippet-checks').textContent(),/The description supports waterproof/);
   await mkdir('test-results/local-search',{recursive:true});
   for(const width of [320,390,768,1440]) {
     await page.setViewportSize({width,height:1000});

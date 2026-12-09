@@ -20,6 +20,12 @@ Open **http://127.0.0.1:8080** for the search-only product or **http://127.0.0.1
 
 Searches run only on explicit submit/example/correction actions. Typing, inspecting explanations, and changing display settings do not send searches. Changing the time filter waits for Search. Each submitted search may consume quota; requests are never automatically retried. This remains a local application, not a hosted deployment.
 
+## Research demo and benchmark access
+
+Select **Research & benchmarks** in the app header, or open **http://127.0.0.1:8080/research/**. This course-project hub links to the A/B/C demo, survey rationale, recorder/workspace, local reports and terminal benchmark commands. The page does not run shell commands or call SearchApi.
+
+At startup, the build publishes only `report.html` from direct run folders under `simulation-runs/` into the local report browser. Restart the app after generating reports. New clones have no run archives; generate a report or retrieve your own CI artifacts first. Full manifests, CSVs and traces remain in the original run folders. Only use reports from trusted project runs; participant recordings are not published.
+
 ## Saved searches and loading feedback
 
 A loading bar and elapsed wait time appear while a search runs, with a Cancel search button. The bar is indeterminate because SearchApi does not report a completion percentage; reduced-motion preferences are respected.

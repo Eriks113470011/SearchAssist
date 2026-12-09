@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research &amp; benchmarks · SearchAssist</title><link rel="stylesheet" href="./research.css"></head><body><main>
+<nav aria-label="Project navigation"><a href="../">Live web search</a><a href="../demo/">Research demo</a><a href="../reports/">Local benchmark reports</a></nav>
+<p class="eyebrow">COURSE PROJECT · PROFESSOR &amp; VIDEO WALKTHROUGH</p><h1>Research &amp; benchmarks</h1><p>Explore the original transparent-search prototype, inspect the testing workflow, and return to the live search product. The research demo and local reports do not need a SearchApi key.</p>
+<section class="cards" aria-label="Research tools">
+<article class="card"><h2>A/B/C search demo</h2><p>Compare Exact, Flexible and Assisted search over the same 48-entry synthetic directory. Try <strong>calender</strong>, <strong>NYC</strong>, <strong>laptop</strong> and <strong>reset pass</strong>; inspect highlights, match reasons and editable corrections.</p><a href="../demo/#search">Open interactive demo →</a></article>
+<article class="card"><h2>Research &amp; survey</h2><p>Read the design rationale and aggregate findings from the exploratory 26-response survey. This survey informed the design; it did not evaluate the finished interface.</p><a href="../demo/#research">View design evidence →</a></article>
+<article class="card"><h2>Study recorder &amp; workspace</h2><p>Inspect the counterbalanced task recorder, local exports and review workspace. Participant evaluation was prepared but has not been conducted. Demonstration recordings are not participant findings.</p><a href="../demo/#study">Open recorder →</a> · <a href="../demo/#workspace">Open workspace →</a></article>
+<article class="card"><h2>Generated reports</h2><p>Open model, policy and browser reports generated on this computer. The list refreshes when the local app starts. New checkouts begin without these ignored run folders.</p><a href="../reports/">Browse local reports →</a></article>
+</section>
+<section class="note"><h2>Two comparisons, two purposes</h2><p><strong>A/B/C</strong> compares interface support; B and C share the same fuzzy engine and ranking. <strong>V5.3/V5.4</strong> compares synthetic behavior policies with the engine and interfaces fixed. Model costs are hypothetical operator effort; browser timings measure automation. Neither establishes human speed, trust or usability, or accuracy across the public web.</p></section>
+<section><h2>Run and verify benchmarks</h2><p>Run these commands in a terminal from the repository root. They do not call SearchApi. Use a new output name for each run. The web page never executes shell commands.</p>
+<details open><summary>1. Quick model smoke check</summary><pre>npm run simulate -- --config configs/simulator-smoke.json --output simulation-runs/video-smoke-001 &amp;&amp;
+python3 tests/verify-simulation.py simulation-runs/video-smoke-001</pre><p>Checks a small directory simulation before running larger suites.</p></details>
+<details><summary>2. V5.4 development comparison</summary><pre>node simulator/v5-4/cli.mjs --config simulator/v5-4/development.json --output simulation-runs/video-v54-dev-001 &amp;&amp;
+python3 tests/verify-v54.py simulation-runs/video-v54-dev-001</pre><p>Compares V5.3 and V5.4 on authored development cases. The full guide includes frozen evaluation, historical regressions, the original 32 failure cells and directory integration checks. Frozen evaluation requires a committed clean tracked checkout.</p></details>
+<details><summary>3. Frontend and browser checks</summary><pre>npm install --no-package-lock
+npx playwright install chromium
+npm run check &amp;&amp; npm test
+node tests/frontend-browser.mjs
+node tests/searchapi-browser.mjs
+node tests/heuristics-browser.mjs
+node tests/navigation-browser.mjs
+node tests/arrows-browser.mjs</pre><p>Browser checks use controlled fixtures and verify interactions, not real SearchApi relevance. Python 3 supports artifact verification; the pinned Playwright browser supports automation.</p></details>
+<p><a href="https://github.com/Eriks113470011/SearchAssist/blob/main/docs/benchmarks/README.md">Full benchmark guide</a> · <a href="https://github.com/Eriks113470011/SearchAssist/actions">CI runs and downloadable artifacts</a> · <a href="https://github.com/Eriks113470011/SearchAssist/blob/main/docs/development/USABILITY-REVIEW.md">Heuristic review and task checks</a></p></section>
+<section><h2>Suggested video sequence</h2><ol><li>Show a live search, match evidence, an editable correction when offered, and reopening a saved search without another API request.</li><li>Open the A/B/C demo. Use the same typo in Exact and Assisted; explain that B and C share ranking.</li><li>Show a terminal benchmark and its verifier. Open the corresponding local report after restarting the app; distinguish retrieval, wrong selection, answerable skip and correct abstention.</li><li>Show the recorder/workspace and automated checks as engineering tools, then state the limits of synthetic evaluation.</li></ol></section>
+<footer>SearchAssist · Local application · Backend policies frozen at V5.4</footer>
+<script type="module">import {installArrowNavigation} from '../keyboard.mjs';installArrowNavigation();</script></main></body></html>

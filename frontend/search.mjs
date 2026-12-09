@@ -270,6 +270,15 @@ helpDialog.addEventListener('keydown',event=>{if(event.key==='Escape'){event.pre
 helpDialog.addEventListener('close',()=>{(helpReturnFocus?.isConnected?helpReturnFocus:$('#open-help')).focus();});
 helpDialog.querySelector('.dialog-close').addEventListener('click',()=>helpDialog.close());
 helpDialog.addEventListener('click',event=>{if(event.target!==helpDialog)return;const r=helpDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)helpDialog.close();});
+// Keep keyboard focus within the active dialog until it is closed.
+for(const modal of [dialog,helpDialog])modal.addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const controls=[...modal.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter(node=>!node.disabled&&node.tabIndex>=0&&node.getClientRects().length);
+  const first=controls[0],last=controls.at(-1),current=document.activeElement;
+  if(!first){event.preventDefault();modal.focus();return;}
+  if(event.shiftKey&&(current===first||!modal.contains(current))){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&(current===last||!modal.contains(current))){event.preventDefault();first.focus();}
+});
 try{if(!/^#saved-[1-9]\d{0,14}$/.test(location.hash))window.history.replaceState({searchAssist:true,savedSearchId:null},'',location.href);}catch{}
 render();
 void loadHistory();

@@ -35,7 +35,7 @@ One search runs at a time, with a minimum interval between requests. Editing/cle
 
 ## Failures are explicit
 
-Challenges, access blocks, and rate limits stop the automated attempt. The app does not solve CAPTCHAs, rotate identities/proxies, patch browser fingerprints, or retry around a denial. Open DuckDuckGo directly for a normal manual search if needed. A page with neither recognizable results nor an explicit no-results marker is reported as an unsupported layout, never as a successful empty search.
+Verification pages, HTTP 403 access refusals, and HTTP 429 rate limits have separate error codes and messages. A bare 403 is not labelled as confirmed bot detection. All three stop the automated attempt. The app does not solve CAPTCHAs, rotate identities/proxies, patch browser fingerprints, or retry around a denial. Open DuckDuckGo directly for a normal manual search if needed. A page with neither recognizable results nor an explicit no-results marker is reported as an unsupported layout, never as a successful empty search.
 
 If Chromium cannot start, confirm `npm install` and `npx playwright install chromium` completed in this repository, or check `SEARCHASSIST_CHROMIUM_PATH`. A static-server error means the app was served without `node scripts/start-local.mjs`. Browser HTML extraction is inherently less stable than a provider API; no promise is made that every query/network will work.
 
@@ -49,6 +49,6 @@ node scripts/smoke-live-search.mjs "James Webb telescope"
 
 The first two commands use fake adapters or labelled provider HTML fixtures to verify input limits, URL handling, result normalization, bounded evidence, HTTP origin/file boundaries, cleanup, real Chromium parsing, UI correction/Undo, failure distinctions, and responsive layouts. They do not measure live-web retrieval quality. CI runs these deterministic checks without querying a public search engine.
 
-The smoke command makes one real search and prints its outcome and source links. A failure exits nonzero with a specific code (`browser_unavailable`, `blocked`, `layout_changed`, `timeout`, etc.). Do not substitute fixture results for a failed live attempt. Network/browser failures and synthetic benchmark outcomes must remain separate in the project report.
+The smoke command makes one real search and prints its outcome and source links. A failure exits nonzero with a specific code (`browser_unavailable`, `verification_required`, `access_denied`, `rate_limited`, `layout_changed`, `timeout`, etc.). Do not substitute fixture results for a failed live attempt. Network/browser failures and synthetic benchmark outcomes must remain separate in the project report.
 
 All archived `dist/`, `simulator/`, configuration, package, and source-freeze bytes remain unchanged. The new local integration is not a new frozen behavior-policy version and does not extend the historical evaluation to the public web.

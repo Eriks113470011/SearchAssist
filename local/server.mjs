@@ -32,7 +32,7 @@ export async function startLocalServer({root=defaultRoot,port=8080,provider=crea
         try {input=validateSearch(JSON.parse(body));}catch(error){return json(res,400,{error:{code:'invalid_query',message:error.message}});}
         controller=new AbortController();res.on('close',()=>{if(!res.writableEnded)controller.abort();});
         try {return json(res,200,await provider.search(input,{signal:controller.signal}));}
-        catch(error) {if(res.destroyed)return;return json(res,error instanceof SearchError?error.status:502,{error:{code:error.code??'search_failed',message:error instanceof SearchError?error.message:'Search could not finish.'},sourceUrl:searchURL(input.query,input.freshness)});}
+        catch(error) {if(res.destroyed)return;return json(res,error instanceof SearchError?error.status:502,{error:{code:error.code??'search_failed',message:error instanceof SearchError?error.message:'Search could not finish.',providerStatus:error instanceof SearchError?error.providerStatus:null},sourceUrl:searchURL(input.query,input.freshness)});}
       }
       if(!['GET','HEAD'].includes(req.method))return json(res,405,{error:{code:'method',message:'Method not supported.'}});
       const pathname=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;

@@ -42,10 +42,10 @@ function fakeBrowser(snapshot,{status=200,pause}={}) {
   return {on(){},async newContext(){return {async newPage(){return {setDefaultTimeout(){},async goto(){await pause;return {status:()=>status,ok:()=>status===200};},async evaluate(){return snapshot;}};},async close(){closes++;}};},async close(){},get closes(){return closes;}};
 }
 test('browser adapter distinguishes no-results, blocks, layout failures and launch failures',async()=>{
-  for(const [snapshot,status,expected] of [[{rows:[],noResults:true},200,'no-results'],[{rows:[],challenge:true},200,'blocked'],[{rows:[]},429,'blocked'],[{rows:[]},200,'layout_changed']]) {
+  for(const [snapshot,status,expected] of [[{rows:[],noResults:true},200,'no-results'],[{rows:[],challenge:true},200,'verification_required'],[{rows:[]},403,'access_denied'],[{rows:[]},429,'rate_limited'],[{rows:[]},200,'layout_changed']]) {
     const browser=fakeBrowser(snapshot,{status});const adapter=createBrowserSearch({launchBrowser:async()=>browser,minimumInterval:0});
     if(expected==='no-results')assert.equal((await adapter.search({query:'nothing'})).status,expected);
-    else await assert.rejects(adapter.search({query:'anything'}),error=>error.code===expected);
+    else await assert.rejects(adapter.search({query:'anything'}),error=>error.code===expected&&(!['access_denied','rate_limited'].includes(expected)||error.providerStatus===status));
     assert.equal(browser.closes,1);await adapter.close();
   }
   const adapter=createBrowserSearch({launchBrowser:async()=>{throw new Error('private filesystem path');},minimumInterval:0});

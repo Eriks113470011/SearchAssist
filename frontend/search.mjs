@@ -50,7 +50,8 @@ function render() {
   } else if(error) {
     $('#results-heading').textContent='Search could not finish';
     const url=safeURL(error.sourceUrl);
-    $('#results').innerHTML=`<div class="empty search-error" role="alert"><h3>${error.code==='blocked'?'The search engine needs your attention':'Search unavailable'}</h3><p>${esc(error.message)}</p>${url?`<a class="secondary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open DuckDuckGo directly</a>`:''}</div>`;
+    const titles={blocked:'The search engine needs your attention',verification_required:'DuckDuckGo requires verification',access_denied:'DuckDuckGo refused this request',rate_limited:'DuckDuckGo asked us to slow down'};
+    $('#results').innerHTML=`<div class="empty search-error" role="alert"><h3>${titles[error.code]??'Search unavailable'}</h3><p>${esc(error.message)}</p>${url?`<a class="secondary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open DuckDuckGo directly</a>`:''}</div>`;
   } else if(response) {
     $('#results-heading').textContent=response.results.length?'Web results':'No results found';
     $('#result-count').textContent=`${response.results.length} shown`;

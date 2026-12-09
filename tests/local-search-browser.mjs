@@ -33,7 +33,7 @@ try {
       const context=await browser.newContext();
       await context.route('https://html.duckduckgo.com/**',async route=>{
         const query=new URL(route.request().url()).searchParams.get('q');queries.push(query);
-        await route.fulfill({status:200,contentType:'text/html',body:fixture(query)});
+        await route.fulfill({status:query==='forbidden'?403:query==='rate-limited'?429:200,contentType:'text/html',body:fixture(query)});
       });
       return context;
     }
@@ -76,12 +76,16 @@ try {
   const before=queries.length;
   assert.equal(await page.locator('#results .result-card').count(),0);
   assert.equal(queries.length,before,'Changing a filter must wait for submit');
-  for(const query of ['blocked','empty','changed-layout']) {
+  for(const query of ['blocked','forbidden','rate-limited','empty','changed-layout']) {
     await page.locator('#query').fill(query);await page.locator('#query').press('Enter');
     await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
     assert.equal(await page.locator('#results .result-card').count(),0);
     if(query==='empty')assert.equal(await page.locator('#results-heading').textContent(),'No results found');
-    else assert.equal(await page.locator('#results [role=alert]').isVisible(),true);
+    else {
+      assert.equal(await page.locator('#results [role=alert]').isVisible(),true);
+      const headings={blocked:'DuckDuckGo requires verification',forbidden:'DuckDuckGo refused this request','rate-limited':'DuckDuckGo asked us to slow down'};
+      if(headings[query])assert.equal(await page.locator('#results h3').textContent(),headings[query]);
+    }
   }
   await page.locator('#query').fill('waterproof parcel labels');await page.locator('#query').press('Enter');
   await page.locator('.snippet-checks').waitFor();

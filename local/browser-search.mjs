@@ -1,7 +1,7 @@
 import {readSearchDocument,normalizeResults,searchURL,validateSearch} from './results.mjs';
 
 export class SearchError extends Error {
-  constructor(code,message,status=502) {super(message); this.code=code; this.status=status;}
+  constructor(code,message,status=502,providerStatus=null) {super(message); this.code=code; this.status=status;this.providerStatus=providerStatus;}
 }
 export function createBrowserSearch({launchBrowser,minimumInterval=1500,timeout=25000,headless=process.env.SEARCHASSIST_HEADLESS!=='0'}={}) {
   let browserPromise, busy=false, lastStarted=0, stopped=false;
@@ -32,7 +32,10 @@ export function createBrowserSearch({launchBrowser,minimumInterval=1500,timeout=
         const sourceUrl=searchURL(query,freshness);
         const response=await page.goto(sourceUrl,{waitUntil:'domcontentloaded',timeout});
         const snapshot=await page.evaluate(readSearchDocument);
-        if(snapshot.challenge || [403,429].includes(response?.status())) throw new SearchError('blocked','The search engine blocked this browser request or requires verification. SearchAssist stopped without bypassing it. You can open the search engine directly.');
+        const providerStatus=response?.status()??null;
+        if(snapshot.challenge)throw new SearchError('verification_required','DuckDuckGo returned a verification page. SearchAssist stopped; no results were retrieved. You can search directly in your browser.',502,providerStatus);
+        if(providerStatus===403)throw new SearchError('access_denied','DuckDuckGo returned HTTP 403 (Forbidden). It refused this request; that response alone does not establish why. You can search directly in your browser.',502,403);
+        if(providerStatus===429)throw new SearchError('rate_limited','DuckDuckGo returned HTTP 429 (Too Many Requests). No automatic retry was made. Wait before trying again or search directly in your browser.',429,429);
         if(!response?.ok())throw new SearchError('provider_error','The search engine could not return results. Please try again later.');
         const normalized=normalizeResults(snapshot,query);
         if(!normalized.results.length&&!snapshot.noResults)throw new SearchError('layout_changed','The search page did not contain recognizable results. Open the search engine directly or try again later.');

@@ -35,3 +35,9 @@ The search engine, frozen behavior policies, A/B/C research interface, configura
 - Existing frontend and provider browser suites remain regression checks.
 
 No paid API requests or new human observations are used for these checks. Human task success and satisfaction cannot be inferred from a passing software check.
+
+## Navigation and accessibility polish
+
+Completed saved searches create browser navigation entries containing only row IDs. Back/Forward and reload read SQLite through the history endpoint; they do not call the live provider. Missing/deleted rows show a recovery message. Unsaved responses do not create restorable navigation entries. Match-reason preferences are stored as an allowlisted value in localStorage, with a graceful fallback when storage is blocked. The introductory header becomes compact while results are displayed.
+
+`node tests/navigation-browser.mjs` checks navigation, deleted entries, reload, preference persistence, keyboard entry/skip links, focus return and containment, progress/live status semantics, reduced-motion behavior and 200% CSS enlargement. A reduced desktop viewport also checks reflow associated with browser zoom. This is not an exhaustive WCAG or assistive-technology audit.

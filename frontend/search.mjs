@@ -2,6 +2,9 @@
 const $=selector=>document.querySelector(selector);
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 let response=null,error=null,previousQuery=null,loading=false,requestId=0,controller;
+let navigationLoading=false,detailReturnFocus;
+const preferenceKey='searchassist.matchReasons';
+try{const style=localStorage.getItem(preferenceKey);if(['short','demand','off'].includes(style))$('#explanation-style').value=style;}catch{}
 let lastAttempt=null,undoDeletion=null,undoBusy=false,undoTimer;
 let historyItems=[],historyMessage='',historyRequest=0,historyTimer,progressTimer,searchStarted=0;
 function safeURL(value) {try {const url=new URL(value);return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?url.href:null;}catch{return null;}}
@@ -55,17 +58,21 @@ function renderError() {
     provider_unavailable:['Cannot reach the search service','Check your internet connection, then try again or open saved results.'],
     busy:['Another search is finishing','Wait a moment before trying again. Your previous results are still available.'],
     verification_required:['DuckDuckGo requires verification','This search needs verification. Open the search engine directly for a manual search.'],
-    access_denied:['DuckDuckGo refused this request','The search engine refused this request. You can open it directly or use saved results.']
+    access_denied:['DuckDuckGo refused this request','The search engine refused this request. You can open it directly or use saved results.'],
+    saved_missing:['Saved search is no longer available','This saved search may have been deleted. Open another saved search, or enter a query to search again. No live search was requested.'],
+    history_connection:['Could not open saved results','Make sure the local server is running, then reopen the search from Saved searches. No live search was requested.']
   };
   const [title,message]=messages[error.code]??['Search unavailable','The search service could not finish this search. Try again later or open saved results.'];
   const setup=['credentials','not_configured'].includes(error.code),quota=error.code==='rate_limited';
-  const retry=!setup&&!quota&&!['verification_required','access_denied'].includes(error.code);
+  const retry=!!lastAttempt&&!setup&&!quota&&!['verification_required','access_denied'].includes(error.code);
   const url=safeURL(error.sourceUrl);
   box.innerHTML=`<h3>${title}</h3><p>${message}${response?' Your previous results are shown below.':''}</p><div class="recovery-actions">${retry?'<button type="button" id="retry-search" class="secondary">Try again</button>':''}<button type="button" id="open-saved-results" class="secondary">Open saved searches</button>${setup||quota?`<button type="button" data-help="${setup?'setup':'limits'}" class="text-btn">${setup?'Setup help':'Search limit help'}</button>`:''}${url?`<a class="secondary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open Google directly</a>`:''}</div>`;
 }
 function render() {
+  document.body.classList.toggle('has-results',!!response);
   $('#clear-query').hidden=!$('#query').value;
   $('#search-form .search-button').disabled=loading;
+  $('#navigation-status').hidden=!navigationLoading;
   $('#results').setAttribute('aria-busy',String(loading));
   $('#result-count').textContent='';$('#query-note').textContent='';
   $('#search-progress').hidden=!loading;
@@ -95,7 +102,7 @@ function render() {
   }
   renderSuggestion();
 }
-function cancel() {requestId++;controller?.abort();controller=null;loading=false;clearInterval(progressTimer);}
+function cancel() {requestId++;controller?.abort();controller=null;loading=false;navigationLoading=false;clearInterval(progressTimer);}
 function edited() {cancel();error=null;previousQuery=null;render();}
 async function run({preserveUndo=false,refresh=false}={}) {
   const query=$('#query').value.trim();
@@ -111,7 +118,7 @@ async function run({preserveUndo=false,refresh=false}={}) {
     if(id!==requestId)return;
     if(!result.ok||payload.error)error={code:payload.error?.code,message:payload.error?.message??'The search engine could not complete the request.',sourceUrl:payload.sourceUrl};
     else if(!Array.isArray(payload.results))throw new Error('The search server returned an unreadable response.');
-    else {response=payload;void loadHistory();}
+    else {response=payload;recordNavigation(payload);void loadHistory();}
   } catch(cause) {
     if(id!==requestId||cause.name==='AbortError')return;
     error={code:'connection',message:cause.message==='Failed to fetch'?'The local search server is unavailable. Make sure it is still running.':cause.message};
@@ -138,16 +145,35 @@ async function loadHistory() {
   }catch{if(id!==historyRequest)return;historyMessage='Saved searches could not be loaded. Check that the local server is running.';}
   renderHistory();
 }
-async function openSaved(id) {
-  cancel();const current=requestId;error=null;previousQuery=null;
+function recordNavigation(saved) {
+  if(!Number.isSafeInteger(saved.savedSearchId)||saved.savedSearchId<1)return;
+  const hash=`#saved-${saved.savedSearchId}`;
+  const state={searchAssist:true,savedSearchId:saved.savedSearchId};
+  // Store only a row identifier, never query text or result snapshots in browser history.
+  try{if(location.hash===hash)window.history.replaceState(state,'',hash);else window.history.pushState(state,'',hash);}catch{}
+}
+async function openSaved(id,{record=true}={}) {
+  cancel();const current=requestId;error=null;previousQuery=null;lastAttempt=null;
+  navigationLoading=true;render();$('#status').textContent='Opening saved results. No new web search.';
   try {
     const result=await fetch(`/api/history/${id}`);const saved=await result.json();
     if(current!==requestId)return;
-    if(!result.ok)throw new Error('This saved search is no longer available.');
+    if(!result.ok){response=null;error={code:result.status===404?'saved_missing':'history_connection'};return;}
     response=saved;$('#query').value=saved.query;$('#freshness').value=saved.freshness;
-    $('#status').textContent='Saved results opened. No API search used.';render();
-  }catch(cause){if(current!==requestId)return;historyMessage=cause.message;renderHistory();}
+    if(record)recordNavigation(saved);
+    $('#status').textContent=`Saved results for ${saved.query} opened. No new web search.`;
+  }catch{if(current!==requestId)return;response=null;error={code:'history_connection'};}
+  finally{if(current===requestId){navigationLoading=false;render();if(error)$('#status').textContent='Saved results could not be opened. No live search was requested.';$('#results-heading').focus({preventScroll:true});}}
 }
+function restoreNavigation() {
+  if($('#detail-dialog').open)$('#detail-dialog').close();
+  if($('#help-dialog').open)$('#help-dialog').close();
+  const match=/^#saved-([1-9]\d{0,14})$/.exec(location.hash);
+  if(match){void openSaved(Number(match[1]),{record:false});return;}
+  cancel();navigationLoading=false;response=null;error=null;previousQuery=null;lastAttempt=null;
+  $('#query').value='';$('#freshness').value='any';render();$('#status').textContent='Ready for a new search.';
+}
+window.addEventListener('popstate',restoreNavigation);
 function renderUndo() {
   const box=$('#history-feedback');box.hidden=!undoDeletion;
   if(undoDeletion)box.innerHTML=`<span>Deleted “${esc(undoDeletion.query)}” from saved searches. Undo is available for five minutes.</span><button id="undo-delete" class="secondary" type="button" ${undoBusy?'disabled':''}>${undoBusy?'Restoring…':'Undo deletion'}</button><button id="dismiss-undo" class="text-btn" type="button" aria-label="Dismiss deletion message">Dismiss</button>`;
@@ -205,7 +231,7 @@ $('#cancel-search').addEventListener('click',()=>{cancel();error=null;previousQu
 $('#search-form').addEventListener('submit',event=>{event.preventDefault();void run();});
 $('#query').addEventListener('input',edited);
 $('#freshness').addEventListener('change',edited);
-$('#explanation-style').addEventListener('change',render);
+$('#explanation-style').addEventListener('change',()=>{let saved=true;try{localStorage.setItem(preferenceKey,$('#explanation-style').value);}catch{saved=false;}render();$('#status').textContent=saved?'Display preference saved in this browser.':'Display preference changed for this visit.';});
 $('#clear-query').addEventListener('click',()=>{$('#query').value='';edited();$('#query').focus();});
 for(const button of document.querySelectorAll('[data-example]'))button.addEventListener('click',()=>{$('#query').value=button.dataset.example;void run();});
 $('#suggestion').addEventListener('click',event=>{
@@ -223,8 +249,9 @@ $('#results').addEventListener('click',event=>{
   const url=safeURL(result?.url);
   if(!result||!url)return;
   $('#detail-content').innerHTML=`<div class="eyebrow">RESULT DESCRIPTION</div><h2 id="detail-title">${esc(result.title)}</h2><p>${esc(result.snippet)}</p><p class="web-source">${esc(url)}</p>${reason(result)}${checks(result)}<div class="detail-section"><p>These explanations use the title and short description supplied by the search engine. Open the source page to check the complete information.</p><a class="primary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open source page</a></div>`;
-  dialog.showModal();
+  detailReturnFocus=button;dialog.showModal();
 });
+dialog.addEventListener('close',()=>{(detailReturnFocus?.isConnected?detailReturnFocus:$('#query')).focus();});
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
 document.addEventListener('keydown',event=>{
@@ -243,5 +270,7 @@ helpDialog.addEventListener('keydown',event=>{if(event.key==='Escape'){event.pre
 helpDialog.addEventListener('close',()=>{(helpReturnFocus?.isConnected?helpReturnFocus:$('#open-help')).focus();});
 helpDialog.querySelector('.dialog-close').addEventListener('click',()=>helpDialog.close());
 helpDialog.addEventListener('click',event=>{if(event.target!==helpDialog)return;const r=helpDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)helpDialog.close();});
+try{if(!/^#saved-[1-9]\d{0,14}$/.test(location.hash))window.history.replaceState({searchAssist:true,savedSearchId:null},'',location.href);}catch{}
 render();
 void loadHistory();
+if(/^#saved-[1-9]\d{0,14}$/.test(location.hash))restoreNavigation();

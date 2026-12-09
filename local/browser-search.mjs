@@ -1,8 +1,7 @@
 import {readSearchDocument,normalizeResults,searchURL,validateSearch} from './results.mjs';
 
-export class SearchError extends Error {
-  constructor(code,message,status=502,providerStatus=null) {super(message); this.code=code; this.status=status;this.providerStatus=providerStatus;}
-}
+import {SearchError} from './search-error.mjs';
+export {SearchError} from './search-error.mjs';
 export function createBrowserSearch({launchBrowser,minimumInterval=1500,timeout=25000,headless=process.env.SEARCHASSIST_HEADLESS!=='0'}={}) {
   let browserPromise, busy=false, lastStarted=0, stopped=false;
   const launch = launchBrowser ?? (async () => {

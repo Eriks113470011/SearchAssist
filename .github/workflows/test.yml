@@ -46,6 +46,8 @@ jobs:
         run: node tests/frontend-browser.mjs
       - name: Verify local Chromium search pipeline with provider fixtures
         run: node tests/local-search-browser.mjs
+      - name: Verify SearchApi JSON pipeline with provider fixtures
+        run: node tests/searchapi-browser.mjs
       - name: Verify downloaded ZIP bundles independently
         run: python3 tests/verify-bundles.py
       - uses: actions/upload-artifact@v4

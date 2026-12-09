@@ -83,7 +83,7 @@ try {
     if(query==='empty')assert.equal(await page.locator('#results-heading').textContent(),'No results found');
     else {
       assert.equal(await page.locator('#results [role=alert]').isVisible(),true);
-      const headings={blocked:'DuckDuckGo requires verification',forbidden:'DuckDuckGo refused this request','rate-limited':'DuckDuckGo asked us to slow down'};
+      const headings={blocked:'DuckDuckGo requires verification',forbidden:'DuckDuckGo refused this request','rate-limited':'Search limit reached'};
       if(headings[query])assert.equal(await page.locator('#results h3').textContent(),headings[query]);
     }
   }

@@ -2,11 +2,12 @@ import {createServer} from 'node:http';
 import {readFile,readdir} from 'node:fs/promises';
 import {resolve,relative,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {createBrowserSearch,SearchError} from './browser-search.mjs';
-import {validateSearch,searchURL} from './results.mjs';
+import {createSearchApi,publicSearchURL} from './searchapi.mjs';
+import {SearchError} from './search-error.mjs';
+import {validateSearch} from './results.mjs';
 
 const defaultRoot=fileURLToPath(new URL('../build/',import.meta.url));
-export async function startLocalServer({root=defaultRoot,port=8080,provider=createBrowserSearch()}={}) {
+export async function startLocalServer({root=defaultRoot,port=8080,provider=createSearchApi()}={}) {
   root=resolve(root);const assets=new Map();
   async function collect(directory) {for(const entry of await readdir(directory,{withFileTypes:true})) {
     const path=resolve(directory,entry.name);
@@ -32,7 +33,7 @@ export async function startLocalServer({root=defaultRoot,port=8080,provider=crea
         try {input=validateSearch(JSON.parse(body));}catch(error){return json(res,400,{error:{code:'invalid_query',message:error.message}});}
         controller=new AbortController();res.on('close',()=>{if(!res.writableEnded)controller.abort();});
         try {return json(res,200,await provider.search(input,{signal:controller.signal}));}
-        catch(error) {if(res.destroyed)return;return json(res,error instanceof SearchError?error.status:502,{error:{code:error.code??'search_failed',message:error instanceof SearchError?error.message:'Search could not finish.',providerStatus:error instanceof SearchError?error.providerStatus:null},sourceUrl:searchURL(input.query,input.freshness)});}
+        catch(error) {if(res.destroyed)return;return json(res,error instanceof SearchError?error.status:502,{error:{code:error.code??'search_failed',message:error instanceof SearchError?error.message:'Search could not finish.',providerStatus:error instanceof SearchError?error.providerStatus:null},sourceUrl:publicSearchURL(input.query,input.freshness)});}
       }
       if(!['GET','HEAD'].includes(req.method))return json(res,405,{error:{code:'method',message:'Method not supported.'}});
       const pathname=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;

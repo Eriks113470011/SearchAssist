@@ -50,15 +50,15 @@ function render() {
   } else if(error) {
     $('#results-heading').textContent='Search could not finish';
     const url=safeURL(error.sourceUrl);
-    const titles={blocked:'The search engine needs your attention',verification_required:'DuckDuckGo requires verification',access_denied:'DuckDuckGo refused this request',rate_limited:'DuckDuckGo asked us to slow down'};
-    $('#results').innerHTML=`<div class="empty search-error" role="alert"><h3>${titles[error.code]??'Search unavailable'}</h3><p>${esc(error.message)}</p>${url?`<a class="secondary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open DuckDuckGo directly</a>`:''}</div>`;
+    const titles={blocked:'The search engine needs your attention',verification_required:'DuckDuckGo requires verification',access_denied:'DuckDuckGo refused this request',rate_limited:'Search limit reached',not_configured:'Web search needs setup',credentials:'Web search needs setup'};
+    $('#results').innerHTML=`<div class="empty search-error" role="alert"><h3>${titles[error.code]??'Search unavailable'}</h3><p>${esc(error.message)}</p>${url?`<a class="secondary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open Google directly</a>`:''}</div>`;
   } else if(response) {
     $('#results-heading').textContent=response.results.length?'Web results':'No results found';
     $('#result-count').textContent=`${response.results.length} shown`;
-    $('#query-note').textContent=`Results for “${response.query}” · DuckDuckGo${response.displayedQuery&&response.displayedQuery.trim()!==response.query.trim()?` · Engine text: “${response.displayedQuery}”`:''}`;
+    $('#query-note').textContent=`Results for “${response.query}” · ${response.provider??'Search provider'}${response.displayedQuery&&response.displayedQuery.trim()!==response.query.trim()?` · Engine text: “${response.displayedQuery}”`:''}`;
     $('#results').innerHTML=response.results.length?`<div class="result-grid">${response.results.map(card).join('')}</div>`:'<div class="empty"><h3>No web results found</h3><p>Try fewer words or a different time filter.</p></div>';
     const url=safeURL(response.sourceUrl);
-    if(url)$('#results').insertAdjacentHTML('beforeend',`<div class="load-row"><a class="secondary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">See more on DuckDuckGo</a></div>`);
+    if(url)$('#results').insertAdjacentHTML('beforeend',`<div class="load-row"><a class="secondary external-search" href="${esc(url)}" target="_blank" rel="noopener noreferrer">See more on Google</a></div>`);
   } else {
     $('#results-heading').textContent='Ready when you are';
     $('#results').innerHTML='<div class="empty"><h3>Start with a question or a few words</h3><p>Choose a time filter if needed, then select Search.</p></div>';
@@ -76,7 +76,7 @@ async function run({preserveUndo=false}={}) {
   try {
     const result=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,freshness:$('#freshness').value}),signal:controller.signal});
     let payload;
-    try {payload=await result.json();}catch{throw new Error('Start SearchAssist with “node scripts/start-local.mjs” to enable live browser search.');}
+    try {payload=await result.json();}catch{throw new Error('Start SearchAssist with “node scripts/start-local.mjs” to enable live web search.');}
     if(id!==requestId)return;
     if(!result.ok||payload.error)error={code:payload.error?.code,message:payload.error?.message??'The search engine could not complete the request.',sourceUrl:payload.sourceUrl};
     else if(!Array.isArray(payload.results))throw new Error('The search server returned an unreadable response.');

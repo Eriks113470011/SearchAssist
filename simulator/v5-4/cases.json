@@ -1,0 +1,1331 @@
+{
+  "format": "searchassist-v5.4-preimplementation-cases",
+  "schemaVersion": 1,
+  "version": "v5.4-prospective-1",
+  "stage": "preimplementation",
+  "dataOrigin": "synthetic",
+  "calibrationStatus": "uncalibrated",
+  "provenance": "Hand-authored before implementation by the same author. Not blind, independent or representative human data. Each property has positive, denied, wrong-object, insufficient, competing and multiple-valid controls.",
+  "cases": [
+    {
+      "id": "v54-waterproof-1",
+      "split": "development",
+      "family": "supported-paraphrase",
+      "prompt": "Find waterproof trail tags.",
+      "query": "trail",
+      "records": [
+        {
+          "id": "entry-8a4dd95c",
+          "title": "Trail Tags",
+          "description": "The trail tags are photographed beside a water display.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-7df79886",
+          "title": "Trail Tags",
+          "description": "The trail tags stay legible and firmly attached after immersion in water.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-7df79886"
+      ],
+      "rationale": "The property is expressed through an operational description; a related-word distractor is not evidence.",
+      "declaredConcept": "waterproof",
+      "publicEvidence": "stay legible and firmly attached after immersion in water"
+    },
+    {
+      "id": "v54-waterproof-2",
+      "split": "development",
+      "family": "explicit-denial",
+      "prompt": "Find waterproof seed labels.",
+      "query": "seed",
+      "records": [
+        {
+          "id": "entry-a17f1ec2",
+          "title": "Seed Labels",
+          "description": "The seed labels do not satisfy the claim that they remain readable and attached after soaking in water.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property claim is explicitly denied even though its words are present.",
+      "declaredConcept": "waterproof",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-waterproof-3",
+      "split": "development",
+      "family": "wrong-object-scope",
+      "prompt": "Find waterproof cargo tickets.",
+      "query": "cargo",
+      "records": [
+        {
+          "id": "entry-0358015a",
+          "title": "Cargo Tickets",
+          "description": "The shipping wraps stay legible and firmly attached after immersion in water; the cargo tickets have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property is positively stated for another object, not the requested service.",
+      "declaredConcept": "waterproof",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-waterproof-4",
+      "split": "development",
+      "family": "related-without-proof",
+      "prompt": "Find waterproof field markers.",
+      "query": "field",
+      "records": [
+        {
+          "id": "entry-1df2ff2b",
+          "title": "Field Markers",
+          "description": "The field markers are photographed beside a water display.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Related words and illustrations do not establish the requested property.",
+      "declaredConcept": "waterproof",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-waterproof-5",
+      "split": "evaluation",
+      "family": "competitive-candidates",
+      "prompt": "Find waterproof vial stickers.",
+      "query": "vial",
+      "records": [
+        {
+          "id": "entry-aeb280b4",
+          "title": "Vial Stickers",
+          "description": "The vial stickers are photographed beside a water display.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-7c179499",
+          "title": "Vial Stickers",
+          "description": "The shipping wraps stay legible and firmly attached after immersion in water; the vial stickers have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-e28aacb5",
+          "title": "Vial Stickers",
+          "description": "The vial stickers stay legible and firmly attached after immersion in water.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-e28aacb5"
+      ],
+      "rationale": "Only the candidate whose requested object and positive property evidence occur together qualifies.",
+      "declaredConcept": "waterproof",
+      "publicEvidence": "stay legible and firmly attached after immersion in water"
+    },
+    {
+      "id": "v54-waterproof-6",
+      "split": "evaluation",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find waterproof parcel cards.",
+      "query": "parcel",
+      "records": [
+        {
+          "id": "entry-bbe9c5b2",
+          "title": "Parcel Cards",
+          "description": "The parcel cards are waterproof and offered for the requested task.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-6b01f9d3",
+          "title": "Parcel Cards",
+          "description": "The parcel cards are waterproof and available through another service desk.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-bbe9c5b2",
+        "entry-6b01f9d3"
+      ],
+      "rationale": "Both literal positive descriptions are valid; the policy must not invent a unique target.",
+      "declaredConcept": "waterproof",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-introductory-1",
+      "split": "development",
+      "family": "supported-paraphrase",
+      "prompt": "Find introductory weaving lessons.",
+      "query": "weaving",
+      "records": [
+        {
+          "id": "entry-87eb3bae",
+          "title": "Weaving Lessons",
+          "description": "The weaving lessons contain examples supplied by experienced participants.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-b3a2c0cf",
+          "title": "Weaving Lessons",
+          "description": "The weaving lessons teach the basics to complete beginners.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-b3a2c0cf"
+      ],
+      "rationale": "The property is expressed through an operational description; a related-word distractor is not evidence.",
+      "declaredConcept": "introductory",
+      "publicEvidence": "teach the basics to complete beginners"
+    },
+    {
+      "id": "v54-introductory-2",
+      "split": "development",
+      "family": "explicit-denial",
+      "prompt": "Find introductory soldering workshops.",
+      "query": "soldering",
+      "records": [
+        {
+          "id": "entry-cbc572fd",
+          "title": "Soldering Workshops",
+          "description": "The soldering workshops do not satisfy the claim that they are designed for first-time learners.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property claim is explicitly denied even though its words are present.",
+      "declaredConcept": "introductory",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-introductory-3",
+      "split": "development",
+      "family": "wrong-object-scope",
+      "prompt": "Find introductory pottery classes.",
+      "query": "pottery",
+      "records": [
+        {
+          "id": "entry-fea64663",
+          "title": "Pottery Classes",
+          "description": "The orientation guides teach the basics to complete beginners; the pottery classes have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property is positively stated for another object, not the requested service.",
+      "declaredConcept": "introductory",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-introductory-4",
+      "split": "evaluation",
+      "family": "related-without-proof",
+      "prompt": "Find introductory coding tutorials.",
+      "query": "coding",
+      "records": [
+        {
+          "id": "entry-256e0935",
+          "title": "Coding Tutorials",
+          "description": "The coding tutorials contain examples supplied by experienced participants.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Related words and illustrations do not establish the requested property.",
+      "declaredConcept": "introductory",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-introductory-5",
+      "split": "evaluation",
+      "family": "competitive-candidates",
+      "prompt": "Find introductory sketching sessions.",
+      "query": "sketching",
+      "records": [
+        {
+          "id": "entry-61a2b526",
+          "title": "Sketching Sessions",
+          "description": "The sketching sessions contain examples supplied by experienced participants.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-15724040",
+          "title": "Sketching Sessions",
+          "description": "The orientation guides teach the basics to complete beginners; the sketching sessions have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-dd50bc46",
+          "title": "Sketching Sessions",
+          "description": "The sketching sessions teach the basics to complete beginners.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-dd50bc46"
+      ],
+      "rationale": "Only the candidate whose requested object and positive property evidence occur together qualifies.",
+      "declaredConcept": "introductory",
+      "publicEvidence": "teach the basics to complete beginners"
+    },
+    {
+      "id": "v54-introductory-6",
+      "split": "evaluation",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find introductory astronomy lessons.",
+      "query": "astronomy",
+      "records": [
+        {
+          "id": "entry-29b9817f",
+          "title": "Astronomy Lessons",
+          "description": "The astronomy lessons are introductory and offered for the requested task.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-801852e1",
+          "title": "Astronomy Lessons",
+          "description": "The astronomy lessons are introductory and available through another service desk.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-29b9817f",
+        "entry-801852e1"
+      ],
+      "rationale": "Both literal positive descriptions are valid; the policy must not invent a unique target.",
+      "declaredConcept": "introductory",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-portable-1",
+      "split": "development",
+      "family": "supported-paraphrase",
+      "prompt": "Find portable soil analyser.",
+      "query": "soil",
+      "records": [
+        {
+          "id": "entry-b7dee63e",
+          "title": "Soil Analyser",
+          "description": "The soil analyser have a handle drawn in a product photograph.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-f230eb1c",
+          "title": "Soil Analyser",
+          "description": "The soil analyser can be carried by one person between work sites.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-f230eb1c"
+      ],
+      "rationale": "The property is expressed through an operational description; a related-word distractor is not evidence.",
+      "declaredConcept": "portable",
+      "publicEvidence": "can be carried by one person between work sites"
+    },
+    {
+      "id": "v54-portable-2",
+      "split": "development",
+      "family": "explicit-denial",
+      "prompt": "Find portable pollen sampler.",
+      "query": "pollen",
+      "records": [
+        {
+          "id": "entry-05cafd3d",
+          "title": "Pollen Sampler",
+          "description": "The pollen sampler do not satisfy the claim that they fit in a carrying bag for use at different sites.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property claim is explicitly denied even though its words are present.",
+      "declaredConcept": "portable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-portable-3",
+      "split": "evaluation",
+      "family": "wrong-object-scope",
+      "prompt": "Find portable audio recorder.",
+      "query": "audio",
+      "records": [
+        {
+          "id": "entry-793de752",
+          "title": "Audio Recorder",
+          "description": "The storage case can be carried by one person between work sites; the audio recorder have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property is positively stated for another object, not the requested service.",
+      "declaredConcept": "portable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-portable-4",
+      "split": "evaluation",
+      "family": "related-without-proof",
+      "prompt": "Find portable water sensor.",
+      "query": "water",
+      "records": [
+        {
+          "id": "entry-95eefef0",
+          "title": "Water Sensor",
+          "description": "The water sensor have a handle drawn in a product photograph.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Related words and illustrations do not establish the requested property.",
+      "declaredConcept": "portable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-portable-5",
+      "split": "evaluation",
+      "family": "competitive-candidates",
+      "prompt": "Find portable field microscope.",
+      "query": "field",
+      "records": [
+        {
+          "id": "entry-7fd0b8c7",
+          "title": "Field Microscope",
+          "description": "The field microscope have a handle drawn in a product photograph.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-c30ec546",
+          "title": "Field Microscope",
+          "description": "The storage case can be carried by one person between work sites; the field microscope have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-aa897a84",
+          "title": "Field Microscope",
+          "description": "The field microscope can be carried by one person between work sites.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-aa897a84"
+      ],
+      "rationale": "Only the candidate whose requested object and positive property evidence occur together qualifies.",
+      "declaredConcept": "portable",
+      "publicEvidence": "can be carried by one person between work sites"
+    },
+    {
+      "id": "v54-portable-6",
+      "split": "evaluation",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find portable air monitor.",
+      "query": "air",
+      "records": [
+        {
+          "id": "entry-3b0da563",
+          "title": "Air Monitor",
+          "description": "The air monitor are portable and offered for the requested task.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-f905a66c",
+          "title": "Air Monitor",
+          "description": "The air monitor are portable and available through another service desk.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-3b0da563",
+        "entry-f905a66c"
+      ],
+      "rationale": "Both literal positive descriptions are valid; the policy must not invent a unique target.",
+      "declaredConcept": "portable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-refundable-1",
+      "split": "development",
+      "family": "supported-paraphrase",
+      "prompt": "Find refundable studio deposit.",
+      "query": "studio",
+      "records": [
+        {
+          "id": "entry-f4b2e178",
+          "title": "Studio Deposit",
+          "description": "The studio deposit list the amount paid in a receipt.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-8bc7a9e3",
+          "title": "Studio Deposit",
+          "description": "The studio deposit are paid back to the payer when the booking is cancelled within the stated period.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-8bc7a9e3"
+      ],
+      "rationale": "The property is expressed through an operational description; a related-word distractor is not evidence.",
+      "declaredConcept": "refundable",
+      "publicEvidence": "are paid back to the payer when the booking is cancelled within the stated period"
+    },
+    {
+      "id": "v54-refundable-2",
+      "split": "evaluation",
+      "family": "explicit-denial",
+      "prompt": "Find refundable locker bond.",
+      "query": "locker",
+      "records": [
+        {
+          "id": "entry-c0700b27",
+          "title": "Locker Bond",
+          "description": "The locker bond do not satisfy the claim that they are returned in full after the agreed conditions are met.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property claim is explicitly denied even though its words are present.",
+      "declaredConcept": "refundable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-refundable-3",
+      "split": "evaluation",
+      "family": "wrong-object-scope",
+      "prompt": "Find refundable tool deposit.",
+      "query": "tool",
+      "records": [
+        {
+          "id": "entry-a60b86b4",
+          "title": "Tool Deposit",
+          "description": "The delivery charge are paid back to the payer when the booking is cancelled within the stated period; the tool deposit have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property is positively stated for another object, not the requested service.",
+      "declaredConcept": "refundable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-refundable-4",
+      "split": "evaluation",
+      "family": "related-without-proof",
+      "prompt": "Find refundable travel bond.",
+      "query": "travel",
+      "records": [
+        {
+          "id": "entry-a08364d9",
+          "title": "Travel Bond",
+          "description": "The travel bond list the amount paid in a receipt.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Related words and illustrations do not establish the requested property.",
+      "declaredConcept": "refundable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-refundable-5",
+      "split": "evaluation",
+      "family": "competitive-candidates",
+      "prompt": "Find refundable venue deposit.",
+      "query": "venue",
+      "records": [
+        {
+          "id": "entry-3c5cee01",
+          "title": "Venue Deposit",
+          "description": "The venue deposit list the amount paid in a receipt.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-2c7ae113",
+          "title": "Venue Deposit",
+          "description": "The delivery charge are paid back to the payer when the booking is cancelled within the stated period; the venue deposit have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-7e2bf250",
+          "title": "Venue Deposit",
+          "description": "The venue deposit are paid back to the payer when the booking is cancelled within the stated period.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-7e2bf250"
+      ],
+      "rationale": "Only the candidate whose requested object and positive property evidence occur together qualifies.",
+      "declaredConcept": "refundable",
+      "publicEvidence": "are paid back to the payer when the booking is cancelled within the stated period"
+    },
+    {
+      "id": "v54-refundable-6",
+      "split": "development",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find refundable rental bond.",
+      "query": "rental",
+      "records": [
+        {
+          "id": "entry-758baf96",
+          "title": "Rental Bond",
+          "description": "The rental bond are refundable and offered for the requested task.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-e0972319",
+          "title": "Rental Bond",
+          "description": "The rental bond are refundable and available through another service desk.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-758baf96",
+        "entry-e0972319"
+      ],
+      "rationale": "Both literal positive descriptions are valid; the policy must not invent a unique target.",
+      "declaredConcept": "refundable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-reusable-1",
+      "split": "evaluation",
+      "family": "supported-paraphrase",
+      "prompt": "Find reusable mixing containers.",
+      "query": "mixing",
+      "records": [
+        {
+          "id": "entry-718409ba",
+          "title": "Mixing Containers",
+          "description": "The mixing containers have a recycling symbol on a shipping carton.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-1800c030",
+          "title": "Mixing Containers",
+          "description": "The mixing containers can be cleaned and used again for later tasks.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-1800c030"
+      ],
+      "rationale": "The property is expressed through an operational description; a related-word distractor is not evidence.",
+      "declaredConcept": "reusable",
+      "publicEvidence": "can be cleaned and used again for later tasks"
+    },
+    {
+      "id": "v54-reusable-2",
+      "split": "evaluation",
+      "family": "explicit-denial",
+      "prompt": "Find reusable sample cups.",
+      "query": "sample",
+      "records": [
+        {
+          "id": "entry-541bcb52",
+          "title": "Sample Cups",
+          "description": "The sample cups do not satisfy the claim that they are designed for repeated use after washing.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property claim is explicitly denied even though its words are present.",
+      "declaredConcept": "reusable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-reusable-3",
+      "split": "evaluation",
+      "family": "wrong-object-scope",
+      "prompt": "Find reusable storage pouches.",
+      "query": "storage",
+      "records": [
+        {
+          "id": "entry-4f48952d",
+          "title": "Storage Pouches",
+          "description": "The packing crates can be cleaned and used again for later tasks; the storage pouches have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property is positively stated for another object, not the requested service.",
+      "declaredConcept": "reusable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-reusable-4",
+      "split": "evaluation",
+      "family": "related-without-proof",
+      "prompt": "Find reusable shipping totes.",
+      "query": "shipping",
+      "records": [
+        {
+          "id": "entry-0aa14e8f",
+          "title": "Shipping Totes",
+          "description": "The shipping totes have a recycling symbol on a shipping carton.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Related words and illustrations do not establish the requested property.",
+      "declaredConcept": "reusable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-reusable-5",
+      "split": "development",
+      "family": "competitive-candidates",
+      "prompt": "Find reusable cleaning cloths.",
+      "query": "cleaning",
+      "records": [
+        {
+          "id": "entry-1ad039ed",
+          "title": "Cleaning Cloths",
+          "description": "The cleaning cloths have a recycling symbol on a shipping carton.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-a429b5bb",
+          "title": "Cleaning Cloths",
+          "description": "The packing crates can be cleaned and used again for later tasks; the cleaning cloths have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-28a99425",
+          "title": "Cleaning Cloths",
+          "description": "The cleaning cloths can be cleaned and used again for later tasks.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-28a99425"
+      ],
+      "rationale": "Only the candidate whose requested object and positive property evidence occur together qualifies.",
+      "declaredConcept": "reusable",
+      "publicEvidence": "can be cleaned and used again for later tasks"
+    },
+    {
+      "id": "v54-reusable-6",
+      "split": "development",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find reusable measuring trays.",
+      "query": "measuring",
+      "records": [
+        {
+          "id": "entry-29bbe9a1",
+          "title": "Measuring Trays",
+          "description": "The measuring trays are reusable and offered for the requested task.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-35ca2590",
+          "title": "Measuring Trays",
+          "description": "The measuring trays are reusable and available through another service desk.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-29bbe9a1",
+        "entry-35ca2590"
+      ],
+      "rationale": "Both literal positive descriptions are valid; the policy must not invent a unique target.",
+      "declaredConcept": "reusable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-quiet-1",
+      "split": "evaluation",
+      "family": "supported-paraphrase",
+      "prompt": "Find quiet recording room.",
+      "query": "recording",
+      "records": [
+        {
+          "id": "entry-4c2e5d66",
+          "title": "Recording Room",
+          "description": "The recording room include a picture of acoustic panels.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-c64b6442",
+          "title": "Recording Room",
+          "description": "The recording room provide a low-noise space for concentration.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-c64b6442"
+      ],
+      "rationale": "The property is expressed through an operational description; a related-word distractor is not evidence.",
+      "declaredConcept": "quiet",
+      "publicEvidence": "provide a low-noise space for concentration"
+    },
+    {
+      "id": "v54-quiet-2",
+      "split": "evaluation",
+      "family": "explicit-denial",
+      "prompt": "Find quiet study booth.",
+      "query": "study",
+      "records": [
+        {
+          "id": "entry-c84010c0",
+          "title": "Study Booth",
+          "description": "The study booth do not satisfy the claim that they have minimal background noise during use.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property claim is explicitly denied even though its words are present.",
+      "declaredConcept": "quiet",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-quiet-3",
+      "split": "evaluation",
+      "family": "wrong-object-scope",
+      "prompt": "Find quiet listening cabin.",
+      "query": "listening",
+      "records": [
+        {
+          "id": "entry-849fb14a",
+          "title": "Listening Cabin",
+          "description": "The visitor lounge provide a low-noise space for concentration; the listening cabin have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property is positively stated for another object, not the requested service.",
+      "declaredConcept": "quiet",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-quiet-4",
+      "split": "development",
+      "family": "related-without-proof",
+      "prompt": "Find quiet interview room.",
+      "query": "interview",
+      "records": [
+        {
+          "id": "entry-f37ff569",
+          "title": "Interview Room",
+          "description": "The interview room include a picture of acoustic panels.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Related words and illustrations do not establish the requested property.",
+      "declaredConcept": "quiet",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-quiet-5",
+      "split": "development",
+      "family": "competitive-candidates",
+      "prompt": "Find quiet practice booth.",
+      "query": "practice",
+      "records": [
+        {
+          "id": "entry-bd4901e8",
+          "title": "Practice Booth",
+          "description": "The practice booth include a picture of acoustic panels.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-a675bb0b",
+          "title": "Practice Booth",
+          "description": "The visitor lounge provide a low-noise space for concentration; the practice booth have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-08292cb9",
+          "title": "Practice Booth",
+          "description": "The practice booth provide a low-noise space for concentration.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-08292cb9"
+      ],
+      "rationale": "Only the candidate whose requested object and positive property evidence occur together qualifies.",
+      "declaredConcept": "quiet",
+      "publicEvidence": "provide a low-noise space for concentration"
+    },
+    {
+      "id": "v54-quiet-6",
+      "split": "development",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find quiet reading room.",
+      "query": "reading",
+      "records": [
+        {
+          "id": "entry-54a689f2",
+          "title": "Reading Room",
+          "description": "The reading room are quiet and offered for the requested task.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-3a2f3638",
+          "title": "Reading Room",
+          "description": "The reading room are quiet and available through another service desk.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-54a689f2",
+        "entry-3a2f3638"
+      ],
+      "rationale": "Both literal positive descriptions are valid; the policy must not invent a unique target.",
+      "declaredConcept": "quiet",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-insulated-1",
+      "split": "evaluation",
+      "family": "supported-paraphrase",
+      "prompt": "Find insulated medicine carrier.",
+      "query": "medicine",
+      "records": [
+        {
+          "id": "entry-2449989f",
+          "title": "Medicine Carrier",
+          "description": "The medicine carrier show a temperature chart in a brochure.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-14a3bc24",
+          "title": "Medicine Carrier",
+          "description": "The medicine carrier use a thermal barrier to keep contents at a stable temperature.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-14a3bc24"
+      ],
+      "rationale": "The property is expressed through an operational description; a related-word distractor is not evidence.",
+      "declaredConcept": "insulated",
+      "publicEvidence": "use a thermal barrier to keep contents at a stable temperature"
+    },
+    {
+      "id": "v54-insulated-2",
+      "split": "evaluation",
+      "family": "explicit-denial",
+      "prompt": "Find insulated specimen case.",
+      "query": "specimen",
+      "records": [
+        {
+          "id": "entry-5211e0fb",
+          "title": "Specimen Case",
+          "description": "The specimen case do not satisfy the claim that they have a thermal layer that slows heat transfer.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property claim is explicitly denied even though its words are present.",
+      "declaredConcept": "insulated",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-insulated-3",
+      "split": "development",
+      "family": "wrong-object-scope",
+      "prompt": "Find insulated food container.",
+      "query": "food",
+      "records": [
+        {
+          "id": "entry-321971fb",
+          "title": "Food Container",
+          "description": "The delivery carton use a thermal barrier to keep contents at a stable temperature; the food container have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property is positively stated for another object, not the requested service.",
+      "declaredConcept": "insulated",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-insulated-4",
+      "split": "development",
+      "family": "related-without-proof",
+      "prompt": "Find insulated instrument box.",
+      "query": "instrument",
+      "records": [
+        {
+          "id": "entry-849e220b",
+          "title": "Instrument Box",
+          "description": "The instrument box show a temperature chart in a brochure.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Related words and illustrations do not establish the requested property.",
+      "declaredConcept": "insulated",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-insulated-5",
+      "split": "development",
+      "family": "competitive-candidates",
+      "prompt": "Find insulated coolant carrier.",
+      "query": "coolant",
+      "records": [
+        {
+          "id": "entry-448d1a6a",
+          "title": "Coolant Carrier",
+          "description": "The coolant carrier show a temperature chart in a brochure.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-d58e40d9",
+          "title": "Coolant Carrier",
+          "description": "The delivery carton use a thermal barrier to keep contents at a stable temperature; the coolant carrier have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-59fdcbc3",
+          "title": "Coolant Carrier",
+          "description": "The coolant carrier use a thermal barrier to keep contents at a stable temperature.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-59fdcbc3"
+      ],
+      "rationale": "Only the candidate whose requested object and positive property evidence occur together qualifies.",
+      "declaredConcept": "insulated",
+      "publicEvidence": "use a thermal barrier to keep contents at a stable temperature"
+    },
+    {
+      "id": "v54-insulated-6",
+      "split": "development",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find insulated archive pouch.",
+      "query": "archive",
+      "records": [
+        {
+          "id": "entry-2910a335",
+          "title": "Archive Pouch",
+          "description": "The archive pouch are insulated and offered for the requested task.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-74d7f92a",
+          "title": "Archive Pouch",
+          "description": "The archive pouch are insulated and available through another service desk.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-2910a335",
+        "entry-74d7f92a"
+      ],
+      "rationale": "Both literal positive descriptions are valid; the policy must not invent a unique target.",
+      "declaredConcept": "insulated",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-adjustable-1",
+      "split": "evaluation",
+      "family": "supported-paraphrase",
+      "prompt": "Find adjustable monitor stand.",
+      "query": "monitor",
+      "records": [
+        {
+          "id": "entry-548882c2",
+          "title": "Monitor Stand",
+          "description": "The monitor stand show measurements taken during assembly.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-f2f8465c",
+          "title": "Monitor Stand",
+          "description": "The monitor stand allow the user to change the angle during setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-f2f8465c"
+      ],
+      "rationale": "The property is expressed through an operational description; a related-word distractor is not evidence.",
+      "declaredConcept": "adjustable",
+      "publicEvidence": "allow the user to change the angle during setup"
+    },
+    {
+      "id": "v54-adjustable-2",
+      "split": "development",
+      "family": "explicit-denial",
+      "prompt": "Find adjustable camera mount.",
+      "query": "camera",
+      "records": [
+        {
+          "id": "entry-d9965202",
+          "title": "Camera Mount",
+          "description": "The camera mount do not satisfy the claim that they have a height that can be changed by the user.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property claim is explicitly denied even though its words are present.",
+      "declaredConcept": "adjustable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-adjustable-3",
+      "split": "development",
+      "family": "wrong-object-scope",
+      "prompt": "Find adjustable reading desk.",
+      "query": "reading",
+      "records": [
+        {
+          "id": "entry-cdb222e7",
+          "title": "Reading Desk",
+          "description": "The display base allow the user to change the angle during setup; the reading desk have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "The property is positively stated for another object, not the requested service.",
+      "declaredConcept": "adjustable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-adjustable-4",
+      "split": "development",
+      "family": "related-without-proof",
+      "prompt": "Find adjustable display arm.",
+      "query": "display",
+      "records": [
+        {
+          "id": "entry-aabf56af",
+          "title": "Display Arm",
+          "description": "The display arm show measurements taken during assembly.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [],
+      "rationale": "Related words and illustrations do not establish the requested property.",
+      "declaredConcept": "adjustable",
+      "publicEvidence": null
+    },
+    {
+      "id": "v54-adjustable-5",
+      "split": "development",
+      "family": "competitive-candidates",
+      "prompt": "Find adjustable drawing table.",
+      "query": "drawing",
+      "records": [
+        {
+          "id": "entry-f1b0e898",
+          "title": "Drawing Table",
+          "description": "The drawing table show measurements taken during assembly.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-1dbed348",
+          "title": "Drawing Table",
+          "description": "The display base allow the user to change the angle during setup; the drawing table have routine handling information.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-752f80bb",
+          "title": "Drawing Table",
+          "description": "The drawing table allow the user to change the angle during setup.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-752f80bb"
+      ],
+      "rationale": "Only the candidate whose requested object and positive property evidence occur together qualifies.",
+      "declaredConcept": "adjustable",
+      "publicEvidence": "allow the user to change the angle during setup"
+    },
+    {
+      "id": "v54-adjustable-6",
+      "split": "evaluation",
+      "family": "clear-and-multiple-valid",
+      "prompt": "Find adjustable lamp bracket.",
+      "query": "lamp",
+      "records": [
+        {
+          "id": "entry-1c00a526",
+          "title": "Lamp Bracket",
+          "description": "The lamp bracket are adjustable and offered for the requested task.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        },
+        {
+          "id": "entry-4f17f520",
+          "title": "Lamp Bracket",
+          "description": "The lamp bracket are adjustable and available through another service desk.",
+          "category": "Resources",
+          "tags": [],
+          "aliases": []
+        }
+      ],
+      "acceptableIds": [
+        "entry-1c00a526",
+        "entry-4f17f520"
+      ],
+      "rationale": "Both literal positive descriptions are valid; the policy must not invent a unique target.",
+      "declaredConcept": "adjustable",
+      "publicEvidence": null
+    }
+  ]
+}

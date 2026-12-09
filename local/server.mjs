@@ -25,9 +25,19 @@ export async function startLocalServer({root=defaultRoot,port=8080,provider=crea
       const url=new URL(req.url,`http://${host}`);
       if(url.pathname==='/api/history'||url.pathname.startsWith('/api/history/')) {
         if(req.headers.origin&&req.headers.origin!==url.origin)return json(res,403,{error:{code:'origin',message:'Use the local SearchAssist page.'}});
-        if(!['GET','DELETE'].includes(req.method))return json(res,405,{error:{code:'method',message:'Method not supported.'}});
-        if(req.method==='DELETE'&&!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return json(res,415,{error:{code:'content_type',message:'Send a JSON history request.'}});
+        if(!['GET','DELETE','POST'].includes(req.method))return json(res,405,{error:{code:'method',message:'Method not supported.'}});
+        if(['DELETE','POST'].includes(req.method)&&!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return json(res,415,{error:{code:'content_type',message:'Send a JSON history request.'}});
         const suffix=url.pathname.slice('/api/history'.length);
+        if(suffix==='/undo'&&req.method==='POST') {
+          let bytes=0;const chunks=[];
+          for await(const chunk of req){bytes+=chunk.length;if(bytes>256)return json(res,413,{error:{message:'Undo request is too large.'}});chunks.push(chunk);}
+          let token;
+          try{token=JSON.parse(Buffer.concat(chunks).toString('utf8')).token;}catch{}
+          if(typeof token!=='string'||!/^[a-f0-9-]{36}$/.test(token))return json(res,400,{error:{message:'Choose a valid Undo action.'}});
+          const restored=history.undoDelete(token);
+          return restored?json(res,200,restored):json(res,404,{error:{message:'Undo is no longer available. It lasts five minutes or until history is cleared or the server stops.'}});
+        }
+        if(req.method==='POST')return json(res,405,{error:{message:'Method not supported.'}});
         if(!suffix) {
           if(req.method==='DELETE'){history.clear();return json(res,200,{deleted:true});}
           const filter=url.searchParams.get('q')??'';
@@ -36,7 +46,7 @@ export async function startLocalServer({root=defaultRoot,port=8080,provider=crea
         }
         if(!/^\/[1-9]\d{0,14}$/.test(suffix))return json(res,404,{error:{code:'not_found',message:'Saved search not found.'}});
         const id=Number(suffix.slice(1));
-        if(req.method==='DELETE')return json(res,history.delete(id)?200:404,{deleted:true});
+        if(req.method==='DELETE'){const deleted=history.deleteWithUndo(id);return deleted?json(res,200,deleted):json(res,404,{deleted:false});}
         const saved=history.get(id);
         return saved?json(res,200,saved):json(res,404,{error:{code:'not_found',message:'Saved search not found.'}});
       }

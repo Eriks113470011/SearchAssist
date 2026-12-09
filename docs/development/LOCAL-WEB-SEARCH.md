@@ -47,3 +47,9 @@ For automated browser checks only, install the compatible Playwright browser wit
 API documentation: https://www.searchapi.io/docs/google
 
 Historical `dist/`, `simulator/`, configurations, package and source-freeze bytes remain unchanged. No new behavior-policy version is introduced by changing the live retrieval provider.
+
+## In-app Help and recovery
+
+The header Help button opens searchable instructions without requesting live results. Errors offer relevant recovery actions. Results and retrieval dates remain visible while editing, waiting for a new search, or after a failed refresh. Restore displayed search restores its query/filter without searching. Retry is always explicit and repeats the failed query/filter/refresh operation.
+
+Single deletions offer Undo for five minutes while the server stays running. Deleted snapshots are temporarily held in bounded server memory with opaque single-use tokens. Undo does not overwrite a newer saved snapshot. Clear all is confirmed, permanent, and invalidates outstanding Undo actions. See [task walkthroughs](USABILITY-REVIEW.md).

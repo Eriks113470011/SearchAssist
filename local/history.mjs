@@ -1,9 +1,13 @@
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
+import {randomUUID} from 'node:crypto';
 
 // Stores only the normalized public response, never provider credentials or raw metadata.
-export function createHistory(path=':memory:') {
+export function createHistory(path=':memory:',{now=Date.now,undoTtlMs=300000}={}) {
+  const undoEntries=new Map();
+  const forget=token=>{clearTimeout(undoEntries.get(token)?.timer);undoEntries.delete(token);};
+  const forgetAll=()=>{for(const token of undoEntries.keys())forget(token);};
   if(path!==':memory:')mkdirSync(dirname(path),{recursive:true,mode:0o700});
   const db=new DatabaseSync(path);
   db.exec(`PRAGMA busy_timeout=5000; PRAGMA secure_delete=ON;
@@ -29,7 +33,28 @@ export function createHistory(path=':memory:') {
       return this.find(input.query,input.freshness);
     },
     delete(id){return Number(db.prepare('DELETE FROM saved_searches WHERE id=?').run(id).changes)>0;},
-    clear(){db.exec('DELETE FROM saved_searches');},
-    close(){db.close();}
+    deleteWithUndo(id){
+      const row=db.prepare('SELECT * FROM saved_searches WHERE id=?').get(id);
+      if(!row||!this.delete(id))return null;
+      if(undoEntries.size>=20)forget(undoEntries.keys().next().value);
+      const token=randomUUID(),expiresAt=now()+undoTtlMs;
+      const timer=setTimeout(()=>forget(token),undoTtlMs);timer.unref();
+      undoEntries.set(token,{row,expiresAt,timer});
+      return {deleted:true,undoToken:token,undoExpiresAt:expiresAt,query:row.query};
+    },
+    undoDelete(token){
+      const entry=undoEntries.get(token);
+      if(!entry)return null;
+      forget(token);
+      if(entry.expiresAt<=now())return null;
+      const row=entry.row;
+      // A newer search with this query/filter wins; Undo never overwrites it.
+      const existing=this.find(row.query,row.freshness);
+      if(existing)return {restored:false,search:existing};
+      db.prepare('INSERT INTO saved_searches(id,query,freshness,fetched_at,payload) VALUES(?,?,?,?,?)').run(row.id,row.query,row.freshness,row.fetched_at,row.payload);
+      return {restored:true,search:this.get(row.id)};
+    },
+    clear(){db.exec('DELETE FROM saved_searches');forgetAll();},
+    close(){forgetAll();db.close();}
   };
 }

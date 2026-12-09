@@ -29,12 +29,12 @@ try{
   assert.equal(calls,3);
   await page.locator('#saved-searches summary').click();
   await page.locator('[data-history-open]').filter({hasText:'Pokemon'}).click();
-  await page.getByText('Saved results — no API search used',{exact:true}).waitFor();assert.equal(calls,3);
+  await page.getByText('Saved results — no new web search',{exact:true}).waitFor();assert.equal(calls,3);
   await page.locator('#refresh-results').click();await page.getByText('Results retrieved',{exact:true}).waitFor();assert.equal(calls,4);
-  await page.locator('.search-button').click();await page.getByText('Saved results — no API search used',{exact:true}).waitFor();assert.equal(calls,4);
+  await page.locator('.search-button').click();await page.getByText('Saved results — no new web search',{exact:true}).waitFor();assert.equal(calls,4);
   await page.reload();await page.locator('#saved-searches summary').click();
   await page.locator('[data-history-open]').filter({hasText:'Pokemon'}).click();
-  await page.getByText('Saved results — no API search used',{exact:true}).waitFor();assert.equal(calls,4);
+  await page.getByText('Saved results — no new web search',{exact:true}).waitFor();assert.equal(calls,4);
   await page.locator('#query').fill('slow');await page.locator('.search-button').click();
   await page.locator('#search-progress:not([hidden])').waitFor();
   assert.equal(await page.locator('[role=progressbar]').getAttribute('aria-valuenow'),null);

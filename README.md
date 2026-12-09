@@ -6,7 +6,7 @@ The separate professor/research interface retains the original 48-entry syntheti
 
 ## Run locally
 
-Use **Node.js 22+**. From the repository root:
+Use **Node.js 22.13+**. From the repository root:
 
 ```sh
 cp local/env.example .env.local
@@ -19,6 +19,14 @@ Open **http://127.0.0.1:8080** for the search-only product or **http://127.0.0.1
 **Professor handoff:** share the repository link and [local setup guide](docs/development/LOCAL-WEB-SEARCH.md), then provide the key privately. Never commit a key or include `.env.local` in a submission archive. The file is ignored by Git and never served to the browser. The professor follows the same three setup steps above. The controlled research demo works without a live-search key.
 
 Searches run only on explicit submit/example/correction actions. Typing, inspecting explanations, and changing display settings do not send searches. Changing the time filter waits for Search. Each submitted search may consume quota; requests are never automatically retried. This remains a local application, not a hosted deployment.
+
+## Saved searches and loading feedback
+
+A loading bar and elapsed wait time appear while a search runs, with a Cancel search button. The bar is indeterminate because SearchApi does not report a completion percentage; reduced-motion preferences are respected.
+
+Successful searches (including empty results) are saved automatically in **`data/search-history.sqlite`**. Repeating the same query and time filter reopens its saved snapshot without another API request, even after restarting the server. Open **Saved searches** to filter history, reopen results, delete one search, or clear all. The results show the original retrieval date. **Refresh live results** explicitly makes a new API request; a failed refresh keeps the saved snapshot.
+
+The database stays on this computer and is excluded from Git and served frontend files. Anyone using this local app can see its saved searches. There are no accounts or device synchronization. Snapshots have no automatic expiry; use Refresh when current information matters. The professor starts with an empty database unless they create their own searches.
 
 For the unchanged archived benchmark interface only:
 

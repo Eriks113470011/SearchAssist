@@ -2,6 +2,7 @@
 const $=selector=>document.querySelector(selector);
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 let response=null,error=null,previousQuery=null,loading=false,requestId=0,controller;
+let historyItems=[],historyMessage='',historyRequest=0,historyTimer,progressTimer,searchStarted=0;
 function safeURL(value) {try {const url=new URL(value);return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?url.href:null;}catch{return null;}}
 function marked(text,result) {
   if($('#explanation-style').value==='off')return esc(text);
@@ -44,9 +45,18 @@ function render() {
   $('#search-form .search-button').disabled=loading;
   $('#results').setAttribute('aria-busy',String(loading));
   $('#result-count').textContent='';$('#query-note').textContent='';
+  $('#search-progress').hidden=!loading;
+  $('#search-form').setAttribute('aria-busy',String(loading));
+  $('#saved-context').hidden=!response||loading||!!error;
+  if(response&&!loading&&!error) {
+    const date=new Date(response.fetchedAt);
+    const when=Number.isNaN(date.getTime())?'an unknown time':date.toLocaleString();
+    $('#saved-context').innerHTML=`<div><strong>${response.fromHistory?'Saved results — no API search used':'Results retrieved'}</strong><p>Retrieved ${esc(when)}${response.fromHistory?'. Pages may have changed since this search.':'. Saved on this computer.'}</p>${response.historyWarning?`<p role="status">${esc(response.historyWarning)}</p>`:''}</div><button id="refresh-results" class="secondary" type="button">Refresh live results</button>`;
+  }
+  renderHistory();
   if(loading) {
     $('#results-heading').textContent='Searching the web';
-    $('#results').innerHTML='<div class="empty"><h3>Looking for live results…</h3><p>You can clear or edit your query to cancel.</p></div>';
+    $('#results').innerHTML='<div class="empty"><h3>Looking for results…</h3><p>You can clear or edit your query to cancel.</p></div>';
   } else if(error) {
     $('#results-heading').textContent='Search could not finish';
     const url=safeURL(error.sourceUrl);
@@ -65,32 +75,76 @@ function render() {
   }
   renderSuggestion();
 }
-function cancel() {requestId++;controller?.abort();controller=null;loading=false;}
+function cancel() {requestId++;controller?.abort();controller=null;loading=false;clearInterval(progressTimer);}
 function edited() {cancel();response=null;error=null;previousQuery=null;render();}
-async function run({preserveUndo=false}={}) {
+async function run({preserveUndo=false,refresh=false}={}) {
   const query=$('#query').value.trim();
   if(!query){$('#query').focus();return;}
   cancel();const id=requestId;controller=new AbortController();
   if(!preserveUndo)previousQuery=null;
-  response=null;error=null;loading=true;render();$('#status').textContent='Searching the web.';
+  response=null;error=null;loading=true;searchStarted=Date.now();$('#progress-label').textContent='Searching…';progressTimer=setInterval(()=>{$('#progress-label').textContent=`Searching… ${Math.floor((Date.now()-searchStarted)/1000)}s`;},1000);render();$('#status').textContent='Searching. Please wait.';
   try {
-    const result=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,freshness:$('#freshness').value}),signal:controller.signal});
+    const result=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,freshness:$('#freshness').value,refresh}),signal:controller.signal});
     let payload;
     try {payload=await result.json();}catch{throw new Error('Start SearchAssist with “node scripts/start-local.mjs” to enable live web search.');}
     if(id!==requestId)return;
     if(!result.ok||payload.error)error={code:payload.error?.code,message:payload.error?.message??'The search engine could not complete the request.',sourceUrl:payload.sourceUrl};
     else if(!Array.isArray(payload.results))throw new Error('The search server returned an unreadable response.');
-    else response=payload;
+    else {response=payload;void loadHistory();}
   } catch(cause) {
     if(id!==requestId||cause.name==='AbortError')return;
     error={code:'connection',message:cause.message==='Failed to fetch'?'The local search server is unavailable. Make sure it is still running.':cause.message};
   } finally {
     if(id===requestId) {
-      loading=false;render();
+      loading=false;clearInterval(progressTimer);render();
       $('#status').textContent=error?'Search could not finish.':`${response?.results.length??0} web results shown.`;
     }
   }
 }
+function renderHistory() {
+  $('#history-count').textContent=historyItems.length?`(${historyItems.length}${historyItems.length===100?'+':''})`:'';
+  $('#clear-history').disabled=loading||!historyItems.length;
+  $('#history-list').innerHTML=historyItems.length?historyItems.map(item=>`<div class="history-row"><button type="button" class="history-open" data-history-open="${item.id}" ${loading?'disabled':''}><strong>${esc(item.query)}</strong><span>${esc(new Date(item.fetchedAt).toLocaleString())} · ${esc(item.freshness==='any'?'Any time':`Past ${item.freshness}`)} · ${item.resultCount} results</span></button><button type="button" class="text-btn" data-history-delete="${item.id}" aria-label="Delete saved search: ${esc(item.query)}" ${loading?'disabled':''}>Delete</button></div>`).join(''):'<p>No saved searches match. Completed searches will appear here.</p>';
+  $('#history-status').textContent=historyMessage;
+}
+async function loadHistory() {
+  const id=++historyRequest;
+  try {
+    const result=await fetch(`/api/history?q=${encodeURIComponent($('#history-filter').value)}`);
+    if(!result.ok)throw new Error();
+    const payload=await result.json();if(id!==historyRequest)return;
+    historyItems=payload.searches;historyMessage=historyItems.length===100?'Showing the newest 100 matches. Filter to find older searches.':'';
+  }catch{if(id!==historyRequest)return;historyMessage='Saved searches could not be loaded. Check that the local server is running.';}
+  renderHistory();
+}
+async function openSaved(id) {
+  cancel();const current=requestId;error=null;previousQuery=null;
+  try {
+    const result=await fetch(`/api/history/${id}`);const saved=await result.json();
+    if(current!==requestId)return;
+    if(!result.ok)throw new Error('This saved search is no longer available.');
+    response=saved;$('#query').value=saved.query;$('#freshness').value=saved.freshness;
+    $('#status').textContent='Saved results opened. No API search used.';render();
+  }catch(cause){if(current!==requestId)return;historyMessage=cause.message;renderHistory();}
+}
+async function deleteSaved(id) {
+  try {
+    const result=await fetch(id?`/api/history/${id}`:'/api/history',{method:'DELETE',headers:{'Content-Type':'application/json'}});
+    if(!result.ok)throw new Error();
+    if(!id||response?.savedSearchId===Number(id)){response=null;error=null;previousQuery=null;render();}
+    await loadHistory();$('#status').textContent=id?'Saved search deleted.':'Saved searches cleared.';
+  }catch{historyMessage='Could not delete saved searches. Please try again.';renderHistory();}
+}
+$('#history-filter').addEventListener('input',()=>{clearTimeout(historyTimer);historyRequest++;historyTimer=setTimeout(()=>void loadHistory(),200);});
+$('#history-list').addEventListener('click',event=>{
+  const open=event.target.closest('[data-history-open]'),remove=event.target.closest('[data-history-delete]');
+  if(loading)return;
+  if(open)void openSaved(open.dataset.historyOpen);
+  if(remove)void deleteSaved(remove.dataset.historyDelete);
+});
+$('#clear-history').addEventListener('click',()=>{if(confirm('Delete all saved searches from this computer?'))void deleteSaved();});
+$('#saved-context').addEventListener('click',event=>{if(event.target.id==='refresh-results')void run({refresh:true});});
+$('#cancel-search').addEventListener('click',()=>{cancel();response=null;error=null;previousQuery=null;render();$('#status').textContent='Search cancelled.';});
 $('#search-form').addEventListener('submit',event=>{event.preventDefault();void run();});
 $('#query').addEventListener('input',edited);
 $('#freshness').addEventListener('change',edited);
@@ -122,3 +176,5 @@ document.addEventListener('keydown',event=>{
   if(event.key==='ArrowDown'&&document.activeElement===$('#query')){event.preventDefault();$('#results .result-title')?.focus();}
 });
 render();
+
+void loadHistory();

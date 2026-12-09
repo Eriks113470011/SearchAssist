@@ -1,4 +1,5 @@
 // Public web UI. No synthetic directory, study, workspace, or recording imports.
+import {installArrowNavigation} from './keyboard.mjs';
 const $=selector=>document.querySelector(selector);
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 let response=null,error=null,previousQuery=null,loading=false,requestId=0,controller;
@@ -258,7 +259,7 @@ document.addEventListener('keydown',event=>{
   if(dialog.open||$('#help-dialog').open)return;
   if(event.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){event.preventDefault();$('#query').focus();}
   if(event.key==='Escape'&&loading){event.preventDefault();cancel();error=null;render();$('#status').textContent='Search cancelled.';}
-  if(event.key==='ArrowDown'&&document.activeElement===$('#query')){event.preventDefault();$('#results .result-title')?.focus();}
+  if(event.key==='ArrowDown'&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&document.activeElement===$('#query')&&$('#results .result-title')){event.preventDefault();$('#results .result-title').focus();}
 });
 const helpDialog=$('#help-dialog');
 let helpReturnFocus;
@@ -279,6 +280,7 @@ for(const modal of [dialog,helpDialog])modal.addEventListener('keydown',event=>{
   if(event.shiftKey&&(current===first||!modal.contains(current))){event.preventDefault();last.focus();}
   else if(!event.shiftKey&&(current===last||!modal.contains(current))){event.preventDefault();first.focus();}
 });
+installArrowNavigation();
 try{if(!/^#saved-[1-9]\d{0,14}$/.test(location.hash))window.history.replaceState({searchAssist:true,savedSearchId:null},'',location.href);}catch{}
 render();
 void loadHistory();

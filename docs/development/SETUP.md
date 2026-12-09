@@ -22,6 +22,8 @@ python3 -m http.server 8080 --directory build
 
 Open [http://localhost:8080](http://localhost:8080) and leave the server running. No package installation, database, API key, or inference service is needed. Rebuild after editing `frontend/`; `build/` is generated and ignored. Optional Google Fonts has system-font fallbacks.
 
+The end-user product is at `/`. Open `/demo/` separately for the professor/research interface.
+
 For the unchanged archived benchmark UI, serve `dist/` instead. Benchmark runners still target that interface; the submission frontend reuses its application and engine unchanged under `build/core/`.
 
 ## Check Node and run tests

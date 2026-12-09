@@ -30,7 +30,7 @@ $('#reset-filters').addEventListener('click', () => {
 
 function syncPresentation() {
   const mode = $('[data-mode].active')?.dataset.mode ?? 'assist';
-  const inTask = !$('#study-banner').hidden;
+  const inTask = !!$('#study-banner') && !$('#study-banner').hidden;
   const filtered = $('#category').value !== 'All categories' || $('#field').value !== 'all';
   $('#mode-description').textContent = descriptions[mode];
   $('#mode-description').hidden = inTask;
@@ -86,9 +86,10 @@ const observer = new MutationObserver(() => {
 });
 function observe() {
   for (const id of ['results', 'suggestion', 'view-study', 'view-research', 'view-workspace', 'detail-content']) {
-    observer.observe($('#' + id), {childList: true, subtree: true});
+    const target = $('#' + id);
+    if (target) observer.observe(target, {childList: true, subtree: true});
   }
-  observer.observe($('#study-banner'), {attributes: true, attributeFilter: ['hidden']});
+  if ($('#study-banner')) observer.observe($('#study-banner'), {attributes: true, attributeFilter: ['hidden']});
 }
 syncPresentation();
 observe();

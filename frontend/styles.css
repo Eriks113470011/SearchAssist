@@ -1044,3 +1044,40 @@ dialog p {
   .filter-row>div {flex:0 0 100%;width:100%}
   .segmented {flex:0 0 100%}
 }
+/* The product is search-only; research navigation lives at /demo/. */
+.product .workspace {margin-left:0;width:100%}
+.product main {max-width:1160px;padding-top:42px}
+.product-header {justify-content:space-between;gap:20px}
+.product-header .brand {color:var(--deep);font-size:1.35rem}
+.product-header .brand-icon {background:var(--green);color:white}
+.product-header>span {font-size:.875rem;color:var(--muted)}
+.product .page-heading {margin-bottom:26px}
+.product .search-panel {padding-top:22px}
+.product #mode-description {margin-top:0;margin-bottom:18px}
+@media(max-width:580px) {
+  .product-header {height:68px;padding:0 16px}
+  .product-header>span {font-size:.75rem}
+  .product main {padding-top:28px}
+}
+#suggestion #apply-suggestion,#suggestion #undo-query {
+  background:var(--green);
+  color:#fff;
+  border:1px solid var(--green);
+  width:auto;
+  min-height:44px;
+  padding:8px 14px;
+}
+#suggestion #suggested-query {
+  background:#fff;
+  border:1px solid #a3bd95;
+  border-radius:6px;
+  padding:8px 12px;
+  min-height:44px;
+  flex:1 1 180px;
+  width:auto;
+  max-width:100%;
+}
+@media(max-width:580px) {
+  #suggestion #apply-suggestion {width:100%}
+  #suggestion #suggested-query {flex-basis:100%;width:100%;min-width:0}
+}

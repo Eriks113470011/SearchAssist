@@ -32,3 +32,5 @@ For runnable commands and outcome definitions use [the benchmark guide](../docs/
 ## Why historical files remain beside the shared runners
 
 Frozen source records enumerate exact paths and bytes, and relative imports/verifiers rely on those locations. The cleanup organizes documentation and navigation while retaining runtime paths. Do not relocate or regenerate freezes to make an old archive pass against new code. [Preservation details](../docs/development/ARCHITECTURE.md#frozen-paths-and-repository-organization).
+
+The isolated `browser-challenges/` harness compares historical V4/V5.1 authored fixtures through real frontend controls against matched model execution. See [commands and scope](../docs/benchmarks/README.md#real-frontend-challenge-validation-v4--v51).

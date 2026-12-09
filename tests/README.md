@@ -41,3 +41,5 @@ Node.js 22+ is required. Unit/model checks need no npm installation; tests that 
 See [benchmark command pairs](../docs/benchmarks/README.md) and [browser setup](../docs/development/SETUP.md#browser-automation). A verifier pass establishes the properties it checks, not human effectiveness or an overall policy improvement. Keep failed outcomes and budget stops in reports.
 
 Tests and references keep their existing paths because npm scripts, source freezes, and independent replay import them directly. Do not move a fixture or verifier without understanding those dependencies.
+
+`challenge-validation.test.mjs` checks isolated challenge routing, model-driver equivalence, trace disagreement, and failure/verification guards. `challenge-browser.mjs` runs the Chromium shards and `verify-challenge-browser.py` verifies their complete paired evidence.

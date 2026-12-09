@@ -31,3 +31,5 @@ Some paths remain in the documentation root for source/provenance compatibility:
 - [V5.4 protocol](../../V5-4-PROTOCOL.md)
 - [V5.4 implementation](../../V5-4-IMPLEMENTATION.md)
 - [V5.1 residual reference JSON](../../RESIDUAL-AUDIT-V5-1.json)
+
+- [Real-frontend V4/V5.1 challenge validation](BROWSER-CHALLENGE-VALIDATION.md)

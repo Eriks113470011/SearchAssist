@@ -151,3 +151,14 @@ Use the verifier belonging to the runner/schema. For example, V5.4 directory out
 For challenge comparisons, keep **correct selection**, **wrong selection**, **answerable skip**, and **correct abstention** separate. A wrong-to-skip transition prevents a false selection but is not successful retrieval. Budget stops remain in the outcome denominator. Directory reports use their historical correct/wrong/skipped vocabulary; an absent-answer challenge's correct abstention should not be folded into directory retrieval counts.
 
 Repeated seeds, profiles, and orders are correlated software scenarios, not independent volunteers. Profiles and operator costs are uncalibrated; browser timing is recorded automation. Human ratings remain unavailable in synthetic runs. Successful artifact verification does not itself establish a better policy or user experience.
+
+## Real-frontend challenge validation (V4 / V5.1)
+
+This isolated harness executes the 44 historical challenge fixtures through actual A/B/C controls and compares each browser execution with a matched model trace. It complements directory-browser checks; it is not a V5.4 comparison.
+
+```sh
+node simulator/browser-challenges/challenge-cli.mjs --config configs/validation-challenges-browser.json --output simulation-runs/browser-challenges-001 &&
+python3 tests/verify-challenge-browser.py simulation-runs/browser-challenges-001
+```
+
+The default covers 1,056 browser trials and 1,056 matched model trials across two profiles. The `validation-challenges-browser-full.json` configuration expands to six profiles (3,168 browser trials). See [the protocol, isolation boundary, differences, and artifacts](history/BROWSER-CHALLENGE-VALIDATION.md).

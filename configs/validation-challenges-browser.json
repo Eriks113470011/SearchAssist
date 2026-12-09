@@ -1,0 +1,29 @@
+{
+  "format": "searchassist-constraint-validation-config",
+  "schemaVersion": 1,
+  "seeds": [
+    201
+  ],
+  "profiles": [
+    "careful-scanner",
+    "first-result-chooser"
+  ],
+  "policyVersions": [
+    "v4",
+    "v5.1"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "recordOrders": [
+    "original",
+    "reversed"
+  ],
+  "splits": [
+    "regression",
+    "development",
+    "evaluation"
+  ]
+}

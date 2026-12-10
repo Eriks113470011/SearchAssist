@@ -100,7 +100,7 @@ The guided workflow supports local task recording, pause/resume, export/restore,
 
 Despite its name, `dist/` contains handwritten source, not disposable generated output. Its bytes are part of historical source freezes; make presentation changes in `frontend/` so those benchmarks remain reproducible. [The architecture guide](docs/development/ARCHITECTURE.md) explains each subsystem and the policy/adapter/evaluator boundaries.
 
-For a live demonstration, search **James Webb telescope**, open **Inspect match**, and follow a real source link. Try a misspelling and review any available editable suggestion; suggestions depend on returned text. Use `/demo/` for the original **calender** example and Exact/Flexible/Assisted comparison.
+For a live demonstration, search **James Webb telescope**, open **Why this result?**, and follow a real source link. Try **calender events** and review any available editable suggestion, edit it before selecting **Apply correction**, then use **Undo** to return to the original search. Suggestions depend on returned text; valid names such as Bullón should not be assumed to be misspellings. Use `/demo/` for the original **calender** example and Exact/Flexible/Assisted comparison.
 
 ## Benchmark types
 

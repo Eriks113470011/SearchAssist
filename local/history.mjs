@@ -1,3 +1,4 @@
+import {suggestLiveCorrection} from './corrections.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
@@ -17,7 +18,13 @@ export function createHistory(path=':memory:',{now=Date.now,undoTtlMs=300000}={}
       fetched_at TEXT NOT NULL, payload TEXT NOT NULL,
       UNIQUE(query,freshness)
     );`);
-  const parse=row=>row?{...JSON.parse(row.payload),savedSearchId:row.id,fromHistory:true,freshness:row.freshness}:null;
+  const parse=row=>{
+    if(!row)return null;
+    const payload=JSON.parse(row.payload);
+    // Older snapshots can gain a hint from their stored text without a refresh.
+    if(payload.mode==='live-api')payload.suggestion ??= suggestLiveCorrection(payload.query,payload.results);
+    return {...payload,savedSearchId:row.id,fromHistory:true,freshness:row.freshness};
+  };
   return {
     find(query,freshness){return parse(db.prepare('SELECT * FROM saved_searches WHERE query=? AND freshness=?').get(query,freshness));},
     get(id){return parse(db.prepare('SELECT * FROM saved_searches WHERE id=?').get(id));},

@@ -1,3 +1,4 @@
+import {suggestLiveCorrection} from './corrections.mjs';
 import {normalizeResults,validateSearch} from './results.mjs';
 import {SearchError} from './search-error.mjs';
 
@@ -39,6 +40,7 @@ export function createSearchApi({apiKey=process.env.SEARCHAPI_API_KEY,fetchImpl=
         const organic=(body.organic_results??[]).slice(0,20);
         const rows=organic.filter(row=>row&&typeof row.link==='string'&&/^https?:\/\//i.test(row.link)).map(row=>({title:typeof row.title==='string'?row.title:'',url:row.link,snippet:typeof row.snippet==='string'?row.snippet:''}));
         const normalized=normalizeResults({rows},query);
+        normalized.suggestion ??= suggestLiveCorrection(query,normalized.results);
         if(organic.length&&!normalized.results.length)throw new SearchError('invalid_response','The search provider returned no usable result links.');
         return {status:normalized.results.length?'success':'no-results',provider:'Google via SearchApi',mode:'live-api',query,displayedQuery:query,sourceUrl:publicSearchURL(query,freshness),fetchedAt:new Date().toISOString(),...normalized};
       }catch(error){

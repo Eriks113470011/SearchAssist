@@ -7,10 +7,12 @@ import '../scripts/build-frontend.mjs';
 
 // Labelled JSON fixtures: no credentials or paid external requests are used.
 let calls=0,browser,app,release;
+const submitted=[];
 const secret='fixture-private-key';
 try{
   const provider=createSearchApi({apiKey:secret,fetchImpl:async (url,options)=>{
-    calls++;const query=url.searchParams.get('q');
+    calls++;const query=url.searchParams.get('q');submitted.push(query);
+    if(['bullon','balloon','pink balloon'].includes(query))return Response.json({organic_results:[{title:'Balloon decorations',link:'https://example.org/balloon',snippet:'Balloon party ideas.'},{title:'Balloon supplies',link:'https://example.net/balloon',snippet:'Party decorations.'}]});
     if(['slow','cancel'].includes(query))await new Promise((done,reject)=>{release=done;options.signal.addEventListener('abort',()=>reject(new Error('cancelled')),{once:true});});
     if(query==='quota')return new Response('private upstream error',{status:429});
     return Response.json({organic_results:query==='empty'?[]:[{title:'Pokemon',link:'https://www.pokemon.com/',snippet:'The official Pokemon website.'}]});
@@ -55,6 +57,22 @@ try{
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
     await page.screenshot({path:`test-results/search-history/history-${width}.png`,fullPage:true});
   }
+  // Editable correction is derived from real pipeline fixtures, with no extra
+  // request for offering, editing or restoring the cached original query.
+  await page.locator('#query').fill('bullon');await page.locator('.search-button').click();
+  await page.locator('#suggested-query').waitFor();assert.equal(await page.locator('#suggested-query').inputValue(),'balloon');
+  assert.equal(await page.locator('#query').inputValue(),'bullon');
+  const beforeApply=calls;
+  await page.locator('#suggested-query').fill('pink balloon');assert.equal(calls,beforeApply);
+  await page.locator('#apply-suggestion').click();await page.locator('#undo-query').waitFor();
+  await page.locator('#search-progress').waitFor({state:'hidden'});
+  assert.equal(await page.locator('#query').inputValue(),'pink balloon');assert.equal(submitted.at(-1),'pink balloon');assert.equal(calls,beforeApply+1);
+  await page.locator('#undo-query').click();await page.locator('#suggested-query').waitFor();
+  assert.equal(await page.locator('#query').inputValue(),'bullon');assert.equal(calls,beforeApply+1);
+  assert.equal(await page.locator('#suggested-query').inputValue(),'balloon');
+  await page.setViewportSize({width:390,height:1000});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  await page.screenshot({path:'test-results/search-history/editable-correction.png',fullPage:true});
   assert.deepEqual(errors,[]);
   console.log('Verified SearchApi fixture pipeline, progress/cancel, saved history/reload/refresh/delete, and responsive layouts; no paid requests.');
 }finally{await browser?.close();await app?.close();}

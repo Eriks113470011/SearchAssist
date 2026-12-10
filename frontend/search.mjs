@@ -43,7 +43,7 @@ function renderSuggestion() {
     box.hidden=false;return;
   }
   if(loading||draftChanged()||!response?.suggestion)return;
-  box.innerHTML=`<label for="suggested-query">Try instead</label><input id="suggested-query" maxlength="600" aria-label="Edit suggested query" value="${esc(response.suggestion)}"><button id="apply-suggestion">Apply correction</button><p class="correction-hint">Your query has not changed. Edit this suggestion before applying it.</p>`;
+  box.innerHTML=`<label for="suggested-query">Did you mean?</label><input id="suggested-query" maxlength="600" aria-label="Edit suggested query" value="${esc(response.suggestion)}"><button id="apply-suggestion">Apply correction</button><p class="correction-hint">Your query has not changed. This suggestion comes from result text. Edit it before applying; Apply searches only when you choose it.</p>`;
   box.hidden=false;
 }
 function draftChanged() {return !!response&&($('#query').value.trim()!==response.query||$('#freshness').value!==(response.freshness??'any'));}

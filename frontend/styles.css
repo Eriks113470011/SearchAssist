@@ -134,6 +134,8 @@ main {
 }
 .page-heading p {
   font-size:1rem;
+  font-weight:400;
+  letter-spacing:normal;
   line-height:1.7;
   color:var(--muted);
 }

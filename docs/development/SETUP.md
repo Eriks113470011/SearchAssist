@@ -6,7 +6,7 @@ Run commands from the repository root unless noted otherwise.
 
 | Activity | Requirements |
 | --- | --- |
-| Local web product | Node.js 22+, pinned Playwright dependency, compatible Chromium, and an internet connection |
+| Local web product | Node.js 22.13+, SearchApi key, and an internet connection |
 | Archived benchmark frontend | Modern browser and an HTTP static server; Python 3 is sufficient |
 | Node tests, syntax checks, model benchmarks | Node.js 22+ |
 | Artifact verification | Python 3; benchmark verifiers use the standard library |
@@ -16,12 +16,12 @@ Run commands from the repository root unless noted otherwise.
 ## Run the local web product
 
 ```sh
-npm install --no-package-lock --ignore-scripts
-npx playwright install chromium
+cp local/env.example .env.local
+# Set SEARCHAPI_API_KEY privately in .env.local
 node scripts/start-local.mjs
 ```
 
-Skip the browser installation if the matching Chromium is already available. Open http://127.0.0.1:8080 for public web search, or http://127.0.0.1:8080/demo/ for the research interface. Keep the terminal running. No API key is required. See [browser search details](LOCAL-WEB-SEARCH.md).
+The live product needs no Chromium or npm dependency installation. Open http://127.0.0.1:8080 for public web search, or http://127.0.0.1:8080/demo/ for the research interface. Keep the terminal running. A SearchApi key is required for live results; the research demo and saved snapshots work without one. Open http://127.0.0.1:8080/research/ for demo and benchmark links. See [live search details](LOCAL-WEB-SEARCH.md).
 
 The start command builds `build/` and runs a loopback Node server. Static hosting and Python's static HTTP server cannot execute the live search endpoint. For archived benchmark UI only, use `python3 -m http.server 8081 --directory dist`.
 

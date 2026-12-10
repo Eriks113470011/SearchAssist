@@ -29,6 +29,11 @@ $('#reset-filters').addEventListener('click', () => {
 });
 
 function syncPresentation() {
+  // The archived research template leaves its subtitle inside the h1. Keep
+  // that frozen source intact and separate the text in the displayed demo.
+  const researchTitle = $('#view-research .page-heading h1');
+  const researchSubtitle = researchTitle?.querySelector('p');
+  if (researchSubtitle) researchTitle.after(researchSubtitle);
   const mode = $('[data-mode].active')?.dataset.mode ?? 'assist';
   const inTask = !!$('#study-banner') && !$('#study-banner').hidden;
   const filtered = $('#category').value !== 'All categories' || $('#field').value !== 'all';

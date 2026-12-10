@@ -6,17 +6,41 @@ The separate professor/research interface retains the original 48-entry syntheti
 
 ## Run locally
 
-Use **Node.js 22.13+**. From the repository root:
+Use **Node.js 22.13+**. Open a terminal in the repository root (the folder containing `package.json`).
+
+### 1. Create your local configuration file
+
+GitHub intentionally does not include `.env.local`, because it contains a private API key. Create it from the included template:
 
 ```sh
 cp local/env.example .env.local
-# Edit .env.local privately and set SEARCHAPI_API_KEY to your key.
+```
+
+Run this copy command only for initial setup; it replaces an existing `.env.local`. On macOS, open the new file in TextEdit:
+
+```sh
+open -e .env.local
+```
+
+Alternatively, open `.env.local` in your code editor. Replace the blank value with the SearchApi key supplied privately by the project author, then save the file:
+
+```dotenv
+SEARCHAPI_API_KEY=PASTE_YOUR_SEARCHAPI_KEY_HERE
+```
+
+Replace the placeholder with the actual key; do not leave the placeholder text. The filename must be exactly **`.env.local`**, including the leading dot, with no `.txt` extension. Save it beside `package.json`, not inside `local/`. This is a plain-text file; if creating it manually in TextEdit, choose **Format → Make Plain Text** before saving. Finder may hide files whose names start with a dot; press **Command+Shift+.** to reveal them.
+
+### 2. Start the application
+
+```sh
 node scripts/start-local.mjs
 ```
 
 Open **http://127.0.0.1:8080** for the search-only product or **http://127.0.0.1:8080/demo/** for the professor interface. Keep the terminal running; press Ctrl+C to stop. The live-search product needs Node only; Chromium is used for automated browser tests, not live retrieval.
 
-**Professor handoff:** share the repository link and [local setup guide](docs/development/LOCAL-WEB-SEARCH.md), then provide the key privately. Never commit a key or include `.env.local` in a submission archive. The file is ignored by Git and never served to the browser. The professor follows the same three setup steps above. The controlled research demo works without a live-search key.
+The startup script loads `.env.local` automatically; no additional configuration command is needed. After changing the key, stop the server with Ctrl+C and run the startup command again. If live search reports a missing key, check the filename, location, and saved value, then restart the server. Never paste the key into terminal output or screenshots shared for troubleshooting.
+
+**Professor handoff:** share the repository link and these setup instructions, then provide the key privately. Never commit a key or include `.env.local` in a submission archive. The file is ignored by Git and never served to the browser. The controlled research demo and model benchmarks work without a live-search key. See the [local setup guide](docs/development/LOCAL-WEB-SEARCH.md) for further details.
 
 Searches run only on explicit submit/example/correction actions. Typing, inspecting explanations, and changing display settings do not send searches. Changing the time filter waits for Search. Each submitted search may consume quota; requests are never automatically retried. This remains a local application, not a hosted deployment.
 
